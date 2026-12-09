@@ -91,6 +91,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="toast" id="toast"></div>
+<div id="undoBar" style="position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 200px);z-index:31;display:none;justify-content:flex-end"><button id="bUndo" style="border:2px solid #F5B3BC;background:#FDE7EA;color:#C81F33;font:700 16px Fredoka;border-radius:16px;min-height:46px;padding:0 16px">Annuler <b id="undoN" style="display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:4px;border-radius:99px;background:#C81F33;color:#fff;font-size:12px">10</b></button></div>
 <div id="err"></div>
 <script>
 const TOKEN='__MAPBOX_TOKEN__';
@@ -160,8 +161,11 @@ const open=id=>{$('#veil').style.display='block';$(id).classList.add('on')},clos
 $('#veil').addEventListener('click',close);$('#bClose').addEventListener('click',close);
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
-async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note};ALERTS.push(a);drawAlerts();const c=CAT[k];
+async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note};ALERTS.push(a);drawAlerts();const c=CAT[k];undoOffer(a);
  toast(c.grave?`${c.l} · ${rue} : les hiboux autour sont prévenus. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨`:`${c.l} · ${rue} : c'est envoyé ! Les voisins vont confirmer.`,5000);}
+let uT=null;function undoOffer(a){clearInterval(uT);let n=10;$('#undoN').textContent=n;$('#undoBar').style.display='flex';
+ $('#bUndo').onclick=()=>{clearInterval(uT);$('#undoBar').style.display='none';ALERTS=ALERTS.filter(x=>x!==a);drawAlerts();toast('Alerte annulée et retirée de la carte. Pas de souci !');};
+ uT=setInterval(()=>{n--;$('#undoN').textContent=n;if(n<=0){clearInterval(uT);$('#undoBar').style.display='none';}},1000);}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)report(b.dataset.k)});
 $('#bOwl').addEventListener('click',()=>open('#shRep'));$('#bSOS').addEventListener('click',()=>open('#shSOS'));
 $('#bComm').addEventListener('click',()=>report('sos','Demande d\'aide'));
