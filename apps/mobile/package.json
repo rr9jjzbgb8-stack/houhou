@@ -1,0 +1,13 @@
+{
+  "name": "@houhou/mobile",
+  "private": true,
+  "main": "App.tsx",
+  "_note": "Versions à figer en phase 1 (npm install non effectué : pas d'accès réseau ici).",
+  "dependencies": {
+    "expo": "latest",
+    "react": "latest",
+    "react-native": "latest",
+    "react-native-svg": "latest",
+    "react-native-safe-area-context": "latest"
+  }
+}

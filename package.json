@@ -1,0 +1,11 @@
+{
+  "name": "houhou",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "charte": "node packages/charte/scripts/generer.mjs",
+    "verifier:couleurs": "node packages/charte/scripts/verifier-couleurs.mjs",
+    "categories:sql": "node packages/categories/generer-sql.mjs",
+    "test:droits": "./supabase/tests/lancer_tests_locaux.sh"
+  }
+}

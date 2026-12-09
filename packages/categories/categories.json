@@ -1,0 +1,25 @@
+{
+  "_note": "Configuration partagée appli/serveur. Doit rester identique à la table public.categories (migration 0006). Durées et précisions = propositions à valider par Hakim (décision 14).",
+  "modes_publication": ["libre", "differee", "moderation_a_priori", "destinataires_seulement", "desactivee", "demo_seulement"],
+  "categories": [
+    {"code":"marche","libelle":"Attention où tu marches","groupe":"rue","duree_min":1440,"precision_m":20,"publication":"libre","photo":true,"notif":2},
+    {"code":"vol","libelle":"Gare au sac","groupe":"rue","duree_min":120,"precision_m":300,"publication":"demo_seulement","photo":false,"notif":2,"sensible":true,"raison":"signalement d'activité criminelle présumée (Apple 1.7) : en attente d'autorisation"},
+    {"code":"rixe","libelle":"Ça chauffe","groupe":"rue","duree_min":90,"precision_m":300,"publication":"demo_seulement","photo":false,"notif":2,"sensible":true,"raison":"Apple 1.7 : en attente d'autorisation"},
+    {"code":"petards","libelle":"Ça pétarade","groupe":"rue","duree_min":60,"precision_m":150,"publication":"libre","photo":false,"notif":1},
+    {"code":"foule","libelle":"Sardines","groupe":"rue","duree_min":60,"precision_m":100,"publication":"libre","photo":true,"notif":1},
+    {"code":"danger","libelle":"Ça sent le roussi","groupe":"rue","duree_min":120,"precision_m":150,"publication":"moderation_a_priori","photo":false,"notif":2},
+    {"code":"autre","libelle":"Inhabituel","groupe":"rue","duree_min":120,"precision_m":150,"publication":"moderation_a_priori","photo":false,"notif":1},
+    {"code":"bouchon","libelle":"Ça bouchonne","groupe":"route","duree_min":60,"precision_m":100,"publication":"libre","photo":false,"notif":1},
+    {"code":"accident","libelle":"Accident","groupe":"route","duree_min":180,"precision_m":150,"publication":"libre","photo":false,"notif":2},
+    {"code":"ferme","libelle":"Cul-de-sac","groupe":"route","duree_min":480,"precision_m":50,"publication":"libre","photo":true,"notif":1},
+    {"code":"bonplan","libelle":"Bon plan","groupe":"bonnes","duree_min":480,"precision_m":50,"publication":"moderation_a_priori","photo":true,"notif":1},
+    {"code":"fete","libelle":"Ça fait la fête","groupe":"bonnes","duree_min":360,"precision_m":50,"publication":"moderation_a_priori","photo":true,"notif":1},
+    {"code":"soleil","libelle":"Coin sympa","groupe":"bonnes","duree_min":240,"precision_m":50,"publication":"moderation_a_priori","photo":true,"notif":1},
+    {"code":"retrouve","libelle":"Retrouvé !","groupe":"bonnes","duree_min":1440,"precision_m":150,"publication":"moderation_a_priori","photo":true,"notif":1},
+    {"code":"ouvert","libelle":"Ouvert tard","groupe":"bonnes","duree_min":480,"precision_m":50,"publication":"moderation_a_priori","photo":false,"notif":1},
+    {"code":"sos","libelle":"Besoin d'aide","groupe":"aide","duree_min":120,"precision_m":null,"publication":"destinataires_seulement","photo":false,"notif":3,"raison":"jamais sur la carte publique ; destinataires choisis seulement (Apple 5.1.5 : pas un service d'urgence)"},
+    {"code":"agression","libelle":"Agression","groupe":"grave","duree_min":120,"precision_m":300,"publication":"demo_seulement","photo":false,"notif":3,"sensible":true,"raison":"Apple 1.7"},
+    {"code":"couteau","libelle":"Couteau","groupe":"grave","duree_min":120,"precision_m":300,"publication":"demo_seulement","photo":false,"notif":3,"sensible":true,"raison":"Apple 1.7"},
+    {"code":"tir","libelle":"Tirs","groupe":"grave","duree_min":120,"precision_m":300,"publication":"demo_seulement","photo":false,"notif":3,"sensible":true,"raison":"Apple 1.7"}
+  ]
+}

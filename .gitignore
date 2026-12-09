@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+google-services.json
+GoogleService-Info.plist
+.expo/
+dist/
+!packages/charte/dist/
+.DS_Store

@@ -1,0 +1,17 @@
+name: Contrôles Houhou
+on: [push, pull_request]
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Charte à jour et aucune couleur hors charte
+        run: node packages/charte/scripts/generer.mjs && node packages/charte/scripts/verifier-couleurs.mjs && git diff --exit-code packages/charte/dist
+      - name: Catégories synchronisées
+        run: node packages/categories/generer-sql.mjs && git diff --exit-code supabase/migrations/0006_categories.sql
+      - name: Tests des droits (Postgres jetable)
+        run: sudo apt-get install -y postgresql-16 && PGBIN=/usr/lib/postgresql/16/bin ./supabase/tests/lancer_tests_locaux.sh | tee resultat.txt && grep -q "0 ÉCHEC" resultat.txt
+      - name: Aucun secret dans le dépôt
+        uses: gitleaks/gitleaks-action@v2

@@ -1,0 +1,201 @@
+HOUHOU — Charte graphique définitive et verrouillée
+
+Après plusieurs échanges avec ChatGPT et différentes évolutions visuelles, nous avons définitivement validé les trois images que je te joins à ce message.
+
+Attention : ces trois images ne sont pas de simples sources d’inspiration. Elles constituent désormais la référence graphique officielle de Houhou.
+
+Je souhaite que tu les observes attentivement et que tu reproduises le plus fidèlement possible leur univers graphique dans notre application actuelle, sans modifier les fonctionnalités que nous avons déjà développées.
+
+1. Écran de lancement
+
+Respecter exactement le premier visuel :
+
+* Le fond violet et indigo profond.
+* Le hibou bleu en forme de repère GPS.
+* Ses grands yeux blancs, ses sourcils expressifs et son petit bec jaune.
+* Son effet de relief et ses dégradés bleus.
+* Les deux anneaux lumineux sous le hibou, donnant une impression de lévitation.
+* Les petits repères GPS multicolores.
+* Les chemins en pointillés.
+* Le logo « houhou » blanc, avec sa typographie épaisse et arrondie.
+* Le slogan « Un hibou averti en vaut deux. »
+* Les petits immeubles en bas de l’écran, avec leurs fenêtres éclairées.
+* La lumière violette derrière les immeubles.
+
+L’ensemble doit conserver cette sensation de profondeur, de douceur et de modernité.
+
+Ne pas redessiner le hibou. Ne pas modifier ses proportions, son expression ou ses couleurs.
+
+2. Interface principale — Mode nuit
+
+Reprendre fidèlement le deuxième visuel.
+
+Conserver :
+
+* Le fond violet sombre.
+* Les boutons légèrement bombés, avec leurs effets de relief, leurs dégradés et leurs contours lumineux.
+* Le logo Houhou accompagné de la pastille jaune « bêta ».
+* Le bouton SOS rouge.
+* Le bouton météo.
+* Le menu arrondi.
+* Le bandeau d’informations avec sa pastille jaune.
+* Le compteur circulaire des directs avec son halo rouge.
+* La barre de recherche « Où vas-tu ? ».
+* Le grand cercle radar jaune lumineux.
+* Les repères géographiques multicolores.
+* Les zones d’événements orange avec leurs contours en pointillés.
+* Les monuments illustrés.
+* Les arrondissements.
+* La Seine dans ses nuances de bleu.
+* Le bouton caméra blanc avec son contour bleu lumineux.
+* Le hibou bleu en bas à droite, avec son halo de lévitation.
+* Les petits immeubles éclairés en bas.
+* Les petites formes décoratives violettes aux extrémités inférieures.
+
+Il faut retrouver cette ambiance nocturne immersive, presque cinématographique, sans tomber dans un univers futuriste excessif.
+
+3. Interface principale — Mode jour
+
+Reprendre fidèlement le troisième visuel.
+
+Conserver :
+
+* Le fond blanc ivoire légèrement crème.
+* Les nuances pastel.
+* Les ombres douces sous les boutons.
+* La typographie violette foncée.
+* Le bouton SOS rouge.
+* Le bandeau d’informations violet.
+* Le radar circulaire jaune doré.
+* Les espaces verts illustrés avec de petits arbres.
+* La Seine bleu turquoise.
+* Les monuments parisiens illustrés.
+* Les repères multicolores.
+* Les petites illustrations de bateaux.
+* Le bouton caméra blanc et bleu.
+* Le hibou bleu avec son regard sympathique.
+* Les petits immeubles lavande et leurs fenêtres jaunes.
+* Les formes décoratives jaunes et violettes en bas de l’écran.
+* Les petits chemins en pointillés.
+
+Le mode jour doit conserver cette atmosphère chaleureuse, agréable, lumineuse et ludique.
+
+Le mode jour et le mode nuit doivent clairement appartenir au même univers graphique.
+
+4. Cartographie et précision géographique
+
+La seule évolution importante que je souhaite apporter à ces visuels concerne la précision de la carte.
+
+Nous allons probablement intégrer Google Maps Platform, Mapbox ou un moteur cartographique équivalent.
+
+Je souhaite pouvoir retrouver progressivement, en zoomant :
+
+* Les villes.
+* Les communes.
+* Les arrondissements.
+* Les quartiers.
+* Les avenues.
+* Toutes les rues disponibles.
+* Les bâtiments.
+* Les commerces.
+* Les restaurants.
+* Les numéros de rue disponibles.
+* Les stations de métro.
+* Les monuments.
+* Les parcs et jardins.
+* Les passages piétons.
+* Les pistes cyclables.
+
+Mais cette précision supplémentaire ne doit absolument pas faire disparaître notre identité graphique.
+
+La cartographie doit s’intégrer dans l’univers Houhou, et non l’inverse.
+
+Il ne faut pas remplacer notre interface par une carte Google Maps standard.
+
+Conserver le radar circulaire, les couleurs, les illustrations, les repères personnalisés et les éléments graphiques déjà validés.
+
+5. Les détails graphiques sont importants
+
+Je ne souhaite pas que l’application devienne trop minimaliste.
+
+Les petits immeubles, les fenêtres éclairées, les halos lumineux, les ombres, les dégradés, les arbres, les monuments et les petits éléments décoratifs font partie intégrante de notre identité.
+
+Ce sont précisément ces détails qui rendent l’application agréable à regarder et différente des autres.
+
+Il ne faut donc pas les supprimer sous prétexte de simplifier l’interface.
+
+Ils doivent néanmoins rester bien intégrés et ne pas gêner la lisibilité ou l’utilisation de la carte.
+
+6. Évolution et animations
+
+Nous pourrons progressivement faire vivre cet univers sans le modifier.
+
+Par exemple :
+
+* Le hibou qui cligne des yeux.
+* Ses yeux qui regardent à droite et à gauche.
+* Une légère lévitation de la mascotte.
+* Des anneaux lumineux animés.
+* Des repères GPS qui pulsent lorsqu’un nouvel événement apparaît.
+* Des fenêtres d’immeubles qui s’allument progressivement à la tombée de la nuit.
+* Une transition douce entre le mode jour et le mode nuit.
+* De petites variations visuelles selon la météo.
+
+Ces animations devront être naturelles, discrètes et fluides.
+
+7. Cohérence des prochaines interfaces
+
+Tous les futurs écrans devront être conçus à partir de ces trois références :
+
+* Inscription.
+* Connexion.
+* Profil.
+* Caméra.
+* Photos.
+* Vidéos.
+* Directs.
+* Signalements.
+* Messagerie.
+* Notifications.
+* Entraide.
+* Paramètres.
+* SOS.
+* Fil d’actualité.
+
+Nous ne devons pas avoir l’impression de changer d’application lorsque nous passons d’une fonctionnalité à une autre.
+
+8. Règles non négociables
+
+* Ne pas changer le logo.
+* Ne pas changer la mascotte.
+* Ne pas changer le slogan.
+* Ne pas inventer une nouvelle palette graphique.
+* Ne pas remplacer les boutons par des composants génériques.
+* Ne pas supprimer les petits immeubles.
+* Ne pas supprimer les effets de profondeur.
+* Ne pas transformer Houhou en application minimaliste.
+* Ne pas modifier inutilement les fonctionnalités existantes.
+* Ne pas repartir de zéro.
+* Ne pas réinterpréter librement les trois visuels.
+
+Les couleurs, proportions, formes, ombres et effets lumineux doivent être directement inspirés des images jointes, plutôt que d’une nouvelle charte inventée.
+
+Les boutons de fermeture, de partage et de menu de la visionneuse présents tout en haut des captures ne font pas partie de Houhou. Il ne faut pas les reproduire comme des fonctionnalités de l’application.
+
+9. Mise en œuvre
+
+Avant de modifier le code, analyse attentivement les trois images et compare-les avec notre interface actuelle.
+
+Identifie les différences graphiques et travaille progressivement sur les composants existants.
+
+Je souhaite également que nous centralisions cette charte graphique dans le projet afin que chaque future évolution respecte automatiquement cette identité.
+
+Conserve les trois images comme références maîtresses permanentes du projet.
+
+Tu peux naturellement proposer des améliorations techniques, fonctionnelles et ergonomiques, mais toujours dans le respect de cette direction artistique.
+
+STATUT : CHARTE GRAPHIQUE DÉFINITIVEMENT VALIDÉE ET VERROUILLÉE.
+
+Nous avons trouvé l’identité de Houhou. Nous ne devons plus en chercher une autre.
+
+Nous devons désormais l’enrichir, la perfectionner et la faire vivre.
