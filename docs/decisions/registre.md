@@ -5,7 +5,7 @@ Chaque décision : date, décideur (Hakim), choix, raisons. Statut : ⏳ à déc
 |---|---|---|---|
 | 1 | Premier terrain du pilote | Zone résidentielle (Saint-Cloud ou quartier du réseau de Hakim) ; Paris 8e ensuite | ⏳ |
 | 2 | Stratégie Apple | Pas de catégorie « crime » dans la version publique ; rendez-vous App Review + courrier ; PWA ; démarche institutionnelle | ⏳ |
-| 3 | Carte | Mapbox + couche d'abstraction ; Base Adresse Nationale | ⏳ |
+| 3 | Carte | Mapbox + couche d'abstraction ; Base Adresse Nationale. Choisi par Hakim le 09/12/2026 : couleurs Houhou, rues au détail près, trafic en direct façon Waze | ✅ |
 | 4 | Serveur | Supabase, région UE, 3 environnements (demo, staging, production) | ⏳ |
 | 5 | Structure juridique | Société dédiée, titulaire de tous les actifs | ⏳ |
 | 6 | Budget | Scénario 1 jusqu'à fin phase 1, plafond 5 000 € hors juridique | ⏳ |
