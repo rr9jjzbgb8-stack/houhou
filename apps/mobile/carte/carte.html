@@ -83,7 +83,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
  <button class="cam" id="bCam" aria-label="Photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7FEA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
 <div class="veil" id="veil"></div>
-<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Ce sera placé au centre de la carte</p><div class="cats" id="cats"></div></div>
+<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Ce sera placé au centre de la carte</p><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div></div></div>
 <div class="sheet" id="shSOS"><div class="grab"></div><h3 style="color:#FF6B78">Quelqu'un est en danger ?</h3><p class="s">Priorité : prévenir les secours.<br>Ensuite, la communauté.</p>
  <div class="nums"><a class="num r" href="tel:112"><b>112</b><small>Urgences<br>Europe</small></a><a class="num" href="tel:17"><b>17</b><small>Police<br>secours</small></a><a class="num" href="tel:15"><b>15</b><small>SAMU</small></a><a class="num" href="sms:114"><b>114</b><small>Par SMS<br>(sourds)</small></a></div>
  <div class="sec">ENSUITE · PRÉVIENS LA COMMUNAUTÉ</div>
@@ -91,7 +91,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="toast" id="toast"></div>
-<div id="undoBar" style="position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 200px);z-index:31;display:none;justify-content:flex-end"><button id="bUndo" style="border:2px solid #F5B3BC;background:#FDE7EA;color:#C81F33;font:700 16px Fredoka;border-radius:16px;min-height:46px;padding:0 16px">Annuler <b id="undoN" style="display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:4px;border-radius:99px;background:#C81F33;color:#fff;font-size:12px">10</b></button></div>
 <div id="err"></div>
 <script>
 const TOKEN='__MAPBOX_TOKEN__';
@@ -157,16 +156,15 @@ $('#bLoc').addEventListener('click',()=>{if(!navigator.geolocation){toast('Posit
 // jour / nuit
 $('#bTheme').addEventListener('click',()=>{theme=theme==='nuit'?'jour':'nuit';$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';map.setStyle(STYLES[theme]);});
 // feuilles
-const open=id=>{$('#veil').style.display='block';$(id).classList.add('on')},close=()=>{$('#veil').style.display='none';document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
+const open=id=>{const c=document.querySelector('#cfm');if(c)c.style.display='none';$('#veil').style.display='block';$(id).classList.add('on')},close=()=>{$('#veil').style.display='none';document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
 $('#veil').addEventListener('click',close);$('#bClose').addEventListener('click',close);
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
-async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note};ALERTS.push(a);drawAlerts();const c=CAT[k];undoOffer(a);
+async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note};ALERTS.push(a);drawAlerts();const c=CAT[k];
  toast(c.grave?`${c.l} · ${rue} : les hiboux autour sont prévenus. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨`:`${c.l} · ${rue} : c'est envoyé ! Les voisins vont confirmer.`,5000);}
-let uT=null;function undoOffer(a){clearInterval(uT);let n=10;$('#undoN').textContent=n;$('#undoBar').style.display='flex';
- $('#bUndo').onclick=()=>{clearInterval(uT);$('#undoBar').style.display='none';ALERTS=ALERTS.filter(x=>x!==a);drawAlerts();toast('Alerte annulée et retirée de la carte. Pas de souci !');};
- uT=setInterval(()=>{n--;$('#undoN').textContent=n;if(n<=0){clearInterval(uT);$('#undoBar').style.display='none';}},1000);}
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)report(b.dataset.k)});
+let pend=null;$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;pend=b.dataset.k;$('#cfmTxt').textContent='Envoyer « '+CAT[pend].l+' » ici ?';$('#cfm').style.display='block';});
+$('#cfmNo').addEventListener('click',()=>{pend=null;$('#cfm').style.display='none';});
+$('#cfmYes').addEventListener('click',()=>{const k=pend;pend=null;$('#cfm').style.display='none';if(k)report(k);});
 $('#bOwl').addEventListener('click',()=>open('#shRep'));$('#bSOS').addEventListener('click',()=>open('#shSOS'));
 $('#bComm').addEventListener('click',()=>report('sos','Demande d\'aide'));
 $('#bCam').addEventListener('click',()=>toast('Photo rapide : bientôt (visages floutés automatiquement).'));
