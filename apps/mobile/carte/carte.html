@@ -47,6 +47,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .owl .eyes{animation:lk2 4s ease-in-out infinite}@keyframes lk2{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-4px)}60%,80%{transform:translateX(4px)}90%,100%{transform:translateX(0)}}
 .owl{position:relative}.owl::after{content:"";position:absolute;left:50%;bottom:-6px;width:100px;height:20px;transform:translateX(-50%);border-radius:50%;border:2.5px solid #F7C548;background:radial-gradient(closest-side,#F7C54866,#F2B54A00);box-shadow:0 0 14px #F7C548AA;z-index:-1}.owl svg{filter:drop-shadow(0 0 10px #F7C54866)}
 .dock{align-items:center!important}
+.owl::before{content:"Signaler";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font:700 13px Fredoka,sans-serif;color:#fff;background:#2E1A4ACC;border:1.5px solid #F7C548;padding:1px 10px;border-radius:99px;white-space:nowrap;z-index:2}
 /* feuilles */
 .veil{position:absolute;inset:0;background:#0007;z-index:20;display:none}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:#2A2458;color:#fff;border-radius:28px 28px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 30px #0007;max-height:80%;overflow:auto}
@@ -161,7 +162,7 @@ $('#veil').addEventListener('click',close);$('#bClose').addEventListener('click'
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
 async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note};ALERTS.push(a);drawAlerts();const c=CAT[k];
- toast(c.grave?`${c.l} · ${rue} : les hiboux autour sont prévenus. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨`:`${c.l} · ${rue} : c'est envoyé ! Les voisins vont confirmer.`,5000);}
+ toast(c.grave?`${c.l} · ${rue} : alerte envoyée aux Houhou autour. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨`:`${c.l} · ${rue} : c'est envoyé ! Les voisins vont confirmer.`,5000);}
 let pend=null;$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;pend=b.dataset.k;$('#cfmTxt').textContent='Envoyer « '+CAT[pend].l+' » ici ?';$('#cfm').style.display='block';});
 $('#cfmNo').addEventListener('click',()=>{pend=null;$('#cfm').style.display='none';});
 $('#cfmYes').addEventListener('click',()=>{const k=pend;pend=null;$('#cfm').style.display='none';if(k)report(k);});
