@@ -41,8 +41,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 /* dock */
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 18px calc(env(safe-area-inset-bottom) + 14px);display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
 .dock>*{pointer-events:auto}
-.cam{width:62px;height:62px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 4px var(--blue),0 6px 14px #0006;display:grid;place-items:center}
-.sos{width:70px;height:70px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#F25A68,#C81F33 70%);color:#fff;font:700 21px Fredoka;letter-spacing:1px;box-shadow:0 5px 0 #8A0F20,0 0 0 6px #E0303F33,0 10px 20px #0006}
+.cam,.sos{position:relative;overflow:hidden}.cam{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 50% 30%,#6EA8FA,#2A4FCB 72%);box-shadow:0 5px 0 #1B2F86,0 10px 20px #2A4FCB55;display:grid;place-items:center}.cam svg *{stroke:#fff}.cam::after,.sos::after{content:"";position:absolute;left:16%;top:7%;width:56%;height:34%;border-radius:50%;background:linear-gradient(180deg,#ffffffcc,#ffffff00);pointer-events:none}
+.sos{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#F25A68,#C81F33 70%);color:#fff;font:700 21px Fredoka;letter-spacing:1px;box-shadow:0 5px 0 #8A0F20,0 0 0 6px #E0303F33,0 10px 20px #0006}
 .owl{width:92px;height:100px;border:0;background:none;padding:0;filter:drop-shadow(0 10px 14px #0008);animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
 .owl .eyes{animation:lk2 4s ease-in-out infinite}@keyframes lk2{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-4px)}60%,80%{transform:translateX(4px)}90%,100%{transform:translateX(0)}}
 /* feuilles */
