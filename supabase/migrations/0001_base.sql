@@ -55,3 +55,4 @@ end $$;
 -- Identifiant de l'utilisateur connecté (fourni par Supabase Auth : auth.uid()).
 create or replace function private.moi() returns uuid
 language sql stable as $$ select auth.uid() $$;
+

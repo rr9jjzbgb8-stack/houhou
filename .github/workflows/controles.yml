@@ -13,5 +13,7 @@ jobs:
         run: node packages/categories/generer-sql.mjs && git diff --exit-code supabase/migrations/0006_categories.sql
       - name: Tests des droits (Postgres jetable)
         run: sudo apt-get install -y postgresql-16 && PGBIN=/usr/lib/postgresql/16/bin ./supabase/tests/lancer_tests_locaux.sh | tee resultat.txt && grep -q "0 ÉCHEC" resultat.txt
+      - name: Tests de concurrence
+        run: PGBIN=/usr/lib/postgresql/16/bin ./supabase/tests/lancer_tests_concurrence.sh
       - name: Aucun secret dans le dépôt
         uses: gitleaks/gitleaks-action@v2

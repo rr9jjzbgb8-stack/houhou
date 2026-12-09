@@ -1,13 +1,26 @@
 {
   "name": "@houhou/mobile",
+  "version": "0.1.0",
   "private": true,
-  "main": "App.tsx",
-  "_note": "Versions à figer en phase 1 (npm install non effectué : pas d'accès réseau ici).",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "verifier": "tsc --noEmit && node ../../packages/charte/scripts/verifier-couleurs.mjs",
+    "compiler-ios": "expo export --platform ios"
+  },
+  "_versions": "Les « * » sont remplacés par les versions compatibles par `npx expo install --fix` lors de la 1re installation (fichier de verrouillage package-lock.json créé à ce moment-là, puis versionné).",
   "dependencies": {
-    "expo": "latest",
-    "react": "latest",
-    "react-native": "latest",
-    "react-native-svg": "latest",
-    "react-native-safe-area-context": "latest"
+    "expo": "*",
+    "expo-font": "*",
+    "expo-status-bar": "*",
+    "@expo-google-fonts/fredoka": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-svg": "*",
+    "react-native-safe-area-context": "*"
+  },
+  "devDependencies": {
+    "typescript": "*",
+    "@types/react": "*"
   }
 }

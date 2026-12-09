@@ -72,8 +72,7 @@ end $$;
 -- ---------- Conservation (lancée chaque heure par pg_cron en production, rôle serveur seulement) ----------
 insert into ops.data_retention_rules (objet, regle, duree) values
  ('group_messages', 'suppression réelle', interval '48 hours'),
- ('events.position_exacte', 'position exacte effacée (anonymisation) après la fin', interval '30 days'),
- ('event_observations', 'suppression après la fin', interval '30 days'),
+ ('events', 'suppression complète (événement, observations, votes, médias) 30 jours après la fin ; seules des statistiques agrégées sans personne ni lieu restent', interval '30 days'),
  ('share_sessions', 'suppression à la fin, au plus tard', interval '24 hours'),
  ('devices', 'suppression après inactivité', interval '90 days'),
  ('notification_outbox', 'suppression', interval '30 days'),
@@ -86,25 +85,68 @@ create or replace function ops.purger() returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare r jsonb := '{}'; n integer;
 begin
-  delete from public.group_messages where expire_le <= now(); get diagnostics n = row_count; r := r || jsonb_build_object('messages', n);
-  update private.events e set statut = 'termine', fin = coalesce(fin, expire_le)
-   where expire_le <= now() and statut not in ('termine','retire');
-  delete from public.event_cards where expire_le <= now() or statut = 'retire';
-  -- anonymisation : on garde la catégorie et la date (statistiques), plus la position exacte ni l'auteur
-  update private.events set lat = round(lat::numeric, 2), lng = round(lng::numeric, 2), auteur = null, note = null
-   where coalesce(fin, expire_le) < now() - interval '30 days' and auteur is not null;
-  delete from private.event_observations o using private.events e
-   where o.event_id = e.id and coalesce(e.fin, e.expire_le) < now() - interval '30 days';
-  delete from private.event_votes v using private.events e
-   where v.event_id = e.id and coalesce(e.fin, e.expire_le) < now() - interval '30 days';
+  -- 1) Messages de groupe : suppression réelle à 48 h
+  delete from public.group_messages where expire_le <= now();
+  get diagnostics n = row_count; r := r || jsonb_build_object('messages_supprimes', n);
+  -- 2) Événements dont la validité est écoulée : statut 'expire' (distinct de 'termine' = fini sur le terrain)
+  update private.events set statut = 'expire', fin = coalesce(fin, expire_le)
+   where expire_le <= now() and statut in ('nouveau','corrobore','conteste','en_attente');
+  delete from public.event_cards where expire_le <= now() or statut in ('retire','termine','expire');
+  -- 3) 30 jours après la fin : SUPPRESSION complète de l'événement, de ses observations, votes, doublons, médias.
+  --    Seules restent les statistiques agrégées par jour et catégorie (ops.stats_quotidiennes) : ni personne, ni lieu.
+  delete from private.events where coalesce(fin, expire_le) < now() - interval '30 days';
+  get diagnostics n = row_count; r := r || jsonb_build_object('evenements_supprimes', n);
+  -- 4) Le reste
   delete from private.share_sessions where fin_prevue < now() or cree_le < now() - interval '24 hours';
   delete from public.devices where derniere_activite < now() - interval '90 days';
   delete from ops.notification_outbox where cree_le < now() - interval '30 days';
   delete from ops.rate_limits where fenetre < now() - interval '2 days';
+  delete from private.group_invitations where expire_le < now() - interval '30 days';
   delete from moderation.reports where clos_le < now() - interval '12 months';
   update moderation.actions set moderateur = null where cree_le < now() - interval '3 years';
   return r;
 end $$;
+
+-- Exécution des suppressions de compte (lancée par le serveur ; la suppression du compte d'authentification
+-- se fait ensuite par la fonction serveur supabase/functions/supprimer-comptes via l'API d'administration)
+create or replace function ops.executer_suppressions() returns setof uuid
+language plpgsql security definer set search_path = '' as $$
+declare d record; g record;
+begin
+  for d in select user_id from private.deletion_requests where execute_le is null for update skip locked loop
+    -- groupes : départ propre (transfert d'administration si besoin)
+    for g in select group_id from public.group_members where user_id = d.user_id loop
+      perform private.quitter(g.group_id, d.user_id);
+    end loop;
+    -- contenus : les messages de l'utilisateur sont supprimés ; ses événements perdent auteur et note
+    delete from public.group_messages where auteur = d.user_id;
+    update private.events set auteur = null, note = null where auteur = d.user_id;
+    update private.event_observations set observateur = null, note = null where observateur = d.user_id;
+    delete from private.media m using private.event_observations o
+      where m.observation_id = o.id and o.observateur is null and m.etat <> 'protege';
+    -- profil et tout ce qui en dépend (contacts, appareils, zones, blocages, scores, votes, consentements…)
+    delete from public.profiles where user_id = d.user_id;           -- cascade
+    delete from ops.rate_limits where user_id = d.user_id;
+    update private.deletion_requests set execute_le = now() where user_id = d.user_id;
+    return next d.user_id;                                          -- à transmettre à auth.admin.deleteUser
+  end loop;
+end $$;
+revoke execute on function ops.executer_suppressions() from public, anon, authenticated;
+
+-- Coupure par zone géographique (administrateur)
+create or replace function public.admin_couper_zone(p_nom text, p_lat_min double precision, p_lat_max double precision,
+  p_lng_min double precision, p_lng_max double precision, p_motif text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from moderation.moderators where user_id = auth.uid() and role = 'administrateur') then
+    raise exception 'reserve_administrateur';
+  end if;
+  insert into ops.zones_coupees (nom, lat_min, lat_max, lng_min, lng_max, motif)
+  values (p_nom, p_lat_min, p_lat_max, p_lng_min, p_lng_max, p_motif)
+  on conflict (nom) do update set actif = true, motif = excluded.motif, maj_le = now();
+end $$;
+grant execute on function public.admin_couper_zone(text, double precision, double precision, double precision, double precision, text) to authenticated;
+
 revoke execute on function ops.purger() from public, anon, authenticated;
 
 grant execute on function public.mod_retirer_evenement(uuid, text), public.mod_publier_evenement(uuid, text),

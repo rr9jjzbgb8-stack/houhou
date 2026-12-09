@@ -3,7 +3,9 @@
 // Les catégories viennent de packages/categories/categories.json (les catégories « demo_seulement »
 // ne sont jamais affichées dans la version publique : Apple 1.7).
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Linking, Modal, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Linking, Modal, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { useFonts, Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold } from '@expo-google-fonts/fredoka';
+import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { charte, palette, estNuit, type Mode } from '../../packages/charte/tokens';
@@ -11,9 +13,22 @@ import cats from '../../packages/categories/categories.json';
 
 const H = charte.hibou, K = charte.communs;
 const AnimatedG = Animated.createAnimatedComponent(G);
+const F = { normal: 'Fredoka_500Medium', mi: 'Fredoka_600SemiBold', gras: 'Fredoka_700Bold' };
+
+/* Réglage « Réduire les animations » de l'iPhone : respecté partout */
+function useMoinsAnimations() {
+  const [moins, setMoins] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setMoins);
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setMoins);
+    return () => sub.remove();
+  }, []);
+  return moins;
+}
 
 /* ---------- La mascotte (dessin verrouillé : ne pas modifier les proportions) ---------- */
 function Hibou({ taille = 92 }: { taille?: number }) {
+  const moins = useMoinsAnimations();
   const regard = useRef(new Animated.Value(0)).current;
   const flotte = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -29,9 +44,9 @@ function Hibou({ taille = 92 }: { taille?: number }) {
       Animated.timing(flotte, { toValue: -5, duration: charte.animations.levitation / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       Animated.timing(flotte, { toValue: 0, duration: charte.animations.levitation / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
     ]));
-    r.start(); f.start();
+    if (!moins) { r.start(); f.start(); }
     return () => { r.stop(); f.stop(); };
-  }, []);
+  }, [moins]);
   return (
     <Animated.View style={{ transform: [{ translateY: flotte }] }}>
       <Svg width={taille} height={taille} viewBox="0 0 100 100">
@@ -76,9 +91,11 @@ function Immeubles({ mode }: { mode: Mode }) {
 /* ---------- Écran d'accueil ---------- */
 function Accueil() {
   const systeme = useColorScheme();
+  const [force, setForce] = useState<Mode | null>(null);        // appui long sur « Houhou » : bascule jour/nuit (vérification)
   const [mode, setMode] = useState<Mode>(estNuit() ? 'nuit' : 'jour');
   useEffect(() => { const t = setInterval(() => setMode(estNuit() ? 'nuit' : 'jour'), 60000); return () => clearInterval(t); }, [systeme]);
-  const p = palette(mode);
+  const m: Mode = force ?? mode;
+  const p = palette(m);
   const [signaler, setSignaler] = useState(false);
   const publiques = cats.categories.filter(c => c.publication !== 'demo_seulement' && c.publication !== 'desactivee' && c.code !== 'sos');
   const boutonFond = Array.isArray(p.bouton) ? p.bouton[0] : p.bouton;
@@ -96,7 +113,8 @@ function Accueil() {
 
       <SafeAreaView edges={['top']}>
         <View style={s.barre}>
-          <Text style={[s.logo, { color: p.texte }]}>Houhou</Text>
+          <Text onLongPress={() => setForce(m === 'jour' ? 'nuit' : 'jour')} accessibilityHint="Appui long : basculer jour ou nuit"
+            style={[s.logo, { color: p.texte }]}>Houhou</Text>
           <Text style={[s.beta, { backgroundColor: K.jaune[0], color: charte.jour.texte }]}>bêta</Text>
           <View style={{ flex: 1 }} />
           <Pressable accessibilityRole="button" accessibilityLabel="SOS : appeler les secours" onPress={() => Linking.openURL('tel:112')}
@@ -111,8 +129,9 @@ function Accueil() {
         </View>
         <View style={s.rangee}>
           <View style={[s.direct, { backgroundColor: K.blanc, borderColor: charte.jour.texte }]}>
-            <Text style={[s.directNb, { color: K.calme }]}>0</Text>
-            <Text style={[s.directTxt, { color: K.calme }]}>CALME</Text>
+            {/* Pas de serveur branché : on n'affiche JAMAIS « calme » sans données réelles */}
+            <Text style={[s.directNb, { color: p.texte2 }]}>—</Text>
+            <Text style={[s.directTxt, { color: p.texte2 }]}>SANS{'\n'}DONNÉES</Text>
           </View>
           <View style={[s.recherche, { backgroundColor: boutonFond, borderColor: p.boutonBord }]}>
             <Text style={[s.rechercheTxt, { color: p.texte }]}>Où vas-tu ?</Text>
@@ -120,7 +139,8 @@ function Accueil() {
         </View>
       </SafeAreaView>
 
-      <Immeubles mode={mode} />
+      <Immeubles mode={m} />
+      <StatusBar style={m === 'nuit' ? 'light' : 'dark'} />
       <SafeAreaView edges={['bottom']} style={s.dock}>
         <Pressable accessibilityRole="button" accessibilityLabel="Photo" style={[s.camera, { backgroundColor: K.blanc, borderColor: K.camera }]} />
         <Pressable accessibilityRole="button" accessibilityLabel="Signaler" onPress={() => setSignaler(true)}>
@@ -148,36 +168,82 @@ function Accueil() {
   );
 }
 
+/* ---------- Écran de lancement (toujours nocturne : référence 1) ---------- */
+function Lancement() {
+  const L = charte.lancement;
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      <Svg width="100%" height="100%" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={L.fond[0]} /><Stop offset=".45" stopColor={L.fond[1]} /><Stop offset="1" stopColor={L.fond[2]} />
+          </LinearGradient>
+        </Defs>
+        <Rect width={400} height={860} fill="url(#ciel)" />
+        <G fill="none" stroke={L.pointilles} strokeWidth={2.2} strokeDasharray="5 7" opacity={0.7}>
+          <Path d="M200 -10 C190 80 230 160 210 260 C195 340 230 420 215 500" />
+          <Path d="M-10 230 C60 260 120 240 190 240 C260 240 300 300 340 330 S390 330 410 310" />
+        </G>
+        {[[318, 175, 'rixe'], [74, 250, 'bouchon'], [350, 312, 'foule'], [64, 600, 'vol'], [128, 735, 'sos']].map(([x, y, c], i) => (
+          <G key={i} x={x as number} y={y as number}>
+            <Path d="M0 0 C-5 -9 -13 -14 -13 -23 A13 13 0 1 1 13 -23 C13 -14 5 -9 0 0z" fill={(charte.categories as Record<string, string>)[c as string]} />
+            <Circle cy={-23} r={5} fill={K.blanc} />
+          </G>
+        ))}
+        {[0, 34, 70, 116, 150, 200, 240, 286, 322, 372].map((x, i) => {
+          const h = [120, 90, 160, 70, 200, 110, 150, 95, 180, 130][i];
+          return <G key={i}><Rect x={x} y={860 - h} width={30 + (i % 3) * 6} height={h} rx={3} fill={L.immeuble} />
+            {[0, 1, 2, 3].map(r => (r * 22 + 14 < h) && (i + r) % 2 ? <Rect key={r} x={x + 8} y={860 - h + 12 + r * 22} width={5} height={7} fill={charte.nuit.fenetre} /> : null)}</G>;
+        })}
+      </Svg>
+      <View style={s.lancementCentre}>
+        <Hibou taille={190} />
+        <View style={[s.anneau, { borderColor: L.anneaux }]} />
+        <Text style={[s.lancementLogo, { color: K.blanc }]}>houhou</Text>
+        <Text style={[s.slogan, { color: L.slogan }]}>Un hibou averti en vaut deux.</Text>
+      </View>
+    </View>
+  );
+}
+
 export default function App() {
-  return <SafeAreaProvider><Accueil /></SafeAreaProvider>;
+  const [polices] = useFonts({ Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold });
+  const [lance, setLance] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setLance(false), 2600); return () => clearTimeout(t); }, []);
+  if (!polices) return <View style={{ flex: 1, backgroundColor: charte.lancement.fond[0] }} />;
+  return <SafeAreaProvider>{lance ? <Pressable style={{ flex: 1 }} onPress={() => setLance(false)} accessibilityLabel="Entrer dans Houhou"><Lancement /></Pressable> : <Accueil />}</SafeAreaProvider>;
 }
 
 const D = charte.dimensions, T = charte.police.tailles;
 const s = StyleSheet.create({
   barre: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingTop: 6 },
-  logo: { fontFamily: charte.police.famille, fontSize: T.logo, fontWeight: '700' },
-  beta: { fontSize: T.petit - 1, fontWeight: '700', paddingHorizontal: 8, paddingVertical: 2, borderRadius: D.pastille.rayon, overflow: 'hidden' },
+  logo: { fontFamily: F.gras, fontSize: T.logo },
+  lancementCentre: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, marginTop: -60 },
+  anneau: { width: 200, height: 34, borderRadius: 100, borderWidth: 2.5, marginTop: -26, opacity: 0.85 },
+  lancementLogo: { fontFamily: F.gras, fontSize: T.logoLancement, letterSpacing: -2, marginTop: 18 },
+  slogan: { fontFamily: F.mi, fontSize: 21, textAlign: 'center', maxWidth: 300 },
+  beta: { fontSize: T.petit - 1, fontFamily: F.gras, paddingHorizontal: 8, paddingVertical: 2, borderRadius: D.pastille.rayon, overflow: 'hidden' },
   sos: { height: D.sos.hauteur, paddingHorizontal: 14, borderRadius: D.pastille.rayon, justifyContent: 'center', shadowOpacity: 1, shadowRadius: 0, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
-  sosTxt: { fontWeight: '800', fontSize: 15, letterSpacing: 1 },
+  sosTxt: { fontFamily: F.gras, fontSize: 15, letterSpacing: 1 },
   rond: { width: D.menu.diametre, height: D.menu.diametre, borderRadius: D.menu.diametre / 2, borderWidth: 1.5 },
   info: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: D.pastille.rayon, height: 38, marginHorizontal: 12, marginTop: 8, paddingHorizontal: 8 },
-  infoTag: { fontWeight: '800', fontSize: T.mini, paddingHorizontal: 9, paddingVertical: 3, borderRadius: D.pastille.rayon, overflow: 'hidden' },
-  infoTxt: { flex: 1, fontWeight: '600', fontSize: T.petit + 1 },
+  infoTag: { fontFamily: F.gras, fontSize: T.mini, paddingHorizontal: 9, paddingVertical: 3, borderRadius: D.pastille.rayon, overflow: 'hidden' },
+  infoTxt: { flex: 1, fontFamily: F.mi, fontSize: T.petit + 1 },
   rangee: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 12, marginTop: 10 },
   direct: { width: D.compteurDirect.diametre, height: D.compteurDirect.diametre, borderRadius: D.compteurDirect.diametre / 2, borderWidth: D.compteurDirect.bordure, alignItems: 'center', justifyContent: 'center' },
-  directNb: { fontSize: 28, fontWeight: '800' },
-  directTxt: { fontSize: 9, fontWeight: '800', letterSpacing: 1 },
+  directNb: { fontSize: 28, fontFamily: F.gras },
+  directTxt: { fontSize: 9, fontFamily: F.gras, letterSpacing: 1 },
   recherche: { flex: 1, height: D.recherche.hauteur, borderRadius: D.pastille.rayon, borderWidth: 1, justifyContent: 'center', paddingHorizontal: 18 },
-  rechercheTxt: { fontSize: 18, fontWeight: '700' },
+  rechercheTxt: { fontSize: 18, fontFamily: F.gras },
   immeubles: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   dock: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', paddingBottom: 10 },
   camera: { width: D.camera.diametre, height: D.camera.diametre, borderRadius: D.camera.diametre / 2, borderWidth: D.camera.anneau },
   voile: { flex: 1, justifyContent: 'flex-end' },
   feuille: { borderTopLeftRadius: D.feuille.rayon, borderTopRightRadius: D.feuille.rayon, padding: 18, paddingBottom: 34, gap: 14 },
-  feuilleTitre: { fontSize: T.titre, fontWeight: '700' },
+  feuilleTitre: { fontSize: T.titre, fontFamily: F.gras },
   grille: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   type: { width: '30%', minHeight: 86, alignItems: 'center', justifyContent: 'center', gap: 6 },
   puce: { width: 48, height: 48, borderRadius: 24 },
-  typeTxt: { fontSize: T.petit, fontWeight: '700', textAlign: 'center' },
-  aide: { fontSize: T.petit, textAlign: 'center' },
+  typeTxt: { fontSize: T.petit, fontFamily: F.gras, textAlign: 'center' },
+  aide: { fontFamily: F.normal, fontSize: T.petit, textAlign: 'center' },
 });

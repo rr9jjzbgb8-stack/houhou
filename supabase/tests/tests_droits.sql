@@ -36,6 +36,7 @@ grant execute on function test.refus(text, text, text) to anon, authenticated;
 \set B '\'bbbbbbbb-0000-0000-0000-000000000002\''
 \set C '\'cccccccc-0000-0000-0000-000000000003\''
 \set D '\'dddddddd-0000-0000-0000-000000000004\''
+\set E '\'eeeeeeee-0000-0000-0000-000000000005\''
 
 -- ===================== VISITEUR SANS COMPTE =====================
 set role anon;
@@ -85,7 +86,7 @@ select test.ok((select count(*) from public.profiles) = 1, 'B : ne voit que son 
 select test.ok((select count(*) from public.trusted_contacts) = 0, 'B : ne voit PAS les contacts de A');
 select test.ok((select count(*) from public.groups) = 0, 'B non membre : ne voit PAS le groupe');
 select test.ok((select count(*) from public.group_messages) = 0, 'B non membre : ne lit PAS les messages');
-select test.refus($$select public.join_group('ZZZZZZ')$$, 'code_invalide', 'code de groupe faux refusé');
+select test.ok(public.join_group('ZZZZZZZZZZ') is null, 'code de groupe faux : refusé sans erreur (compteur conservé)');
 select public.join_group(:'code_groupe');
 select test.ok((select count(*) from public.group_messages) = 1, 'B membre : lit les messages du groupe');
 select test.refus($$select public.send_group_message((select id from public.groups limit 1), 'Plaque GH 456 JK vue')$$, 'plaque_interdite', 'groupe : plaque refusée');
@@ -159,14 +160,106 @@ exception when others then
 end $$;
 reset role;
 
+-- ===================== CORRECTIONS DEMANDÉES PAR L'AUDIT (ChatGPT) =====================
+-- B. Pas de double comptage : C a observé « foule » ; son vote « toujours là » ne doit rien ajouter
+select observations as obs_avant from public.event_cards where categorie = 'foule' \gset
+set role authenticated;
+select set_config('request.jwt.claim.sub', :C, false);
+select public.vote_event((select id from public.event_cards where categorie = 'foule'), 'toujours_la');
+select test.ok((select observations from public.event_cards where categorie = 'foule') = :obs_avant,
+  'confirmations : une même personne (observation + vote) ne compte qu''une fois');
+reset role;
+
+-- C. Machine d'états : un événement terminé ne peut pas être rouvert par un vote
+insert into public.profiles (user_id, pseudo, adulte_declare) values (:E, 'Hibou E', true);
+set role authenticated;
+select set_config('request.jwt.claim.sub', :A, false);
+select public.create_observation('petards', 48.8700, 2.3600) as ev_p \gset
+select set_config('request.jwt.claim.sub', :B, false);
+reset role;
+delete from ops.rate_limits;   -- B a épuisé sa limite d'observations plus haut ; on repart propre pour la suite
+set role authenticated;
+select set_config('request.jwt.claim.sub', :B, false);
+select public.vote_event(:'ev_p', 'termine');
+select set_config('request.jwt.claim.sub', :C, false);
+select public.vote_event(:'ev_p', 'termine');
+select test.ok((select count(*) from public.event_cards where id = :'ev_p' and statut = 'termine') = 1, 'deux « c''est fini » : événement terminé');
+select set_config('request.jwt.claim.sub', :E, false);
+select test.refus(format($$select public.vote_event(%L, 'toujours_la')$$, :'ev_p'), 'evenement_clos', 'événement terminé : aucun vote ne le rouvre');
+reset role;
+
+-- D. Groupes : invitation révoquée, exclusion, dernier administrateur, limite d'essais conservée
+set role authenticated;
+select set_config('request.jwt.claim.sub', :A, false);
+select id as grp from public.groups limit 1 \gset
+select public.create_invitation(:'grp') as code2 \gset
+select test.ok(length(:'code2') = 10, 'invitation : code de 10 caractères');
+select public.revoke_invitations(:'grp');
+select set_config('request.jwt.claim.sub', :E, false);
+select test.ok(public.join_group(:'code2') is null, 'invitation révoquée : refusée');
+select set_config('request.jwt.claim.sub', :C, false);
+select test.refus(format($$select public.exclude_member(%L, %L)$$, :'grp', :B), 'reserve_admin_groupe', 'non-admin : ne peut pas exclure');
+select set_config('request.jwt.claim.sub', :A, false);
+select public.exclude_member(:'grp', :B);
+select set_config('request.jwt.claim.sub', :B, false);
+select test.ok((select count(*) from public.groups) = 0, 'membre exclu : perd l''accès immédiatement');
+-- E essaie 4 mauvais codes (+1 déjà ci-dessus = 5), puis le bon : refusé car la limite est atteinte
+select set_config('request.jwt.claim.sub', :A, false);
+select public.create_invitation(:'grp') as code3 \gset
+select set_config('request.jwt.claim.sub', :E, false);
+select public.join_group('AAAAAAAAAA'), public.join_group('BBBBBBBBBB'), public.join_group('CCCCCCCCCC'), public.join_group('DDDDDDDDDD');
+select test.ok(public.join_group(:'code3') is null, 'limite d''essais conservée malgré les échecs (anti-devinette)');
+reset role;
+delete from ops.rate_limits where user_id = :E;
+set role authenticated;
+select set_config('request.jwt.claim.sub', :E, false);
+select test.ok(public.join_group(:'code3') = :'grp', 'bon code (hors limite) : accès accordé');
+select set_config('request.jwt.claim.sub', :A, false);
+select public.leave_group(:'grp');
+reset role;
+select test.ok((select role from public.group_members where group_id = :'grp' and user_id = :E) = 'admin',
+  'départ du dernier administrateur : le membre restant devient administrateur');
+
+-- G. Coupures appliquées par le serveur
+set role authenticated;
+select set_config('request.jwt.claim.sub', :C, false);
+select public.admin_couper('categorie:foule', '*', 'Test : catégorie coupée');
+select public.admin_couper('messages_groupes', '*', 'Test : messages coupés');
+select public.admin_couper_zone('test-zone', 48.80, 48.82, 2.40, 2.42, 'Test : zone coupée');
+select set_config('request.jwt.claim.sub', :A, false);
+select test.refus($$select public.create_observation('foule', 48.86, 2.30)$$, 'categorie_desactivee', 'coupure : catégorie suspendue');
+select test.refus($$select public.create_observation('bouchon', 48.81, 2.41)$$, 'zone_suspendue', 'coupure : zone géographique suspendue');
+select set_config('request.jwt.claim.sub', :E, false);
+select test.refus(format($$select public.send_group_message(%L, 'Bonjour')$$, :'grp'), 'messages_suspendus', 'coupure : messages de groupe suspendus');
+reset role;
+
+-- E. Suppression de compte effective (données ; le compte d'authentification est supprimé par la fonction serveur)
+set role authenticated;
+select set_config('request.jwt.claim.sub', :A, false);
+select public.request_account_deletion();
+select test.refus($$select public.create_observation('bouchon', 48.83, 2.33)$$, 'compte_en_suppression', 'demande de suppression : plus d''action possible');
+reset role;
+select test.ok((select count(*) from ops.executer_suppressions()) = 1, 'suppression : demande exécutée');
+select test.ok(not exists (select 1 from public.profiles where user_id = :A), 'suppression : profil effacé');
+select test.ok(not exists (select 1 from public.trusted_contacts where user_id = :A), 'suppression : contacts de confiance effacés');
+select test.ok(not exists (select 1 from private.events where auteur = :A), 'suppression : plus aucun événement rattaché à la personne');
+select test.ok(not exists (select 1 from public.group_members where user_id = :A), 'suppression : plus membre d''aucun groupe');
+
+-- F. Conservation : 30 jours après la fin, l'événement disparaît entièrement ; seules les statistiques restent
+update private.events set expire_le = now() - interval '40 days', fin = now() - interval '40 days' where id = :'ev_p';
+select ops.purger();
+select test.ok(not exists (select 1 from private.events where id = :'ev_p'), 'conservation : événement supprimé après 30 jours');
+select test.ok(not exists (select 1 from private.event_votes where event_id = :'ev_p'), 'conservation : votes supprimés avec lui');
+select test.ok((select sum(evenements) from ops.stats_quotidiennes) >= 1, 'conservation : seules des statistiques anonymes restent');
+
 -- ===================== INTERRUPTEUR DE COUPURE + CONSERVATION =====================
 set role authenticated;
 select set_config('request.jwt.claim.sub', :C, false);
 select public.admin_couper('publication', '*', 'Test de coupure d''urgence');
 reset role;
 set role authenticated;
-select set_config('request.jwt.claim.sub', :A, false);
-select test.refus($$select public.create_observation('ferme', 48.81, 2.31)$$, 'publication_suspendue', 'interrupteur : publication coupée à distance');
+select set_config('request.jwt.claim.sub', :E, false);
+select test.refus($$select public.create_observation('ferme', 48.85, 2.31)$$, 'publication_suspendue', 'interrupteur : publication coupée à distance');
 reset role;
 update public.group_messages set expire_le = now() - interval '1 minute';
 select ops.purger();

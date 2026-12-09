@@ -1,7 +1,6 @@
 {
   "name": "houhou",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "charte": "node packages/charte/scripts/generer.mjs",
     "verifier:couleurs": "node packages/charte/scripts/verifier-couleurs.mjs",

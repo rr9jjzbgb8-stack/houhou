@@ -47,8 +47,10 @@ create table private.events (
   lng double precision not null check (lng between -180 and 180),
   auteur uuid references public.profiles(user_id) on delete set null,
   source text not null default 'citoyen' check (source in ('citoyen','officiel')),
+  -- Machine d'états : nouveau → corrobore/conteste → termine (fini sur le terrain) | expire (validité écoulée)
+  -- | retire (modération). termine/expire/retire sont TERMINAUX : plus aucun vote ni recalcul ne les rouvre.
   statut text not null default 'nouveau' check (statut in
-    ('nouveau','en_attente','corrobore','confirme_officiel','conteste','termine','retire')),
+    ('nouveau','en_attente','corrobore','confirme_officiel','conteste','termine','expire','retire')),
   debut timestamptz not null default now(),
   expire_le timestamptz not null,
   fin timestamptz,
@@ -130,10 +132,13 @@ create table public.group_members (
   primary key (group_id, user_id)
 );
 create table private.group_invitations (
+  id uuid primary key default gen_random_uuid(),
   group_id uuid not null references public.groups(id) on delete cascade,
-  code_hache text not null unique,           -- jamais le code en clair
+  code_hache text not null unique,           -- jamais le code en clair ; code de 10 caractères (~49 bits)
+  cree_par uuid,
   expire_le timestamptz not null,
-  usages_restants integer not null default 50
+  usages_restants integer not null default 20,
+  revoquee boolean not null default false
 );
 create table public.group_messages (
   id uuid primary key default gen_random_uuid(),
@@ -264,6 +269,22 @@ create table ops.rate_limits (
   fenetre timestamptz not null,
   compte integer not null default 0,
   primary key (user_id, action, fenetre)
+);
+-- Zones géographiques coupées (rectangle) : publication suspendue dans la zone
+create table ops.zones_coupees (
+  nom text primary key,
+  lat_min double precision not null, lat_max double precision not null,
+  lng_min double precision not null, lng_max double precision not null,
+  motif text not null,
+  actif boolean not null default true,
+  maj_le timestamptz not null default now()
+);
+-- Statistiques agrégées (sans personne ni position) conservées après suppression des événements
+create table ops.stats_quotidiennes (
+  jour date not null,
+  categorie text not null,
+  evenements integer not null default 0,
+  primary key (jour, categorie)
 );
 create table ops.data_retention_rules (
   objet text primary key,
