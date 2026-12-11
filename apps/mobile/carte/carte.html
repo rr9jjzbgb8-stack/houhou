@@ -38,6 +38,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .trip{position:absolute;left:12px;z-index:5;border:0;background:linear-gradient(180deg,#FFD866,#F2B54A);color:var(--ink);font:700 11.5px Fredoka;padding:4px 10px;border-radius:99px;box-shadow:0 3px 0 #B07A14,0 6px 12px #0004}
 .trip.on{background:linear-gradient(180deg,#3FD39A,#14996C);color:#fff;box-shadow:0 3px 0 #0B6B4A,0 6px 12px #0004}
 .chs{display:flex;flex-wrap:wrap;gap:7px}.chs button{border:0;border-radius:14px;height:42px;padding:0 14px;background:#3A3470;color:#fff;font:700 15px Fredoka}.chs button.on{background:var(--yellow);color:var(--ink)}
+.comm{display:flex;align-items:center;gap:14px}.comm p{margin:0;font-size:13.5px;color:var(--lav);line-height:1.35}
+#commBtn{position:relative;flex:none;width:122px;height:122px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 30%,#F25A68,#C81F33 70%);color:#fff;box-shadow:0 6px 0 #8A0F20,0 0 0 8px #E0303F33;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 16px/1.1 Fredoka;touch-action:none;-webkit-touch-callout:none}
+#commBtn small{font-size:11px;font-weight:600;opacity:.85;margin-top:4px}#commBtn svg{position:absolute;inset:-6px;width:134px;height:134px;transform:rotate(-90deg)}
+#commBtn .r0{fill:none;stroke:#ffffff30;stroke-width:5}#commBtn .r1{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#commBtn.hold{transform:scale(.96)}
+.motifs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.motifs[hidden]{display:none}.motifs button{border:0;border-radius:14px;min-height:48px;background:#3A3470;color:#fff;font:600 14.5px Fredoka;padding:6px 8px}
+.gestes{margin:0;padding-left:20px;font-size:14px;line-height:1.5;color:#E4DCFF}
+.tick.urg{background:#C81F33;box-shadow:0 0 0 2px #fff,0 0 18px #E0303F;animation:urgB 1s steps(2,start) infinite}.tick.urg>b{background:#fff;color:#C81F33}@keyframes urgB{50%{background:#8A0617}}
+#flash{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 0 7px #E0303F,inset 0 0 60px #E0303F99;opacity:0}#flash.on{animation:fl .7s ease-in-out 4}@keyframes fl{50%{opacity:1}}
 .big.ok{background:linear-gradient(180deg,#3FD39A,#14996C);color:#fff;box-shadow:0 5px 0 #0B6B4A}
 #senior{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 18px);background:#1E1A3E;color:#fff;overflow:auto}
 body.jour #senior{background:#FBF0DE;color:var(--ink)}
@@ -142,9 +151,17 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 <div class="veil" id="veil"></div>
 <div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Ce sera placé au centre de la carte</p><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div><button id="cfmStop" class="big" style="display:none;background:#E0303F;color:#fff;box-shadow:0 5px 0 #8A0F20">🛑 Arrêter mon alerte</button></div></div>
 <div class="sheet" id="shSOS"><div class="grab"></div><h3 style="color:#FF6B78">Quelqu'un est en danger ?</h3><p class="s">Priorité : prévenir les secours.<br>Ensuite, la communauté.</p>
- <div class="nums"><a class="num r" href="tel:112"><b>112</b><small>Urgences<br>Europe</small></a><a class="num" href="tel:17"><b>17</b><small>Police<br>secours</small></a><a class="num" href="tel:15"><b>15</b><small>SAMU</small></a><a class="num" href="sms:114"><b>114</b><small>Par SMS<br>(sourds)</small></a></div>
- <div class="sec">ENSUITE · PRÉVIENS LA COMMUNAUTÉ</div>
- <button class="big y" id="bComm">J'ai besoin d'aide ici</button>
+ <div class="sec">1 · APPELLE LES SECOURS</div>
+ <div class="nums"><a class="num r" href="tel:112"><b>112</b><small>Urgences<br>Europe</small></a><a class="num" href="tel:17"><b>17</b><small>Police<br>secours</small></a><a class="num" href="tel:15"><b>15</b><small>SAMU</small></a><a class="num" href="tel:18"><b>18</b><small>Pompiers</small></a></div>
+ <p class="s" style="margin:8px 0 0;font-size:12.5px">Sourd ou malentendant : SMS au <a href="sms:114" style="color:#fff">114</a>.</p>
+ <div class="sec">2 · PRÉVIENS LA COMMUNAUTÉ AUTOUR DE TOI</div>
+ <div class="comm"><button id="commBtn" aria-label="J'ai besoin d'aide : appui long 2 secondes pour envoyer tout de suite"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" class="r0"/><circle cx="60" cy="60" r="55" class="r1" id="commProg" pathLength="100"/></svg><b>J'ai besoin<br>d'aide</b><small>maintiens 2 s</small></button>
+ <p>👆 <b>Appui long (2 s)</b> : ton alerte part tout de suite, sans motif.<br>Appui court : tu choisis le motif.</p></div>
+ <div class="motifs" id="motifs" hidden><button data-m="Malaise : j'ai besoin qu'on vienne m'aider">🫨 Malaise</button><button data-m="Je me sens suivi·e">👣 Je me sens suivi·e</button><button data-m="Je me sens menacé·e : n'intervenez pas, appelez le 17">🚨 Je me sens menacé·e</button><button data-m="Je suis blessé·e ou perdu·e">🩹 Blessé·e ou perdu·e</button><button data-m="Demande d'aide">❓ Autre</button></div>
+ <div class="sec">3 · APPELLE UN PROCHE</div>
+ <button class="big" id="sosProche" style="background:#7B5CD6;color:#fff;box-shadow:0 5px 0 #4B3596;margin-top:0">📞 Appeler mon proche</button>
+ <div class="sec">4 · LES GESTES QUI SAUVENT</div>
+ <ul class="gestes"><li>Ne t'approche pas si l'agresseur est encore là.</li><li>Plaie qui saigne : appuie fort dessus avec un linge propre.</li><li>Ne retire jamais un objet planté dans le corps.</li><li>Parle à la personne, couvre-la, reste avec elle jusqu'aux secours.</li></ul>
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="sheet" id="shMenu"><div class="grab"></div><h3>Menu</h3><p class="s">Un hibou averti en vaut deux</p>
@@ -184,6 +201,7 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 <g><animateTransform attributeName="transform" type="translate" values="0 0;-11 -2;-11 -2;0 0;11 -1;11 -1;0 0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="4.5s" repeatCount="indefinite"/>
 <circle cx="375.5" cy="838" r="24" fill="#1D1546"/><circle cx="490.5" cy="838" r="24" fill="#1D1546"/><circle cx="384.5" cy="828" r="8" fill="#fff"/><circle cx="499.5" cy="828" r="8" fill="#fff"/></g></svg></div>
 <div id="onb"><div class="bg"></div><div class="in"><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
+<div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
 <script>
@@ -326,10 +344,12 @@ async function meteo(){try{const r=await fetch('https://api.open-meteo.com/v1/fo
  $('#wxI').textContent=WX(c.weather_code,c.is_day);$('#wxT').textContent=Math.round(c.temperature_2m)+'°';}catch(e){$('#wxT').textContent='--°';}}
 meteo();setInterval(meteo,15*60000);
 // ===== bandeau d'infos (actu.php sur le serveur, sinon exemples)
-const DEMO=[{t:'Marchés de Noël : grosse affluence, garde ton sac contre toi',s:'Houhou'},{t:'Chat perdu près de Bastille : Mistigri, roux, collier bleu 🐾',s:'Houhou'},{t:'Pluie annoncée : chaussée glissante sur le périphérique',s:'Houhou'}];
-function tickPaint(L){const h=L.map(x=>(x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t))+`<small>${esc(x.s||'')}</small>`).join('<i>•</i>');
+const DEMO=[{t:'Marchés de Noël : grosse affluence, garde ton sac contre toi',s:'Houhou',k:'attention'},{t:'Chat perdu près de Bastille : Mistigri, roux, collier bleu',s:'Houhou',k:'paris'},{t:'Pluie annoncée : chaussée glissante sur le périphérique',s:'Houhou',k:'meteo'}];
+const KE={urgent:'🚨',trafic:'🚇',attention:'⚠️',meteo:'🌦️',sortir:'🎨',paris:'📍',monde:'🌍'};
+function tickPaint(L){const urg=L.some(x=>x.k==='urgent');$('#tick').classList.toggle('urg',urg);if(urg&&!tickPaint.fl){tickPaint.fl=1;haptic();const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');}
+ const h=L.map(x=>(KE[x.k]?KE[x.k]+' ':'')+(x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t))+`<small>${esc(x.s||'')}</small>`).join('<i>•</i>');
  const tr=$('#tr');tr.innerHTML=h;tr.style.setProperty('--d',Math.max(30,Math.round(tr.textContent.length/6))+'s');}
-async function actu(){try{const r=await fetch('actu.php',{cache:'no-store'});const j=await r.json();if(j.items&&j.items.length){tickPaint(j.items.slice(0,12));return;}}catch(e){}tickPaint(DEMO);}
+async function actu(){try{const r=await fetch('actu.php',{cache:'no-store'});const j=await r.json();if(j.items&&j.items.length){tickPaint(j.items.slice(0,14));return;}}catch(e){}tickPaint(DEMO);}
 actu();setInterval(actu,10*60000);
 // ===== ouverture : image Houhou, puis présentation, puis la carte
 const OWLBIG=$('#bOwl').innerHTML.replace('width="76" height="83"','width="170" height="184"');
@@ -351,6 +371,14 @@ $('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)
  else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
 $('#bZones').addEventListener('click',()=>{zonesOn=!zonesOn;$('#bZones').classList.toggle('on',zonesOn);applyZones();if(zonesOn){if(map.getZoom()>11.2)map.easeTo({zoom:10.8,pitch:0,duration:900});toast('Zones : là où il y a eu le plus de signalements récents.');}});
 document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$('#cfm').style.display='none';$('#results').style.display='none';$('#q').value='';$('#q').blur();document.querySelectorAll('.mapboxgl-popup').forEach(p=>p.remove());});$('#bSOS').addEventListener('click',()=>{haptic();open('#shSOS')});
-$('#bComm').addEventListener('click',()=>{haptic();report('sos','Demande d\'aide')});
+// ===== SOS : appui long = alerte tout de suite, appui court = motif
+(()=>{const btn=$('#commBtn'),prog=$('#commProg'),HOLD=2000;let t0=0,raf=0,fired=false,holding=false;
+ const reset=()=>{cancelAnimationFrame(raf);holding=false;btn.classList.remove('hold');prog.style.strokeDashoffset=100;};
+ const tick=()=>{const p=Math.min(1,(performance.now()-t0)/HOLD);prog.style.strokeDashoffset=100-100*p;if(p>=1){fired=true;reset();haptic();report('sos','Besoin d\'aide (alerte rapide)');return;}raf=requestAnimationFrame(tick);};
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();fired=false;holding=true;t0=performance.now();btn.classList.add('hold');raf=requestAnimationFrame(tick);});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>{if(!holding)return;const short=!fired&&performance.now()-t0<HOLD;reset();if(short&&ev==='pointerup'){haptic();$('#motifs').hidden=false;$('#motifs').scrollIntoView({behavior:'smooth',block:'nearest'});}}));
+ btn.addEventListener('contextmenu',e=>e.preventDefault());
+ $('#motifs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();$('#motifs').hidden=true;report('sos',b.dataset.m);});
+ $('#sosProche').addEventListener('click',()=>$('#snProche').click());})();
 $('#bCam').addEventListener('click',()=>toast('Photo rapide : bientôt (visages floutés automatiquement).'));
 </script></body></html>
