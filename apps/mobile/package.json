@@ -8,19 +8,19 @@
     "verifier": "tsc --noEmit && node ../../packages/charte/scripts/verifier-couleurs.mjs",
     "compiler-ios": "expo export --platform ios"
   },
-  "_versions": "Versions fixées le 11/12/2026 lors de la 1re compilation réussie (Expo SDK 54) : TypeScript 0 erreur, export iOS et Android OK.",
+  "_versions": "SDK 58 (12/12/2026) pour correspondre à Expo Go 58 sur l'iPhone de Hakim : TypeScript sans erreur, bundle iOS OK. Expo Go 58 exige une connexion Expo CLI au même compte.",
   "dependencies": {
-    "expo": "~54.0.0",
-    "expo-font": "~14.0.12",
-    "expo-status-bar": "~3.0.9",
     "@expo-google-fonts/fredoka": "*",
-    "react": "19.1.0",
-    "react-native": "0.81.5",
-    "react-native-svg": "15.12.1",
-    "react-native-safe-area-context": "~5.6.0"
+    "expo": "~58.1.2",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
   },
   "devDependencies": {
-    "typescript": "~5.9.2",
-    "@types/react": "~19.1.10"
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
   }
 }
