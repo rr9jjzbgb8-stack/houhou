@@ -69,7 +69,21 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 .cam,.sos{position:relative;overflow:hidden}.cam{width:54px;height:54px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 50% 30%,#6EA8FA,#2A4FCB 72%);box-shadow:0 5px 0 #1B2F86,0 10px 20px #2A4FCB55;display:grid;place-items:center}.cam svg *{stroke:#fff}.cam::after,.sos::after{content:"";position:absolute;left:16%;top:7%;width:56%;height:34%;border-radius:50%;background:linear-gradient(180deg,#ffffffcc,#ffffff00);pointer-events:none}
 .sos{width:54px;height:54px;border-radius:50%;border:3.5px solid #fff;background:radial-gradient(circle at 35% 30%,#F25A68,#C81F33 70%);color:#fff;font:700 17px Fredoka;letter-spacing:1px;box-shadow:0 4px 0 #8A0F20,0 0 0 6px #E0303F33,0 10px 20px #0006}
 .owl{width:76px;height:83px;border:0;background:none;padding:0;filter:drop-shadow(0 10px 14px #0008);animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
-.owl .eyes{animation:lk2 4s ease-in-out infinite}@keyframes lk2{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-4px)}60%,80%{transform:translateX(4px)}90%,100%{transform:translateX(0)}}
+.owl .eyes{animation:lk2 4s ease-in-out infinite}
+.owl .blink{transform-box:fill-box;transform-origin:center;animation:blk 5.5s infinite}@keyframes blk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.owl .brR{transform-box:fill-box;transform-origin:left center;animation:brw 7s ease-in-out infinite}@keyframes brw{0%,60%,100%{transform:none}66%,80%{transform:translateY(-3px) rotate(-10deg)}}
+/* ouverture */
+#splash{position:fixed;inset:0;z-index:60;background:#1B1650;transition:opacity .6s}#splash svg{width:100%;height:100%;display:block}#splash.out{opacity:0;pointer-events:none}
+#onb{position:fixed;inset:0;z-index:59;display:none;flex-direction:column;color:#fff;background:#1B1650;overflow:hidden}
+#onb{background:radial-gradient(120% 70% at 50% 30%,#3A2F8C,#1B1650 70%)}#onb .bg{position:absolute;left:0;right:0;bottom:0;height:17%;background:url(accueil.jpg) center bottom/100% auto no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+#onb .in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 22px)}
+#onb .vis{flex:1;display:grid;place-items:center}
+#onb h2{margin:0 0 8px;font:700 27px/1.15 Fredoka;text-align:center}#onb p{margin:0 0 18px;font:500 17px/1.4 Fredoka;text-align:center;color:#E4DCFF}
+#onb .dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}#onb .dots i{width:8px;height:8px;border-radius:9px;background:#ffffff55;transition:width .3s}#onb .dots i.on{width:24px;background:var(--yellow)}
+#onb .nav{display:flex;gap:10px}#onb .nav button{flex:1;min-height:56px;border:0;border-radius:20px;font:700 17px Fredoka}
+#onb .skip{background:#ffffff1c;color:#fff}#onb .next{background:linear-gradient(180deg,#FFD866,#F2B54A);color:var(--ink);box-shadow:0 5px 0 #B07A14}
+#onb .bub{display:flex;gap:14px}#onb .bub span{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 8px 18px #0006}
+#onb .owl::before{display:none}#onb .owl::after{width:150px}#onb .sl{animation:sl .45s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{opacity:0;transform:translateX(30px)}}@keyframes lk2{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-4px)}60%,80%{transform:translateX(4px)}90%,100%{transform:translateX(0)}}
 .owl{position:relative}.owl::after{content:"";position:absolute;left:50%;bottom:-5px;width:84px;height:17px;transform:translateX(-50%);border-radius:50%;border:2.5px solid #F7C548;background:radial-gradient(closest-side,#F7C54866,#F2B54A00);box-shadow:0 0 14px #F7C548AA;z-index:-1}.owl svg{filter:drop-shadow(0 0 10px #F7C54866)}
 .dock{align-items:center!important}
 .owl::before{content:"Signaler";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font:700 12px Fredoka,sans-serif;color:#fff;background:#2E1A4ACC;border:1.5px solid #F7C548;padding:1px 10px;border-radius:99px;white-space:nowrap;z-index:2}
@@ -114,7 +128,15 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 </div>
 <div class="dock">
  <button class="sos" id="bSOS" aria-label="SOS">SOS</button>
- <button class="owl" id="bOwl" aria-label="Signaler"><svg width="76" height="83" viewBox="0 0 100 108"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EA8FA"/><stop offset=".55" stop-color="#4A7FEA"/><stop offset="1" stop-color="#2A4FCB"/></linearGradient></defs><path d="M29 30 L24 8 L46 22z M71 30 L76 8 L54 22z" fill="#4A7FEA"/><path d="M50 97 C39 78 10 62 10 42 A40 40 0 1 1 90 42 C90 62 61 78 50 97z" fill="url(#og)"/><circle cx="36" cy="40" r="13" fill="#fff"/><circle cx="64" cy="40" r="13" fill="#fff"/><g class="eyes"><circle cx="38" cy="42" r="6" fill="#1E1A3E"/><circle cx="66" cy="42" r="6" fill="#1E1A3E"/><circle cx="40" cy="39.5" r="2" fill="#fff"/><circle cx="68" cy="39.5" r="2" fill="#fff"/></g><g stroke="#1E1A3E" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M27 21 Q36 17 45 21"/><path d="M55 21 Q64 17 73 21"/></g><path d="M45 54 L55 54 L50 63z" fill="#F7C548"/></svg></button>
+ <button class="owl" id="bOwl" aria-label="Signaler"><svg width="76" height="83" viewBox="0 0 100 108"><defs><radialGradient id="ob" cx="38%" cy="28%" r="75%"><stop offset="0" stop-color="#8CBDFF"/><stop offset=".5" stop-color="#4F86EE"/><stop offset="1" stop-color="#2B4FC6"/></radialGradient><linearGradient id="orim" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".13" stop-color="#fff" stop-opacity="0"/><stop offset=".87" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient><radialGradient id="oeye" cx="45%" cy="40%" r="60%"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#DDE5F6"/></radialGradient><filter id="obl"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+<path d="M23 24 L20 8 L34 18z M77 24 L80 8 L66 18z" fill="#4A7FEA"/><path d="M23 24 L20 8 L26 14z M77 24 L80 8 L74 14z" fill="#8CBDFF"/>
+<path d="M50 101 C40 85 7 67 7 45 A43 41 0 1 1 93 45 C93 67 60 85 50 101z" fill="url(#ob)"/>
+<path d="M50 101 C40 85 7 67 7 45 A43 41 0 1 1 93 45 C93 67 60 85 50 101z" fill="url(#orim)"/>
+<ellipse cx="33" cy="20" rx="17" ry="7" transform="rotate(-18 33 20)" fill="#fff" opacity=".45" filter="url(#obl)"/>
+<g class="blink"><circle cx="35" cy="47" r="14.5" fill="url(#oeye)"/><circle cx="65" cy="47" r="14.5" fill="url(#oeye)"/>
+<g class="eyes"><circle cx="37" cy="49" r="6.8" fill="#1D1546"/><circle cx="67" cy="49" r="6.8" fill="#1D1546"/><circle cx="39.6" cy="46.2" r="2.3" fill="#fff"/><circle cx="69.6" cy="46.2" r="2.3" fill="#fff"/></g></g>
+<g stroke="#1D1546" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M23 30 Q32 25 42 29"/><path class="brR" d="M58 27 Q67 21 77 25"/></g>
+<path d="M44.5 60 L55.5 60 L50 68.5z" fill="#F7C548" stroke="#E0A100" stroke-width="1" stroke-linejoin="round"/></svg></button>
  <button class="cam" id="bCam" aria-label="Photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7FEA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
 <div class="veil" id="veil"></div>
@@ -156,6 +178,12 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
  <button class="big y" id="tripGo">Je rentre · <span id="durL">45 min</span></button>
  <button class="big ok" id="tripOk" style="display:none">✅ Je suis bien arrivé</button>
  <p class="s" style="margin-top:10px;font-size:13px">Démo : rien n'est encore envoyé. Dans l'appli, ta tribu recevra un message, et une alerte si tu n'arrives pas à temps.</p></div>
+<div id="splash"><svg viewBox="0 0 852 1846" preserveAspectRatio="xMidYMin slice"><image href="accueil.jpg" width="852" height="1846"/>
+<ellipse cx="424" cy="1078" rx="186" ry="34" fill="none" stroke="#B9A9FF" stroke-width="3"><animate attributeName="opacity" values=".15;.8;.15" dur="2.4s" repeatCount="indefinite"/><animate attributeName="rx" values="170;200;170" dur="2.4s" repeatCount="indefinite"/></ellipse>
+<circle cx="375.5" cy="838" r="28.5" fill="#FDFDFE"/><circle cx="490.5" cy="838" r="28.5" fill="#FDFDFE"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-11 -2;-11 -2;0 0;11 -1;11 -1;0 0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="4.5s" repeatCount="indefinite"/>
+<circle cx="375.5" cy="838" r="24" fill="#1D1546"/><circle cx="490.5" cy="838" r="24" fill="#1D1546"/><circle cx="384.5" cy="828" r="8" fill="#fff"/><circle cx="499.5" cy="828" r="8" fill="#fff"/></g></svg></div>
+<div id="onb"><div class="bg"></div><div class="in"><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
 <script>
@@ -210,7 +238,7 @@ let zonesOn=false;
 function applyZones(){if(!map.getLayer('houhou-zones'))return;map.setPaintProperty('houhou-zones','heatmap-radius',zonesOn?['interpolate',['exponential',1.5],['zoom'],9,22,12,46,16,90]:['interpolate',['exponential',1.5],['zoom'],10,10,16,34]);map.setPaintProperty('houhou-zones','heatmap-opacity',zonesOn?0.75:0.45);}
 map.on('style.load',()=>{applyZones();['houhou-alertes','houhou-alertes-halo','houhou-alertes-rue'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','none')});drawAlerts();});
 setInterval(()=>{ALERTS.forEach((a,i)=>{a.t++;const m=markers[i];if(m&&m.getElement)m.getElement().style.opacity=ageOp(a.t);});},60000);
-map.on('load',()=>{setMe([2.3522,48.8566]);setTimeout(()=>toast('Bienvenue ! Voici Paris en direct. Cherche n\'importe quelle ville en haut.'),900);});
+map.on('load',()=>{setMe([2.3522,48.8566]);});
 // villes rapides
 const CITIES=[['Paris',2.3470,48.8590,11.4],['Île-de-France',2.40,48.86,9.4],['Saint-Denis',2.3574,48.9362,13.4],['Versailles',2.1301,48.8049,13.4],['Lyon',4.8357,45.7640,12.6],['Marseille',5.3698,43.2965,12.4],['Londres',-0.1276,51.5072,12.2],['New York',-73.9855,40.7580,12.4]];
 if(0)$('#chips').innerHTML=CITIES.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
@@ -303,6 +331,21 @@ function tickPaint(L){const h=L.map(x=>(x.u?`<a href="${esc(x.u)}" target="_blan
  const tr=$('#tr');tr.innerHTML=h;tr.style.setProperty('--d',Math.max(30,Math.round(tr.textContent.length/6))+'s');}
 async function actu(){try{const r=await fetch('actu.php',{cache:'no-store'});const j=await r.json();if(j.items&&j.items.length){tickPaint(j.items.slice(0,12));return;}}catch(e){}tickPaint(DEMO);}
 actu();setInterval(actu,10*60000);
+// ===== ouverture : image Houhou, puis présentation, puis la carte
+const OWLBIG=$('#bOwl').innerHTML.replace('width="76" height="83"','width="170" height="184"');
+const ONB=[
+ {v:`<div class="owl" style="width:170px;height:184px;animation:bob 1.4s ease-in-out infinite alternate">${OWLBIG}</div>`,t:'Ton hibou veille sur la ville',p:'La carte montre en direct ce qui se passe autour de toi : alertes, entraide, infos.'},
+ {v:`<div class="bub">${['rixe','vol','foule'].map(k=>`<span style="background:${CAT[k].c}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${CAT[k].i}</svg></span>`).join('')}</div>`,t:'Signaler, c\'est deux gestes',p:'Touche le hibou, choisis une bulle, confirme. Les voisins confirment derrière toi.'},
+ {v:`<div class="sos" style="width:120px;height:120px;font-size:38px;display:grid;place-items:center">SOS</div>`,t:'Les secours d\'abord',p:'En danger : appelle le 112 (17 police, 15 SAMU). Ensuite, préviens la communauté. N\'interviens jamais toi-même.'},
+ {v:`<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><span class="trip" style="position:static;font-size:22px;padding:12px 22px">🏠 Je rentre</span><span style="font-size:64px">👵</span></div>`,t:'Rentrer serein, ensemble',p:'Ta tribu suit ton trajet jusqu\'à ton arrivée. Pour les aînés, le mode senior : trois gros boutons.'}];
+let oi=0;const onb=$('#onb');
+function onbGo(i){oi=i;const d=ONB[i];$('#onbVis').innerHTML=`<div class="sl">${d.v}</div>`;$('#onbTxt').innerHTML=`<div class="sl"><h2>${d.t}</h2><p>${d.p}</p></div>`;
+ $('#onbDots').innerHTML=ONB.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('#onbNext').textContent=i===ONB.length-1?'C\'est parti !':'Suivant';}
+const onbEnd=()=>{onb.style.transition='opacity .5s';onb.style.opacity='0';setTimeout(()=>{onb.style.display='none'},500);setTimeout(()=>toast('Bienvenue ! Voici ta ville en direct.'),600);};
+$('#onbNext').addEventListener('click',()=>{haptic();oi<ONB.length-1?onbGo(oi+1):onbEnd();});$('#onbSkip').addEventListener('click',onbEnd);
+let ox=null;onb.addEventListener('touchstart',e=>{ox=e.touches[0].clientX},{passive:true});onb.addEventListener('touchend',e=>{if(ox===null)return;const dx=e.changedTouches[0].clientX-ox;ox=null;if(dx<-50&&oi<ONB.length-1)onbGo(oi+1);else if(dx>50&&oi>0)onbGo(oi-1);});
+const SP=$('#splash');let spDone=false;const spEnd=()=>{if(spDone)return;spDone=true;onbGo(0);onb.style.display='flex';SP.classList.add('out');setTimeout(()=>SP.remove(),700);};
+SP.addEventListener('click',spEnd);setTimeout(spEnd,2800);
 $('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const a=b.dataset.a;close();
  if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
  else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
