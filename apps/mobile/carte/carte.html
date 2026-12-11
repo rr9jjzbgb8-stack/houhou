@@ -47,6 +47,28 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .gestes{margin:0;padding-left:20px;font-size:14px;line-height:1.5;color:#E4DCFF}
 .tick.urg{background:#C81F33;box-shadow:0 0 0 2px #fff,0 0 18px #E0303F;animation:urgB 1s steps(2,start) infinite}.tick.urg>b{background:#fff;color:#C81F33}@keyframes urgB{50%{background:#8A0617}}
 #flash{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 0 7px #E0303F,inset 0 0 60px #E0303F99;opacity:0}#flash.on{animation:fl .7s ease-in-out 4}@keyframes fl{50%{opacity:1}}
+.meH{display:flex;align-items:center;gap:14px}.meH h3{margin:0;text-align:left;font-size:24px}.meH small{color:var(--lav)}
+.lvBar{height:12px;border-radius:9px;background:#ffffff20;margin-top:12px;overflow:hidden}.lvBar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#FFD866,#F2B54A);transition:width .6s}
+.lvls{display:flex;flex-wrap:wrap;gap:6px}.lvls span{border-radius:99px;padding:5px 10px;background:#3A3470;font:600 13px Fredoka}.lvls span.on{background:var(--yellow);color:var(--ink)}
+.plan{position:relative;background:#3A3470;border-radius:20px;padding:14px 16px;margin-top:10px}.plan.best{box-shadow:0 0 0 3px var(--yellow)}.plan .tag{position:absolute;top:-11px;right:14px;background:var(--yellow);color:var(--ink);font:700 12px Fredoka;padding:2px 10px;border-radius:99px}
+.plan .pr{font:700 26px Fredoka;margin-top:2px}.plan .pr small{font-size:14px;color:var(--lav)}.plan ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#E4DCFF;line-height:1.45}.plan .big{min-height:46px;margin-top:10px}
+button:disabled{opacity:.45}
+#cam{position:fixed;inset:0;z-index:45;background:#000;display:none}#cam.on{display:block}
+#camV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camTop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;display:flex;justify-content:space-between;align-items:center}
+.camTop button{width:44px;height:44px;border-radius:50%;border:0;background:#0007;color:#fff;font:700 20px Fredoka}
+#camRec{display:none;background:#E0303F;color:#fff;font:700 13px Fredoka;padding:5px 12px;border-radius:99px}#cam.rec #camRec{display:block}
+.camBot{position:absolute;left:0;right:0;bottom:0;padding:0 0 calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.camBot p{margin:0;color:#fff;font:600 14px Fredoka;text-shadow:0 1px 4px #000}
+#camShot{position:relative;width:86px;height:86px;border-radius:50%;border:5px solid #fff;background:#ffffff30;touch-action:none;-webkit-touch-callout:none}
+#camShot i{position:absolute;inset:8px;border-radius:50%;background:#fff;transition:all .2s}#cam.rec #camShot i{inset:22px;border-radius:10px;background:#E0303F}
+#camShot svg{position:absolute;inset:-9px;width:94px;height:94px;transform:rotate(-90deg)}#camShot .r1{fill:none;stroke:#E0303F;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#camRev{position:absolute;inset:0;background:#1B1650;display:none;flex-direction:column;color:#fff}#cam.rev #camRev{display:flex}
+.revM{flex:1;min-height:0;display:grid;place-items:center;background:#000;padding-top:env(safe-area-inset-top)}.revM canvas,.revM video{max-width:100%;max-height:100%}
+.revP{padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:#2A2458;border-radius:24px 24px 0 0}
+.revP .hint{margin:0;font:600 13.5px Fredoka;color:var(--yellow)}
+.revC{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.revC button{flex:none;border:0;border-radius:14px;padding:7px 11px;background:#3A3470;color:#fff;font:600 13px Fredoka;display:flex;align-items:center;gap:6px}.revC button i{width:12px;height:12px;border-radius:50%}.revC button.on{background:var(--yellow);color:var(--ink)}
+#revTxt{width:100%;box-sizing:border-box;margin-top:8px;border:0;border-radius:14px;padding:12px;font:600 15px Fredoka;color:var(--ink)}
 .big.ok{background:linear-gradient(180deg,#3FD39A,#14996C);color:#fff;box-shadow:0 5px 0 #0B6B4A}
 #senior{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 18px);background:#1E1A3E;color:#fff;overflow:auto}
 body.jour #senior{background:#FBF0DE;color:var(--ink)}
@@ -157,6 +179,8 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="sheet" id="shMenu"><div class="grab"></div><h3>Menu</h3><p class="s">Un hibou averti en vaut deux</p>
+ <button class="big g mi" data-a="me">🦉 Mon hibou · mes points</button>
+ <button class="big g mi" data-a="plus">⭐ Houhou+ · abonnement</button>
  <button class="big g mi" data-a="trip">🏠 Je rentre · Ma tribu</button>
  <button class="big g mi" data-a="mine">📋 Mes alertes</button>
  <button class="big g mi" data-a="notif">🔔 Notifications</button>
@@ -193,6 +217,29 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 <g><animateTransform attributeName="transform" type="translate" values="0 0;-11 -2;-11 -2;0 0;11 -1;11 -1;0 0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="4.5s" repeatCount="indefinite"/>
 <circle cx="375.5" cy="838" r="24" fill="#1D1546"/><circle cx="490.5" cy="838" r="24" fill="#1D1546"/><circle cx="384.5" cy="828" r="8" fill="#fff"/><circle cx="499.5" cy="828" r="8" fill="#fff"/></g></svg></div>
 <div id="onb"><div class="bg"></div><div class="in"><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
+<div class="sheet" id="shMe"><div class="grab"></div>
+ <div class="meH"><svg width="70" height="86" viewBox="0 0 333 410"><image href="hibou.webp" width="333" height="410"/></svg><div><small>Mon niveau</small><h3 id="lvName">Oisillon</h3><small id="lvPts">0 point</small></div></div>
+ <div class="lvBar"><i id="lvBar"></i></div><p class="s" id="lvNext" style="margin:6px 0 0;text-align:left"></p>
+ <div class="sec">GAGNER DES POINTS</div>
+ <ul class="gestes"><li>+10 par alerte (circulation, foule, pickpocket, animal perdu…)</li><li>+3 si tu ajoutes une photo, une vidéo ou un mot</li><li>+3 quand tu confirmes l'alerte d'un voisin</li><li><b>0 point</b> pour une demande d'aide ou une alerte grave : là, on aide, on ne gagne rien.</li><li>Une fausse alerte fait perdre des points.</li></ul>
+ <div class="sec">LES NIVEAUX</div><div class="lvls" id="lvls"></div>
+ <button class="big g" data-x="1">Fermer</button></div>
+<div class="sheet" id="shPlus"><div class="grab"></div><h3>⭐ Houhou+</h3><p class="s">La carte reste gratuite pour tout le monde. Houhou+ ajoute la protection en plus.</p>
+ <div class="plan"><b>Gratuit</b><div class="pr">0 €</div><ul><li>Carte en direct, signaler, SOS</li><li>Je rentre · Ma tribu, mode senior</li><li>Mon hibou, points et niveaux</li></ul></div>
+ <div class="plan"><b>Houhou+ Mensuel</b><div class="pr">2,99 € <small>/ mois</small></div><ul><li>Alerte grave qui sonne, même téléphone verrouillé</li><li>Rayon d'alerte réglable autour de chez toi</li><li>Trajet qui évite les coins signalés</li><li>Historique complet, sans publicité</li></ul><button class="big g pl" data-plan="mensuel">Ça m'intéresse</button></div>
+ <div class="plan best"><span class="tag">2 mois offerts</span><b>Houhou+ Annuel</b><div class="pr">24,99 € <small>/ an</small></div><ul><li>Tout Houhou+ Mensuel</li><li>Badge « Membre fondateur » sur ton hibou</li></ul><button class="big y pl" data-plan="annuel">Ça m'intéresse</button></div>
+ <p class="s" style="font-size:13px">Prix proposés, à valider. Le paiement n'est pas actif pendant la bêta.</p>
+ <button class="big g" data-x="1">Fermer</button></div>
+<div id="cam"><video id="camV" playsinline muted autoplay></video>
+ <div class="camTop"><button id="camX" aria-label="Fermer">✕</button><span id="camRec">● REC <b id="camT">0</b> s</span><button id="camFlip" aria-label="Changer de caméra">⟲</button></div>
+ <div class="camBot"><p>Touche : photo · Maintiens : vidéo</p><button id="camShot" aria-label="Photo ou vidéo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="r1" id="camProg" pathLength="100"/></svg><i></i></button></div>
+ <div id="camRev"><div class="revM" id="revM"></div><div class="revP">
+  <p class="hint" id="revHint">🫥 Touche un visage ou une plaque sur la photo pour le flouter</p>
+  <div class="sec" style="margin-top:6px">C'EST QUOI ? (obligatoire)</div><div class="revC" id="revC"></div>
+  <input id="revTxt" maxlength="120" placeholder="Un mot sur ce qui se passe (facultatif)">
+  <p class="s" style="font-size:12px;margin:8px 0 0;text-align:left">Pas de visage, de plaque, de nom ni de numéro. Démo : la photo reste sur ton téléphone. Dans l'appli, visages et plaques seront floutés automatiquement et un contrôle bloquera les contenus faux ou intimes.</p>
+  <div style="display:flex;gap:10px;margin-top:10px"><button class="big g" id="revNo" style="margin:0">Refaire</button><button class="big y" id="revGo" style="margin:0" disabled>Envoyer ici</button></div></div></div>
+ <input type="file" id="camFile" accept="image/*,video/*" capture="environment" hidden></div>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -237,8 +284,8 @@ let markers=[];
 const ageOp=t=>t<=15?1:t<=45?0.8:0.55;
 function pinEl(a){const c=CAT[a.cat];const d=document.createElement('div');d.className='pin'+(c.grave?' grave':'');d.style.opacity=ageOp(a.t);
  d.innerHTML=(c.grave||a.n>=3?`<i class="halo" style="background:${c.c}"></i>`:'')+`<svg viewBox="0 0 38 46"><path d="M19 45 C14 36 2 30 2 18 A17 17 0 1 1 36 18 C36 30 24 36 19 45z" fill="${c.c}" stroke="#fff" stroke-width="2.5"/><g transform="translate(9.5 8) scale(.8)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</g></svg>`;return d;}
-function popupHTML(a){const c=CAT[a.cat];return `<div class="pp"><b>${esc(c.l)}${a.n>1?' ×'+a.n:''}</b><small>📍 ${esc(a.rue)} · il y a ${a.t} min</small>${a.note?`<div style="margin-top:4px">${esc(a.note)}</div>`:''}<span class="st" style="background:${c.c}">${c.grave?'Grave : appelle le 112':c.pos?'Entraide':a.n>=3?'Confirmé par '+a.n+' hiboux':'À confirmer'}</span>${a.mine?`<div class="act"><button style="background:#E0303F;color:#fff" onclick="stopMine(${ALERTS.indexOf(a)})">🛑 Arrêter mon alerte</button></div>`:c.grave?'':'<div class="act"><button style="background:#E8F7EE;color:#14996C" onclick="vote(this,1)">👍 C\'est vrai</button><button style="background:#F4EEFB;color:#6F5C8F" onclick="vote(this,0)">Plus là</button></div>'}</div>`;}
-window.vote=(b,ok)=>{b.parentNode.innerHTML=`<small>${ok?'Merci, c\'est confirmé !':'Merci, on vérifie avec les autres hiboux.'}</small>`};
+function popupHTML(a){const c=CAT[a.cat];return `<div class="pp"><b>${esc(c.l)}${a.n>1?' ×'+a.n:''}</b><small>📍 ${esc(a.rue)} · il y a ${a.t} min</small>${a.img?`<img src="${a.img}" style="display:block;width:100%;border-radius:12px;margin-top:8px">`:''}${a.vid?`<video src="${a.vid}" controls playsinline style="display:block;width:100%;border-radius:12px;margin-top:8px"></video>`:''}${a.note?`<div style="margin-top:4px">${esc(a.note)}</div>`:''}<span class="st" style="background:${c.c}">${c.grave?'Grave : appelle le 112':c.pos?'Entraide':a.n>=3?'Confirmé par '+a.n+' hiboux':'À confirmer'}</span>${a.mine?`<div class="act"><button style="background:#E0303F;color:#fff" onclick="stopMine(${ALERTS.indexOf(a)})">🛑 Arrêter mon alerte</button></div>`:c.grave?'':'<div class="act"><button style="background:#E8F7EE;color:#14996C" onclick="vote(this,1)">👍 C\'est vrai</button><button style="background:#F4EEFB;color:#6F5C8F" onclick="vote(this,0)">Plus là</button></div>'}</div>`;}
+window.vote=(b,ok)=>{addPts(3,'confirmation');b.parentNode.innerHTML=`<small>${ok?'Merci, c\'est confirmé !':'Merci, on vérifie avec les autres hiboux.'}</small>`};
 function drawAlerts(){markers.forEach(m=>m.remove());markers=ALERTS.map(a=>new mapboxgl.Marker({element:pinEl(a),anchor:'bottom'}).setLngLat([a.lng,a.lat]).addTo(map));
  markers.forEach((m,i)=>{const el=m.getElement?m.getElement():null;if(el){el.style.cursor='pointer';el.addEventListener('click',e=>{e.stopPropagation();showPin(i);});}});
  $('#nAl').textContent=ALERTS.length;
@@ -280,8 +327,9 @@ document.querySelectorAll('.sheet').forEach(sh=>{let y0=null,dy=0;
 });$('#bClose').addEventListener('click',close);
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
-async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note,mine:1};ALERTS.push(a);drawAlerts();const c=CAT[k];
- toast(c.grave?`${c.l} · ${rue} : alerte envoyée aux Houhou autour. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨`:`${c.l} · ${rue} : c'est envoyé ! Les voisins vont confirmer.`,5000);}
+async function report(k,note,media){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note,mine:1};if(media){a.img=media.img;a.vid=media.vid;}ALERTS.push(a);drawAlerts();const c=CAT[k];
+ const gain=c.grave?0:10+((note&&k!=='sos')||media?3:0);if(gain){addPts(gain,'signalement');}
+ toast(c.grave?`${c.l} · ${rue} : alerte envoyée aux Houhou autour. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨ +${gain} points`:`${c.l} · ${rue} : c'est envoyé ! +${gain} points 🦉`,5000);}
 let pend=null;const myAlert=k=>ALERTS.findIndex(a=>a.mine&&a.cat===k);
 window.stopMine=i=>{const a=ALERTS[i];if(!a||!a.mine)return;ALERTS.splice(i,1);drawAlerts();close();toast('« '+CAT[a.cat].l+' » arrêtée. Merci de l\'avoir signalé.');};
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;pend=b.dataset.k;const mi=myAlert(pend);
@@ -359,7 +407,7 @@ let ox=null;onb.addEventListener('touchstart',e=>{ox=e.touches[0].clientX},{pass
 const SP=$('#splash');let spDone=false;const spEnd=()=>{if(spDone)return;spDone=true;onbGo(0);onb.style.display='flex';SP.classList.add('out');setTimeout(()=>SP.remove(),700);};
 SP.addEventListener('click',spEnd);setTimeout(spEnd,2800);
 $('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const a=b.dataset.a;close();
- if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
+ if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='me')setTimeout(()=>{paintMe();open('#shMe')},250);else if(a==='plus')setTimeout(()=>open('#shPlus'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
  else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
 $('#bZones').addEventListener('click',()=>{zonesOn=!zonesOn;$('#bZones').classList.toggle('on',zonesOn);applyZones();if(zonesOn){if(map.getZoom()>11.2)map.easeTo({zoom:10.8,pitch:0,duration:900});toast('Zones : là où il y a eu le plus de signalements récents.');}});
 document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$('#cfm').style.display='none';$('#results').style.display='none';$('#q').value='';$('#q').blur();document.querySelectorAll('.mapboxgl-popup').forEach(p=>p.remove());});$('#bSOS').addEventListener('click',()=>{haptic();open('#shSOS')});
@@ -372,5 +420,42 @@ document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$(
  btn.addEventListener('contextmenu',e=>e.preventDefault());
  $('#motifs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();$('#motifs').hidden=true;report('sos',b.dataset.m);});
  $('#sosProche').addEventListener('click',()=>$('#snProche').click());})();
-$('#bCam').addEventListener('click',()=>toast('Photo rapide : bientôt (visages floutés automatiquement).'));
+// ===== points et niveaux (gardés sur le téléphone)
+const LEVELS=[[0,'Oisillon'],[50,'Guetteur'],[150,'Vigie'],[400,'Sentinelle'],[1000,'Grand-Duc'],[2500,'Maître Hibou']];
+let PTS=0;try{PTS=+localStorage.getItem('houhouPts')||0}catch(e){}
+const lvOf=p=>{let i=0;LEVELS.forEach((l,k)=>{if(p>=l[0])i=k});return i;};
+function addPts(n){const before=lvOf(PTS);PTS+=n;try{localStorage.setItem('houhouPts',PTS)}catch(e){}const after=lvOf(PTS);if(after>before)setTimeout(()=>toast('🎉 Nouveau niveau : '+LEVELS[after][1]+' !',4500),5200);}
+function paintMe(){const i=lvOf(PTS),nx=LEVELS[i+1];$('#lvName').textContent=LEVELS[i][1];$('#lvPts').textContent=PTS+(PTS>1?' points':' point');
+ $('#lvBar').style.width=(nx?Math.round((PTS-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100):100)+'%';$('#lvNext').textContent=nx?'Encore '+(nx[0]-PTS)+' points pour devenir '+nx[1]+'.':'Tu es au sommet : Maître Hibou !';
+ $('#lvls').innerHTML=LEVELS.map((l,k)=>`<span class="${k<=i?'on':''}">${l[1]} · ${l[0]}</span>`).join('');}
+document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>{haptic();toast('Merci ! On te préviendra quand Houhou+ sera disponible.',4000);}));
+// ===== caméra : touche = photo, maintiens = vidéo
+(()=>{const C=$('#cam'),V=$('#camV'),shot=$('#camShot'),prog=$('#camProg');let stream=null,facing='environment',rec=null,chunks=[],t0=0,raf=0,holdT=0,recording=false,media=null,cv=null,pick=null;
+ const BAD=[/\b[A-Z]{2}[- ]?\d{3}[- ]?[A-Z]{2}\b/i,/(\+33|0)[1-9]([ .-]?\d{2}){4}/,/[\w.-]+@[\w-]+\.\w+/,/\b(connard|salope|pute|enculé|nique|bougnoul|négro|pd)\b/i];
+ async function start(){stop();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});V.srcObject=stream;}catch(e){stream=null;close2();$('#camFile').click();}}
+ function stop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
+ function openCam(){haptic();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#camFile').click();return;}C.className='on';start();}
+ function close2(){stop();C.className='';media=null;}
+ $('#bCam').addEventListener('click',openCam);$('#camX').addEventListener('click',close2);$('#camFlip').addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';start();});
+ function review(m){media=m;stop();C.className='on rev';pick=null;$('#revGo').disabled=true;$('#revTxt').value='';const M=$('#revM');M.innerHTML='';
+  if(m.cv){M.appendChild(m.cv);$('#revHint').style.display='';}else{const v=document.createElement('video');v.src=m.vid;v.controls=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.muted=true;M.appendChild(v);$('#revHint').style.display='none';}
+  $('#revC').innerHTML=CATS.map(c=>`<button data-k="${c.k}"><i style="background:${c.c}"></i>${esc(c.l)}</button>`).join('');}
+ function photo(){const w=V.videoWidth,h=V.videoHeight;if(!w)return;const c=document.createElement('canvas');const sc=Math.min(1,1280/Math.max(w,h));c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(V,0,0,c.width,c.height);haptic();review({cv:c});}
+ function recStart(){if(!window.MediaRecorder||!stream){photo();return;}chunks=[];try{rec=new MediaRecorder(stream);}catch(e){photo();return;}rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{const b=new Blob(chunks,{type:rec.mimeType||'video/mp4'});review({vid:URL.createObjectURL(b)});};rec.start();recording=true;C.classList.add('rec');haptic();t0=performance.now();
+  const tick=()=>{const s2=(performance.now()-t0)/1000;$('#camT').textContent=Math.floor(s2);prog.style.strokeDashoffset=100-Math.min(100,s2/15*100);if(s2>=15){recStop();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+ function recStop(){if(!recording)return;recording=false;cancelAnimationFrame(raf);prog.style.strokeDashoffset=100;C.classList.remove('rec');try{rec.stop()}catch(e){}}
+ shot.addEventListener('pointerdown',e=>{e.preventDefault();holdT=setTimeout(()=>{holdT=0;recStart();},350);});
+ shot.addEventListener('pointerup',()=>{if(holdT){clearTimeout(holdT);holdT=0;photo();}else recStop();});
+ shot.addEventListener('pointercancel',()=>{if(holdT){clearTimeout(holdT);holdT=0;}recStop();});shot.addEventListener('contextmenu',e=>e.preventDefault());
+ // flouter en touchant la photo (mosaïque)
+ $('#revM').addEventListener('click',e=>{if(!media||!media.cv)return;const c=media.cv,r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;if(x<0||y<0||x>c.width||y>c.height)return;
+  const R=Math.round(c.width*.07),g=c.getContext('2d'),B=Math.max(6,Math.round(R/5));for(let by=y-R;by<y+R;by+=B)for(let bx=x-R;bx<x+R;bx+=B){if((bx+B/2-x)**2+(by+B/2-y)**2>R*R)continue;const d=g.getImageData(Math.max(0,bx),Math.max(0,by),B,B).data;let rr=0,gg=0,bb=0,n=0;for(let i=0;i<d.length;i+=4){rr+=d[i];gg+=d[i+1];bb+=d[i+2];n++;}if(!n)continue;g.fillStyle=`rgb(${rr/n|0},${gg/n|0},${bb/n|0})`;g.fillRect(bx,by,B,B);}haptic();});
+ $('#revC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.k;document.querySelectorAll('#revC button').forEach(x=>x.classList.toggle('on',x===b));$('#revGo').disabled=false;});
+ $('#revNo').addEventListener('click',()=>{C.className='on';start();});
+ $('#revGo').addEventListener('click',()=>{const t=$('#revTxt').value.trim();if(BAD.some(r=>r.test(t))){toast('Pas de plaque, de numéro, d\'adresse e-mail ni d\'insulte : retire-les et réessaie.',5000);return;}
+  const m=media.cv?{img:media.cv.toDataURL('image/jpeg',.8)}:{vid:media.vid};const k=pick;close2();report(k,t,m);});
+ $('#camFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;C.className='on';
+  if(f.type.startsWith('video')){review({vid:URL.createObjectURL(f)});return;}const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,1280/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);review({cv:c});};im.src=URL.createObjectURL(f);});
+})();
 </script></body></html>
