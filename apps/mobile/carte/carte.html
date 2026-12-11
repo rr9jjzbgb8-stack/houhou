@@ -26,6 +26,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .zbtn{position:absolute;right:12px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;font:700 11px Fredoka;color:#fff}.zbtn b{background:#2E1A4ACC;border:1.5px solid #FF9A3D;border-radius:99px;padding:0 7px;font-weight:700}
 .zbtn i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FF9A3D,#E0531A 75%);box-shadow:0 0 0 2px #fff,0 4px 10px #0005;display:grid;place-items:center}
 .zbtn.on i{background:linear-gradient(180deg,#FFD866,#F2B54A);box-shadow:0 0 0 2px #fff,0 0 14px #F7C548AA}
+.wx{display:flex;align-items:center;gap:3px;height:40px;padding:0 11px 0 7px;border-radius:99px;background:var(--glass);box-shadow:0 0 0 1.5px #6B61B8,0 4px 10px #0004;color:#fff;font:700 16px Fredoka;text-decoration:none}
+.wx #wxI{font-size:21px;display:inline-block;animation:wxb 3s ease-in-out infinite alternate}@keyframes wxb{to{transform:translateY(-2px) rotate(6deg)}}
+#bSenior{margin-left:0}
+.tick{display:flex;align-items:center;gap:8px;height:34px;border-radius:99px;background:var(--glass);box-shadow:0 0 0 1.5px #6B61B8,0 4px 10px #0004;overflow:hidden;padding:0 4px;color:#fff}
+.tick>b{flex:none;background:var(--yellow);color:var(--ink);font:700 11px Fredoka;letter-spacing:1px;padding:4px 9px;border-radius:99px}
+.tick .tw{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tick .tr{display:inline-block;padding-left:100%;animation:tk var(--d,60s) linear infinite;font:600 14px Fredoka}
+.tick .tr a{color:#fff;text-decoration:none}.tick .tr i{font-style:normal;color:var(--yellow);margin:0 10px}.tick .tr small{color:var(--lav);font-size:11.5px;margin-left:5px}
+@keyframes tk{to{transform:translateX(-100%)}}
+.trip{position:absolute;left:12px;z-index:5;border:0;background:linear-gradient(180deg,#FFD866,#F2B54A);color:var(--ink);font:700 13px Fredoka;padding:6px 12px;border-radius:99px;box-shadow:0 3px 0 #B07A14,0 6px 12px #0004}
+.trip.on{background:linear-gradient(180deg,#3FD39A,#14996C);color:#fff;box-shadow:0 3px 0 #0B6B4A,0 6px 12px #0004}
+.chs{display:flex;flex-wrap:wrap;gap:7px}.chs button{border:0;border-radius:14px;height:42px;padding:0 14px;background:#3A3470;color:#fff;font:700 15px Fredoka}.chs button.on{background:var(--yellow);color:var(--ink)}
+.big.ok{background:linear-gradient(180deg,#3FD39A,#14996C);color:#fff;box-shadow:0 5px 0 #0B6B4A}
+#senior{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 18px);background:#1E1A3E;color:#fff;overflow:auto}
+body.jour #senior{background:#FBF0DE;color:var(--ink)}
+#senior .sh{display:flex;align-items:center;gap:10px}#senior .sh b{font-size:32px}
+#senior .sp{margin:0;font-size:20px;font-weight:700;background:#ffffff18;border-radius:22px;padding:16px 18px}body.jour #senior .sp{background:#fff}
+#senior .sb{min-height:100px;border:0;border-radius:24px;color:#fff;font:700 28px Fredoka;text-align:left;padding:0 22px;box-shadow:0 5px 0 #0004}
+#senior .sb small{display:block;font-size:17px;font-weight:600;opacity:.92}
+#senior .sx{border:0;background:none;color:inherit;font:700 17px Fredoka;text-decoration:underline;margin-top:auto;padding:12px}
 .live{position:absolute;left:12px;z-index:5;background:var(--red);color:#fff;font:700 12px Fredoka;letter-spacing:1px;padding:5px 11px;border-radius:99px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 10px #0005}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1s infinite alternate}@keyframes bl{to{opacity:.2}}
 #results{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #0005;display:none}
@@ -75,15 +95,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .tg input:checked{background:#14996C}.tg input:checked::after{left:23px}
 .dist{display:flex;gap:8px}.dist button{flex:1;border:0;border-radius:14px;height:42px;background:#3A3470;color:#fff;font:700 15px Fredoka}.dist button.on{background:var(--yellow);color:var(--ink)}
 .live{cursor:pointer}
-/* mode simple (seniors) */
-#bSenior.on{background:linear-gradient(180deg,#FFD866,#F2B54A);box-shadow:0 0 0 2px #fff}
-body.senior .search,body.senior #results,body.senior .zbtn{display:none!important}
-body.senior .live{top:calc(env(safe-area-inset-top) + 66px)!important;font-size:15px;padding:8px 14px}
-body.senior .sos,body.senior .cam{width:70px;height:70px}body.senior .sos{font-size:22px}
-body.senior .owl{transform:scale(1.15)}body.senior .owl::before{font-size:15px}
-body.senior .cats{grid-template-columns:repeat(2,1fr)}body.senior .cat{font-size:17px;padding:16px 6px}body.senior .cat span{width:54px;height:54px}
-body.senior .cat:not(.sr){display:none}
-body.senior .sheet h3{font-size:26px}body.senior .toast{font-size:18px}body.senior .li{font-size:18px}.pinCard{background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:15px}.pinCard .pp b{font-size:19px}.mi{text-align:left;padding:0 18px;margin-top:9px}.mi.y{text-align:center}
+.pinCard{background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:15px}.pinCard .pp b{font-size:19px}.mi{text-align:left;padding:0 18px;margin-top:9px}.mi.y{text-align:center}
 .toast{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:30;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;font:600 15px/1.3 Fredoka;box-shadow:0 10px 24px #0006;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
 .mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
@@ -92,12 +104,15 @@ body.senior .sheet h3{font-size:26px}body.senior .toast{font-size:18px}body.seni
 <div id="map"></div>
 <div class="top">
  <div class="bar"><span class="wm">H<b><i></i></b>uh<b><i></i></b>u</span><span class="beta">bêta</span>
-  <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit" style="display:none">☀️</button><button class="rnd ml" id="bSenior" aria-label="Mode simple" style="font-size:22px">👵</button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:22px;letter-spacing:1px">⋯</button></div>
+  <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit" style="display:none">☀️</button><a class="wx ml" id="wx" href="https://meteofrance.com/previsions-meteo-france/paris/75000" target="_blank" rel="noopener" aria-label="Météo"><span id="wxI">⛅</span><span id="wxT">--°</span></a><button class="rnd" id="bSenior" aria-label="Mode senior" style="font-size:22px">👵</button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:22px;letter-spacing:1px">⋯</button></div>
  <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
  <div id="results"></div>
+ <div class="tick" id="tick"><b>INFO</b><div class="tw"><div class="tr" id="tr">Chargement des infos…</div></div></div>
 </div>
-<div class="live" id="live" style="top:calc(env(safe-area-inset-top) + 128px)">EN DIRECT · <span id="nAl">0</span> alertes</div>
-<button class="zbtn" id="bZones" style="top:calc(env(safe-area-inset-top) + 122px)" aria-label="Voir les zones"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button>
+<button class="trip" id="bTrip" style="top:calc(env(safe-area-inset-top) + 208px)">🏠 <span id="tripT">Je rentre</span></button>
+<div class="live" id="live" style="top:calc(env(safe-area-inset-top) + 170px)">EN DIRECT · <span id="nAl">0</span> alertes</div>
+<button class="zbtn" id="bZones" style="top:calc(env(safe-area-inset-top) + 166px)" aria-label="Voir les zones"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button>
+<button class="rnd loc" id="bLoc" style="position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 240px);z-index:5" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button>
 <div class="dock">
  <button class="sos" id="bSOS" aria-label="SOS">SOS</button>
  <button class="owl" id="bOwl" aria-label="Signaler"><svg width="76" height="83" viewBox="0 0 100 108"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EA8FA"/><stop offset=".55" stop-color="#4A7FEA"/><stop offset="1" stop-color="#2A4FCB"/></linearGradient></defs><path d="M29 30 L24 8 L46 22z M71 30 L76 8 L54 22z" fill="#4A7FEA"/><path d="M50 97 C39 78 10 62 10 42 A40 40 0 1 1 90 42 C90 62 61 78 50 97z" fill="url(#og)"/><circle cx="36" cy="40" r="13" fill="#fff"/><circle cx="64" cy="40" r="13" fill="#fff"/><g class="eyes"><circle cx="38" cy="42" r="6" fill="#1E1A3E"/><circle cx="66" cy="42" r="6" fill="#1E1A3E"/><circle cx="40" cy="39.5" r="2" fill="#fff"/><circle cx="68" cy="39.5" r="2" fill="#fff"/></g><g stroke="#1E1A3E" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M27 21 Q36 17 45 21"/><path d="M55 21 Q64 17 73 21"/></g><path d="M45 54 L55 54 L50 63z" fill="#F7C548"/></svg></button>
@@ -112,9 +127,10 @@ body.senior .sheet h3{font-size:26px}body.senior .toast{font-size:18px}body.seni
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="sheet" id="shMenu"><div class="grab"></div><h3>Menu</h3><p class="s">Un hibou averti en vaut deux</p>
+ <button class="big g mi" data-a="trip">🏠 Je rentre · Ma tribu</button>
  <button class="big g mi" data-a="mine">📋 Mes alertes</button>
  <button class="big g mi" data-a="notif">🔔 Notifications</button>
- <button class="big g mi" data-a="senior">👵 Mode simple (seniors)</button>
+ <button class="big g mi" data-a="senior">👵 Mode senior</button>
  <button class="big g mi" data-a="theme">🌗 Mode jour / nuit</button>
  <button class="big g mi" data-a="sos">🚨 Numéros d'urgence</button>
  <button class="big g mi" data-a="about">🦉 C'est quoi Houhou ?</button>
@@ -129,6 +145,18 @@ body.senior .sheet h3{font-size:26px}body.senior .toast{font-size:18px}body.seni
  <div class="sec">DISTANCE</div><div class="dist"><button data-d="500">500 m</button><button data-d="1000">1 km</button><button data-d="2000">2 km</button></div>
  <p class="s" style="margin-top:12px;font-size:13px">Les notifications arriveront avec l'appli sur l'App Store. Tes choix sont déjà gardés.</p>
  <button class="big y" data-x="1">C'est bon</button></div>
+<div id="senior"><div class="sh"><svg width="56" height="56" viewBox="0 0 100 100"><path d="M29 30 L24 8 L46 22z M71 30 L76 8 L54 22z" fill="#4A7FEA"/><path d="M50 97 C39 78 10 62 10 42 A40 40 0 1 1 90 42 C90 62 61 78 50 97z" fill="#4A7FEA"/><circle cx="36" cy="40" r="13" fill="#fff"/><circle cx="64" cy="40" r="13" fill="#fff"/><g><animateTransform attributeName="transform" type="translate" values="0 0;-5 0;-5 0;0 0;5 0;5 0;0 0" dur="6s" repeatCount="indefinite"/><circle cx="37" cy="42" r="6" fill="#2B2350"/><circle cx="65" cy="42" r="6" fill="#2B2350"/></g><path d="M45 54 L55 54 L50 63z" fill="#F2C14E"/></svg><b>Houhou</b></div>
+ <p class="sp">Gardez ces trois boutons sous la main.</p>
+ <button class="sb" id="snSos" style="background:#D7263D">SOS<small>Appeler les secours</small></button>
+ <button class="sb" id="snArrive" style="background:#14996C">Je suis bien arrivé<small>Prévenir ma famille</small></button>
+ <button class="sb" id="snProche" style="background:#4A7FEA">Appeler un proche<small id="snProcheS">Mon numéro enregistré</small></button>
+ <button class="sx" id="seniorOff">Revenir au mode normal</button></div>
+<div class="sheet" id="shTrip"><div class="grab"></div><h3>🏠 Je rentre</h3><p class="s">Ta tribu suit ton trajet, puis le partage s'arrête tout seul à l'arrivée.</p>
+ <div class="sec">J'ARRIVE DANS…</div><div class="chs" id="durC"><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="45" class="on">45 min</button><button data-m="60">1 h</button><button data-m="120">2 h</button></div>
+ <div class="sec">QUI PRÉVENIR ?</div><div class="chs" id="whoC"><button data-w="Enfants">👧 Enfants</button><button data-w="Parents" class="on">👨‍👩‍👧 Parents</button><button data-w="Conjoint">❤️ Conjoint</button><button data-w="Amis">🙌 Amis</button></div>
+ <button class="big y" id="tripGo">Je rentre · <span id="durL">45 min</span></button>
+ <button class="big ok" id="tripOk" style="display:none">✅ Je suis bien arrivé</button>
+ <p class="s" style="margin-top:10px;font-size:13px">Démo : rien n'est encore envoyé. Dans l'appli, ta tribu recevra un message, et une alerte si tu n'arrives pas à temps.</p></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
 <script>
@@ -241,14 +269,43 @@ const saveN=()=>{try{localStorage.setItem(NK,JSON.stringify(NS))}catch(e){}};
 document.querySelectorAll('#shNotif [data-n]').forEach(i=>{i.checked=!!NS[i.dataset.n];i.addEventListener('change',()=>{NS[i.dataset.n]=i.checked?1:0;saveN();haptic();});});
 const paintD=()=>document.querySelectorAll('.dist button').forEach(b=>b.classList.toggle('on',+b.dataset.d===NS.d));paintD();
 document.querySelector('.dist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NS.d=+b.dataset.d;saveN();paintD();haptic();});
-// mode simple
-const SR=['sos','agression','accident','marche'];document.querySelectorAll('.cat').forEach(b=>{if(SR.includes(b.dataset.k))b.classList.add('sr')});
-let senior=false;try{senior=localStorage.getItem('houhouSenior')==='1'}catch(e){}
-const setSenior=(v,say)=>{senior=v;document.body.classList.toggle('senior',v);$('#bSenior').classList.toggle('on',v);try{localStorage.setItem('houhouSenior',v?'1':'0')}catch(e){}
- if(say)toast(v?'Mode simple : gros boutons, l\'essentiel. Touche 👵 pour revenir.':'Mode normal.',4500);};
-setSenior(senior,false);$('#bSenior').addEventListener('click',()=>{haptic();setSenior(!senior,true);});
+// ===== mode senior : écran à 3 gros boutons
+const SEN=$('#senior');const setSenior=v=>{SEN.style.display=v?'flex':'none';try{localStorage.setItem('houhouSenior',v?'1':'0')}catch(e){}};
+try{if(localStorage.getItem('houhouSenior')==='1')setSenior(true)}catch(e){}
+$('#bSenior').addEventListener('click',()=>{haptic();setSenior(true);});$('#seniorOff').addEventListener('click',()=>setSenior(false));
+$('#snSos').addEventListener('click',()=>{haptic();open('#shSOS');});
+$('#snArrive').addEventListener('click',()=>{haptic();tripStop(true);toast('« Je suis bien arrivé » : ta famille sera prévenue dans l\'appli (démo).',5000);});
+let proche='';try{proche=localStorage.getItem('houhouProche')||''}catch(e){}
+const showProche=()=>{$('#snProcheS').textContent=proche?proche:'Touche pour enregistrer un numéro';};showProche();
+$('#snProche').addEventListener('click',()=>{haptic();if(!proche){const n=(prompt('Numéro du proche à appeler :')||'').replace(/[^0-9+]/g,'');if(n.length<6)return;proche=n;try{localStorage.setItem('houhouProche',n)}catch(e){}showProche();}location.href='tel:'+proche;});
+// ===== Je rentre · Ma tribu
+let tripDur=45,tripEnd=0,tripTm=null,tripWho=['Parents'];
+const fmtD=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min';
+try{const t=JSON.parse(localStorage.getItem('houhouTrip')||'null');if(t&&t.end>Date.now()){tripEnd=t.end;tripWho=t.who||tripWho;}}catch(e){}
+function tripPaint(){const on=tripEnd>0;$('#bTrip').classList.toggle('on',on);$('#tripOk').style.display=on?'block':'none';$('#tripGo').style.display=on?'none':'block';
+ if(!on){$('#tripT').textContent='Je rentre';return;}const m=Math.max(0,Math.ceil((tripEnd-Date.now())/60000));$('#tripT').textContent=m?'Encore '+fmtD(m):'Arrivé ?';
+ if(m===0&&!tripPaint.warned){tripPaint.warned=1;haptic();toast('Tu n\'as pas confirmé ton arrivée. Dans l\'appli, ta tribu serait prévenue maintenant.',7000);}}
+function tripStop(ok){tripEnd=0;tripPaint.warned=0;clearInterval(tripTm);try{localStorage.removeItem('houhouTrip')}catch(e){}tripPaint();}
+$('#durC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tripDur=+b.dataset.m;document.querySelectorAll('#durC button').forEach(x=>x.classList.toggle('on',x===b));$('#durL').textContent=fmtD(tripDur);});
+$('#whoC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');tripWho=[...document.querySelectorAll('#whoC button.on')].map(x=>x.dataset.w);});
+$('#tripGo').addEventListener('click',()=>{if(!tripWho.length){toast('Choisis au moins une personne à prévenir.');return;}haptic();tripEnd=Date.now()+tripDur*60000;try{localStorage.setItem('houhouTrip',JSON.stringify({end:tripEnd,who:tripWho}))}catch(e){}
+ clearInterval(tripTm);tripTm=setInterval(tripPaint,20000);tripPaint();close();toast('Trajet partagé avec : '+tripWho.join(', ')+' · '+fmtD(tripDur)+' (démo).',5000);});
+$('#tripOk').addEventListener('click',()=>{haptic();tripStop(true);close();toast('Bien arrivé ✅ Ta tribu sera prévenue dans l\'appli (démo).',4500);});
+$('#bTrip').addEventListener('click',()=>open('#shTrip'));
+if(tripEnd){tripTm=setInterval(tripPaint,20000);}tripPaint();
+// ===== météo (Open-Meteo, sans clé)
+const WX=(c,d)=>c<=1?(d?'☀️':'🌙'):c<=3?(d?'⛅':'☁️'):c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
+async function meteo(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current=temperature_2m,weather_code,is_day&timezone=Europe%2FParis');const j=await r.json();const c=j.current;
+ $('#wxI').textContent=WX(c.weather_code,c.is_day);$('#wxT').textContent=Math.round(c.temperature_2m)+'°';}catch(e){$('#wxT').textContent='--°';}}
+meteo();setInterval(meteo,15*60000);
+// ===== bandeau d'infos (actu.php sur le serveur, sinon exemples)
+const DEMO=[{t:'Marchés de Noël : grosse affluence, garde ton sac contre toi',s:'Houhou'},{t:'Chat perdu près de Bastille : Mistigri, roux, collier bleu 🐾',s:'Houhou'},{t:'Pluie annoncée : chaussée glissante sur le périphérique',s:'Houhou'}];
+function tickPaint(L){const h=L.map(x=>(x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t))+`<small>${esc(x.s||'')}</small>`).join('<i>•</i>');
+ const tr=$('#tr');tr.innerHTML=h;tr.style.setProperty('--d',Math.max(30,Math.round(tr.textContent.length/6))+'s');}
+async function actu(){try{const r=await fetch('actu.php',{cache:'no-store'});const j=await r.json();if(j.items&&j.items.length){tickPaint(j.items.slice(0,12));return;}}catch(e){}tickPaint(DEMO);}
+actu();setInterval(actu,10*60000);
 $('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const a=b.dataset.a;close();
- if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
+ if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
  else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
 $('#bZones').addEventListener('click',()=>{zonesOn=!zonesOn;$('#bZones').classList.toggle('on',zonesOn);applyZones();if(zonesOn){if(map.getZoom()>11.2)map.easeTo({zoom:10.8,pitch:0,duration:900});toast('Zones : là où il y a eu le plus de signalements récents.');}});
 document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$('#cfm').style.display='none';$('#results').style.display='none';$('#q').value='';$('#q').blur();document.querySelectorAll('.mapboxgl-popup').forEach(p=>p.remove());});$('#bSOS').addEventListener('click',()=>{haptic();open('#shSOS')});
