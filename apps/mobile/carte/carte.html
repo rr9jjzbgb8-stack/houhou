@@ -16,15 +16,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 @keyframes lk{0%,20%{transform:translateX(0)}30%,50%{transform:translateX(-55%)}60%,80%{transform:translateX(55%)}90%,100%{transform:translateX(0)}}
 .wm{cursor:pointer}.beta{background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
 .rnd{width:44px;height:44px;border-radius:50%;border:0;background:var(--glass);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.5px #6B61B8,0 4px 10px #0005;font:600 19px Fredoka}
-.ml{margin-left:auto}
+.ml{margin-left:auto}body.jour .wm{color:#2E1A4A;text-shadow:0 2px 0 #fff8}body.jour .wm b{border-color:#2E1A4A}body.jour .wm b i{background:#2E1A4A}.rnd.loc{background:radial-gradient(circle at 50% 30%,#6EA8FA,#2A4FCB 75%);box-shadow:0 0 0 2px #fff,0 4px 10px #0005}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:0 6px 0 16px;height:50px;box-shadow:0 4px 0 #0003,0 8px 18px #0004}
 .search input{flex:1;border:0;outline:0;font:600 17px Fredoka;color:var(--ink);background:none;min-width:0}
 .search input::placeholder{color:#8B7BAA}
 .search button{border:0;background:var(--blue);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:var(--glass);color:#fff;font:600 14px Fredoka;height:34px;padding:0 13px;border-radius:99px;box-shadow:0 0 0 1.5px #6B61B8}
-.zbtn{position:absolute;right:12px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;font:700 11px Fredoka;color:#fff;text-shadow:0 1px 3px #000a}
-.zbtn i{width:42px;height:42px;border-radius:50%;background:var(--glass);box-shadow:0 0 0 1.5px #6B61B8,0 4px 10px #0005;display:grid;place-items:center}
+.zbtn{position:absolute;right:12px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;font:700 11px Fredoka;color:#fff}.zbtn b{background:#2E1A4ACC;border:1.5px solid #FF9A3D;border-radius:99px;padding:0 7px;font-weight:700}
+.zbtn i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FF9A3D,#E0531A 75%);box-shadow:0 0 0 2px #fff,0 4px 10px #0005;display:grid;place-items:center}
 .zbtn.on i{background:linear-gradient(180deg,#FFD866,#F2B54A);box-shadow:0 0 0 2px #fff,0 0 14px #F7C548AA}
 .live{position:absolute;left:12px;z-index:5;background:var(--red);color:#fff;font:700 12px Fredoka;letter-spacing:1px;padding:5px 11px;border-radius:99px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 10px #0005}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1s infinite alternate}@keyframes bl{to{opacity:.2}}
@@ -66,7 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .num.r{background:var(--red);color:#fff}.num.r small{color:#FFDDE0}
 .big{display:block;width:100%;min-height:56px;border:0;border-radius:20px;margin-top:12px;font:700 17px Fredoka}
 .big.y{background:linear-gradient(180deg,#FFD866,#F2B54A);color:var(--ink);box-shadow:0 5px 0 #B07A14}
-.big.g{background:#ffffff18;color:#fff}
+.big.g{background:#ffffff18;color:#fff}.mi{text-align:left;padding:0 18px;margin-top:9px}.mi.y{text-align:center}
 .toast{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:30;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;font:600 15px/1.3 Fredoka;box-shadow:0 10px 24px #0006;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
 .mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
@@ -75,13 +75,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 <div id="map"></div>
 <div class="top">
  <div class="bar"><span class="wm">H<b><i></i></b>uh<b><i></i></b>u</span><span class="beta">bêta</span>
-  <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit">☀️</button><button class="rnd" id="bLoc" aria-label="Ma position">◎</button></div>
+  <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit">☀️</button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:22px;letter-spacing:1px">⋯</button></div>
  <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
  <div id="results"></div>
- <div class="chips" id="chips"></div>
 </div>
-<div class="live" id="live" style="top:calc(env(safe-area-inset-top) + 178px)">EN DIRECT · <span id="nAl">0</span> alertes</div>
-<button class="zbtn" id="bZones" style="top:calc(env(safe-area-inset-top) + 172px)" aria-label="Voir les zones"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i>Zones</button>
+<div class="live" id="live" style="top:calc(env(safe-area-inset-top) + 128px)">EN DIRECT · <span id="nAl">0</span> alertes</div>
+<button class="zbtn" id="bZones" style="top:calc(env(safe-area-inset-top) + 122px)" aria-label="Voir les zones"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button>
 <div class="dock">
  <button class="sos" id="bSOS" aria-label="SOS">SOS</button>
  <button class="owl" id="bOwl" aria-label="Signaler"><svg width="76" height="83" viewBox="0 0 100 108"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EA8FA"/><stop offset=".55" stop-color="#4A7FEA"/><stop offset="1" stop-color="#2A4FCB"/></linearGradient></defs><path d="M29 30 L24 8 L46 22z M71 30 L76 8 L54 22z" fill="#4A7FEA"/><path d="M50 97 C39 78 10 62 10 42 A40 40 0 1 1 90 42 C90 62 61 78 50 97z" fill="url(#og)"/><circle cx="36" cy="40" r="13" fill="#fff"/><circle cx="64" cy="40" r="13" fill="#fff"/><g class="eyes"><circle cx="38" cy="42" r="6" fill="#1E1A3E"/><circle cx="66" cy="42" r="6" fill="#1E1A3E"/><circle cx="40" cy="39.5" r="2" fill="#fff"/><circle cx="68" cy="39.5" r="2" fill="#fff"/></g><g stroke="#1E1A3E" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M27 21 Q36 17 45 21"/><path d="M55 21 Q64 17 73 21"/></g><path d="M45 54 L55 54 L50 63z" fill="#F7C548"/></svg></button>
@@ -95,6 +94,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
  <button class="big y" id="bComm">J'ai besoin d'aide ici</button>
  <p class="s" style="margin-top:10px;font-size:13px">N'interviens jamais toi-même : on alerte, les secours agissent.</p>
  <button class="big g" id="bClose">Fermer</button></div>
+<div class="sheet" id="shMenu"><div class="grab"></div><h3>Menu</h3><p class="s">Un hibou averti en vaut deux</p>
+ <button class="big g mi" data-a="theme">🌗 Mode jour / nuit</button>
+ <button class="big g mi" data-a="loc">📍 Me localiser</button>
+ <button class="big g mi" data-a="zones">🟠 Voir les zones</button>
+ <button class="big g mi" data-a="sos">🚨 Numéros d'urgence</button>
+ <button class="big g mi" data-a="about">🦉 C'est quoi Houhou ?</button>
+ <button class="big y mi" data-a="close">Fermer</button></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
 <script>
@@ -131,7 +137,7 @@ const toast=(m,ms=3800)=>{const t=$('#toast');t.textContent=m;t.classList.add('o
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!TOKEN||TOKEN.indexOf('pk.')!==0){$('#err').style.display='flex';$('#err').textContent='Carte indisponible : jeton Mapbox manquant.';}
 mapboxgl.accessToken=TOKEN;
-const H=new Date().getHours();let theme=(H>=7&&H<19)?'jour':'nuit';$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';
+const H=new Date().getHours();let theme=(H>=7&&H<19)?'jour':'nuit';document.body.classList.toggle('jour',theme==='jour');$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';
 const map=new mapboxgl.Map({container:'map',style:STYLES[theme],center:[2.3470,48.8590],zoom:11.4,pitch:20,bearing:-8,attributionControl:true,logoPosition:'bottom-left'});
 map.on('error',e=>{console.log('map error',e&&e.error&&e.error.message)});
 let markers=[];
@@ -151,8 +157,8 @@ setInterval(()=>{ALERTS.forEach((a,i)=>{a.t++;const m=markers[i];if(m&&m.getElem
 map.on('load',()=>{setMe([2.3522,48.8566]);setTimeout(()=>toast('Bienvenue ! Voici Paris en direct. Cherche n\'importe quelle ville en haut.'),900);});
 // villes rapides
 const CITIES=[['Paris',2.3470,48.8590,11.4],['Île-de-France',2.40,48.86,9.4],['Saint-Denis',2.3574,48.9362,13.4],['Versailles',2.1301,48.8049,13.4],['Lyon',4.8357,45.7640,12.6],['Marseille',5.3698,43.2965,12.4],['Londres',-0.1276,51.5072,12.2],['New York',-73.9855,40.7580,12.4]];
-$('#chips').innerHTML=CITIES.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=CITIES[+b.dataset.i];map.flyTo({center:[c[1],c[2]],zoom:c[3],pitch:c[3]>11?45:0,essential:true,speed:1.4});});
+if(0)$('#chips').innerHTML=CITIES.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
+if(0)$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=CITIES[+b.dataset.i];map.flyTo({center:[c[1],c[2]],zoom:c[3],pitch:c[3]>11?45:0,essential:true,speed:1.4});});
 // recherche (n'importe quelle ville, rue, lieu)
 $('#fSearch').addEventListener('submit',async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').blur();
  try{const c=map.getCenter();const r=await fetch(`https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(q)}&language=fr&limit=5&proximity=${c.lng},${c.lat}&access_token=${TOKEN}`);const j=await r.json();
@@ -166,7 +172,7 @@ $('#q').addEventListener('input',()=>{if(!$('#q').value)$('#results').style.disp
 // position
 $('#bLoc').addEventListener('click',()=>{if(!navigator.geolocation){toast('Position indisponible');return;}navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];setMe(ll);map.flyTo({center:ll,zoom:15,pitch:45});},()=>toast('Autorise la position pour te voir sur la carte.'),{enableHighAccuracy:true,timeout:8000});});
 // jour / nuit
-$('#bTheme').addEventListener('click',()=>{theme=theme==='nuit'?'jour':'nuit';$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';map.setStyle(STYLES[theme]);});
+$('#bTheme').addEventListener('click',()=>{theme=theme==='nuit'?'jour':'nuit';$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';map.setStyle(STYLES[theme]);document.body.classList.toggle('jour',theme==='jour');});
 // feuilles
 const open=id=>{const c=document.querySelector('#cfm');if(c)c.style.display='none';$('#veil').style.display='block';$(id).classList.add('on')},close=()=>{$('#veil').style.display='none';document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
 $('#veil').addEventListener('click',close);$('#bClose').addEventListener('click',close);
@@ -183,6 +189,10 @@ $('#cfmStop').addEventListener('click',()=>{haptic();const i=myAlert(pend);pend=
 $('#cfmNo').addEventListener('click',()=>{pend=null;$('#cfm').style.display='none';});
 $('#cfmYes').addEventListener('click',()=>{haptic();const k=pend;pend=null;$('#cfm').style.display='none';if(k)report(k);});
 $('#bOwl').addEventListener('click',()=>{haptic();open('#shRep')});
+$('#bMenu').addEventListener('click',()=>open('#shMenu'));
+$('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const a=b.dataset.a;close();
+ if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
+ else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
 $('#bZones').addEventListener('click',()=>{zonesOn=!zonesOn;$('#bZones').classList.toggle('on',zonesOn);applyZones();if(zonesOn){if(map.getZoom()>11.2)map.easeTo({zoom:10.8,pitch:0,duration:900});toast('Zones : là où il y a eu le plus de signalements récents.');}});
 document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$('#cfm').style.display='none';$('#results').style.display='none';$('#q').value='';$('#q').blur();document.querySelectorAll('.mapboxgl-popup').forEach(p=>p.remove());});$('#bSOS').addEventListener('click',()=>{haptic();open('#shSOS')});
 $('#bComm').addEventListener('click',()=>{haptic();report('sos','Demande d\'aide')});
