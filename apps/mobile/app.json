@@ -6,11 +6,18 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "app.houhou",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
-    "android": {},
+    "android": {
+      "package": "app.houhou"
+    },
     "extra": {
-      "note": "Identifiants de publication (bundle iOS, package Android, projet EAS) à fixer avec Hakim en phase 1."
-    }
+      "note": "Identifiant iOS/Android app.houhou choisi par Hakim le 12/12/2026 (définitif)."
+    },
+    "owner": "kimoune"
   }
 }
