@@ -7,11 +7,20 @@
     "production": {
       "autoIncrement": true,
       "ios": {
-        "resourceClass": "default"
+        "image": "latest"
+      },
+      "android": {
+        "image": "latest"
       }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "ios": {
+        "image": "latest"
+      },
+      "android": {
+        "image": "latest"
+      }
     }
   },
   "submit": {
