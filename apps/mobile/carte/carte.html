@@ -66,7 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
 .num.r{background:var(--red);color:#fff}.num.r small{color:#FFDDE0}
 .big{display:block;width:100%;min-height:56px;border:0;border-radius:20px;margin-top:12px;font:700 17px Fredoka}
 .big.y{background:linear-gradient(180deg,#FFD866,#F2B54A);color:var(--ink);box-shadow:0 5px 0 #B07A14}
-.big.g{background:#ffffff18;color:#fff}.mi{text-align:left;padding:0 18px;margin-top:9px}.mi.y{text-align:center}
+.big.g{background:#ffffff18;color:#fff}.pinCard{background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:15px}.pinCard .pp b{font-size:19px}.mi{text-align:left;padding:0 18px;margin-top:9px}.mi.y{text-align:center}
 .toast{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:30;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;font:600 15px/1.3 Fredoka;box-shadow:0 10px 24px #0006;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
 .mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
@@ -101,6 +101,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1E1A3E;font-family:Fr
  <button class="big g mi" data-a="sos">🚨 Numéros d'urgence</button>
  <button class="big g mi" data-a="about">🦉 C'est quoi Houhou ?</button>
  <button class="big y mi" data-a="close">Fermer</button></div>
+<div class="sheet" id="shPin"><div class="grab"></div><div class="pinCard" id="pinBody"></div><button class="big g" id="pinClose">Fermer</button></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
 <script>
@@ -146,7 +147,8 @@ function pinEl(a){const c=CAT[a.cat];const d=document.createElement('div');d.cla
  d.innerHTML=(c.grave||a.n>=3?`<i class="halo" style="background:${c.c}"></i>`:'')+`<svg viewBox="0 0 38 46"><path d="M19 45 C14 36 2 30 2 18 A17 17 0 1 1 36 18 C36 30 24 36 19 45z" fill="${c.c}" stroke="#fff" stroke-width="2.5"/><g transform="translate(9.5 8) scale(.8)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</g></svg>`;return d;}
 function popupHTML(a){const c=CAT[a.cat];return `<div class="pp"><b>${esc(c.l)}${a.n>1?' ×'+a.n:''}</b><small>📍 ${esc(a.rue)} · il y a ${a.t} min</small>${a.note?`<div style="margin-top:4px">${esc(a.note)}</div>`:''}<span class="st" style="background:${c.c}">${c.grave?'Grave : appelle le 112':c.pos?'Entraide':a.n>=3?'Confirmé par '+a.n+' hiboux':'À confirmer'}</span>${a.mine?`<div class="act"><button style="background:#E0303F;color:#fff" onclick="stopMine(${ALERTS.indexOf(a)})">🛑 Arrêter mon alerte</button></div>`:c.grave?'':'<div class="act"><button style="background:#E8F7EE;color:#14996C" onclick="vote(this,1)">👍 C\'est vrai</button><button style="background:#F4EEFB;color:#6F5C8F" onclick="vote(this,0)">Plus là</button></div>'}</div>`;}
 window.vote=(b,ok)=>{b.parentNode.innerHTML=`<small>${ok?'Merci, c\'est confirmé !':'Merci, on vérifie avec les autres hiboux.'}</small>`};
-function drawAlerts(){markers.forEach(m=>m.remove());markers=ALERTS.map(a=>new mapboxgl.Marker({element:pinEl(a),anchor:'bottom'}).setLngLat([a.lng,a.lat]).setPopup(new mapboxgl.Popup({offset:40,closeButton:false}).setHTML(popupHTML(a))).addTo(map));
+function drawAlerts(){markers.forEach(m=>m.remove());markers=ALERTS.map(a=>new mapboxgl.Marker({element:pinEl(a),anchor:'bottom'}).setLngLat([a.lng,a.lat]).addTo(map));
+ markers.forEach((m,i)=>{const el=m.getElement?m.getElement():null;if(el)el.addEventListener('click',e=>{e.stopPropagation();showPin(i);});});
  $('#nAl').textContent=ALERTS.length;
  const src=map.getSource&&map.getSource('houhou-alertes');if(src)src.setData({type:'FeatureCollection',features:ALERTS.map(a=>({type:'Feature',properties:{cat:a.cat,poids:a.n,positif:!!CAT[a.cat].pos,rue:''},geometry:{type:'Point',coordinates:[a.lng,a.lat]}}))});}
 let meM=null;function setMe(ll){if(meM)meM.remove();const d=document.createElement('div');d.className='me';meM=new mapboxgl.Marker({element:d}).setLngLat(ll).addTo(map);}
@@ -175,7 +177,15 @@ $('#bLoc').addEventListener('click',()=>{if(!navigator.geolocation){toast('Posit
 $('#bTheme').addEventListener('click',()=>{theme=theme==='nuit'?'jour':'nuit';$('#bTheme').textContent=theme==='nuit'?'☀️':'🌙';map.setStyle(STYLES[theme]);document.body.classList.toggle('jour',theme==='jour');});
 // feuilles
 const open=id=>{const c=document.querySelector('#cfm');if(c)c.style.display='none';$('#veil').style.display='block';$(id).classList.add('on')},close=()=>{$('#veil').style.display='none';document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
-$('#veil').addEventListener('click',close);$('#bClose').addEventListener('click',close);
+$('#veil').addEventListener('click',close);
+function showPin(i){const a=ALERTS[i];if(!a)return;$('#pinBody').innerHTML=popupHTML(a);open('#shPin');map.easeTo({center:[a.lng,a.lat],offset:[0,-140],duration:600});}
+$('#pinClose').addEventListener('click',close);
+// glisser vers le bas pour fermer une fenêtre
+document.querySelectorAll('.sheet').forEach(sh=>{let y0=null,dy=0;
+ sh.addEventListener('touchstart',e=>{if(sh.scrollTop>0&&!e.target.closest('.grab'))return;y0=e.touches[0].clientY;dy=0;sh.style.transition='none';},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=dy?'translateY('+dy+'px)':'';},{passive:true});
+ sh.addEventListener('touchend',()=>{if(y0===null)return;sh.style.transition='';sh.style.transform='';if(dy>70)close();y0=null;dy=0;});
+});$('#bClose').addEventListener('click',close);
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
 async function report(k,note){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note,mine:1};ALERTS.push(a);drawAlerts();const c=CAT[k];
