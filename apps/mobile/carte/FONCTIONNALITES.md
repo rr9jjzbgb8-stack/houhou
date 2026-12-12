@@ -1,137 +1,90 @@
-# Houhou bêta — inventaire des fonctionnalités validées
+# Houhou bêta — inventaire des fonctionnalités (V44)
 
-Source unique : `acquis.py`. Le test `tests/test_acquis.py` ouvre la carte et vérifie que chaque fonctionnalité est encore là. Il doit afficher 100 % avant chaque nouvelle version envoyée.
+Source unique : `acquis.py`. Le test `tests/test_acquis.py` vérifie avant chaque version que chaque fonctionnalité est toujours là.
 
-**63 fonctionnalités** au 12 décembre 2026 (V44).
+## Les 4 statuts
 
-## Ouverture
+1. **Interface réalisée** : l'écran existe, mais rien ne se passe vraiment derrière.
+2. **Simulée** : ça réagit comme en vrai, mais avec des données d'exemple, et rien n'est envoyé à d'autres personnes.
+3. **Réellement opérationnelle** : fonctionne pour de vrai sur le téléphone (carte, GPS, appels, caméra, trajets…).
+4. **Testée et validée** : un test automatique de fonctionnement passe ET Hakim l'a confirmée sur son iPhone.
 
-- Image d'ouverture (hibou, yeux qui bougent, slogan) *(origine : a39f480)*
-- Présentation en 4 étapes, Passer / Suivant *(origine : a39f480)*
-- Le point du hibou à l'ouverture (désactivable) *(origine : 1e48e27)*
+## Bilan
 
-## Carte
+- 1 · Interface réalisée : **4**
+- 2 · Simulée : **22**
+- 3 · Réellement opérationnelle : **37**
+- 4 · Testée et validée : **0**
 
-- Carte Mapbox Houhou nuit / jour *(origine : aff1df1)*
-- Recherche « Où vas-tu ? » (toute ville, lieux) *(origine : aff1df1)*
-- Météo en haut (soleil, nuage, gouttes, vent) *(origine : 94b6b23)*
-- Bouton « Je rentre » en haut *(origine : 7362ad1)*
-- Bouton mode senior en haut *(origine : 0af6f4c)*
-- Menu ··· *(origine : c51779f)*
-- Bouton Zones et bouton me localiser *(origine : 99ac33e)*
-- Trio du bas : SOS · hibou Signaler · appareil photo *(origine : 0fe0cfd)*
-- Languettes sur les bords (pages) *(origine : 0fe0cfd)*
-- Alertes de démo en pastilles, regroupées, qui pâlissent *(origine : b26a4ef)*
-- Épingle grave qui pulse sans bouger ; épingles fixes au zoom *(origine : 3ebe49a)*
-- Monuments en pastilles Houhou (5 à Paris) *(origine : f8aac97)*
-- Ouverture sur Paris entier *(origine : 7362ad1)*
+Total : **63**. Aucune n'est encore au statut 4 : les tests de fonctionnement et la liste d'essais sur iPhone arrivent avec la V45.
 
-## Signaler
+## Détail
 
-- « Que se passe-t-il ? » en 3 familles Sécurité / Déplacements / Entraide *(origine : 40789a1)*
-- Pictos simples et ronds, gant de boxe pour « Ça chauffe » *(origine : 94b6b23)*
-- Besoin d'aide (bouton rouge) *(origine : 40789a1)*
-- Confirmation Envoyer / Annuler, arrêter mon alerte *(origine : ac49959)*
-- Fiche d'alerte : C'est vrai / Plus là, glisser pour fermer *(origine : df49761)*
-- Liste des alertes autour *(origine : c34a0b7)*
-- Points seulement à la confirmation *(origine : 40789a1)*
-
-## SOS
-
-- SOS complet : 112/15/17/18, SMS 114, appui long 2 s, motifs, proche, gestes qui sauvent *(origine : 64ecd03)*
-
-## Photo
-
-- Caméra façon Snap (photo / vidéo), catégorie obligatoire *(origine : 6cb7179)*
-- Floutage au doigt et filtre de texte *(origine : 6cb7179)*
-
-## Pages
-
-- Pages qui glissent : Actu, Alertes, Quartier *(origine : 4c7787d)*
-- Actu : fil de la ville (officiel, pros, sponsorisé marqué) *(origine : b6c9c94)*
-- Alertes : 112 et SOS en haut *(origine : 4c7787d)*
-
-## Quartier
-
-- Mon quartier : Communauté · Publier · Groupes *(origine : b6c9c94)*
-- Réactions simples, pas de commentaires libres *(origine : 1e48e27)*
-- Publier : types, 200 caractères, ni nom ni numéro *(origine : 1e48e27)*
-- Bouton « Répertoire du quartier » dans la page Quartier *(origine : V44)*
-
-## Tribu
-
-- Ma tribu : cercles, mini-carte, statuts, inviter *(origine : 900fbef)*
-- Je rentre : durée, qui prévenir, s'arrête à l'arrivée *(origine : 23dd92c)*
-
-## Itinéraire
-
-- Itinéraire à pied / vélo / voiture avec alertes du trajet *(origine : 1e48e27)*
-- Guidage pas à pas, bouton Arrêter *(origine : 3ebe49a)*
-- Le tracé s'efface ; bouton « Effacer le trajet » *(origine : 10752c0)*
-
-## Mon hibou
-
-- Points, niveaux, badges, défis, tenues, parrainage *(origine : 6cb7179)*
-- Hibou évolutif (étoiles, tenue portée) *(origine : 900fbef)*
-
-## Formules
-
-- Gratuit · Houhou+ · Famille · Pro · Collectivités ; alertes essentielles gratuites *(origine : 1e48e27)*
-
-## Réglages
-
-- Notifications par catégorie, distance, silence la nuit *(origine : c34a0b7)*
-- Préférences (habitudes désactivées par défaut) *(origine : 2e595af)*
-
-## Senior
-
-- Mode senior en grosses tuiles + lecture vocale *(origine : 900fbef)*
-- « Tout va bien aujourd'hui » *(origine : 40789a1)*
-- SOS senior centré, gyrophare (pas de doublon SOS) *(origine : 638729d)*
-- Croix pour quitter le mode senior *(origine : e02a7e4)*
-
-## Répertoire
-
-- Répertoire : Proches (appel, SMS), Groupes (sans numéro), Communauté (numéros utiles) *(origine : 5d34f20)*
-- Croix en haut du répertoire *(origine : e02a7e4)*
-
-## Style
-
-- Typo arrondie garantie (Fredoka + secours arrondi) *(origine : 2073312)*
-
-## V44 Carte
-
-- Filtres Tout · Sécurité · Culture · Sorties · Commerces · Entraide *(origine : V44)*
-- Bandeau INFO dans Actu ; réapparaît sur la carte si info urgente *(origine : V44)*
-- Alertes graves toujours visibles quel que soit le filtre *(origine : V44)*
-
-## V44 Culture
-
-- Lieux culturels (musées, histoire, jardins, spectacles, savoir) avec pictos *(origine : V44)*
-- Fiche lieu : Y aller, J'ai envie d'y aller *(origine : V44)*
-
-## V44 Sorties
-
-- Sorties et commerces de démo, sponsorisé marqué *(origine : V44)*
-
-## V44 Perso
-
-- Passions dans les préférences *(origine : V44)*
-- « Pour toi » dans le point du hibou et Actu *(origine : V44)*
-
-## V44 Instants
-
-- Instants du quartier (Quartier + Actu), disparaissent tout seuls *(origine : V44)*
-- Caméra : Alerter / Instant, qui peut voir, durée, position arrondie *(origine : V44)*
-- Signaler un contenu (modération) *(origine : V44)*
-
-## V44 Pub
-
-- Sponsorisé seulement dans Actu, Découvertes, Bons plans *(origine : V44)*
-
-## V44 Sécurité
-
-- « Situation inquiétante » au lieu de « Présence suspecte » *(origine : V44)*
+| Thème | Fonctionnalité | Statut | Précision | Origine |
+|---|---|---|---|---|
+| Ouverture | Image d'ouverture (hibou, yeux qui bougent, slogan) | 3 |  | a39f480 |
+| Ouverture | Présentation en 4 étapes, Passer / Suivant | 3 |  | a39f480 |
+| Ouverture | Le point du hibou à l'ouverture (désactivable) | 2 | météo et alertes réelles ; transports, sorties, tribu = exemples | 1e48e27 |
+| Carte | Carte Mapbox Houhou nuit / jour | 3 |  | aff1df1 |
+| Carte | Recherche « Où vas-tu ? » (toute ville, lieux) | 3 |  | aff1df1 |
+| Carte | Météo en haut (soleil, nuage, gouttes, vent) | 3 |  | 94b6b23 |
+| Carte | Bouton « Je rentre » en haut | 3 |  | 7362ad1 |
+| Carte | Bouton mode senior en haut | 3 |  | 0af6f4c |
+| Carte | Menu ··· | 3 |  | c51779f |
+| Carte | Bouton Zones et bouton me localiser | 3 | localisation réelle ; zones calculées sur les alertes de démo | 99ac33e |
+| Carte | Trio du bas : SOS · hibou Signaler · appareil photo | 3 |  | 0fe0cfd |
+| Carte | Languettes sur les bords (pages) | 3 |  | 0fe0cfd |
+| Carte | Alertes de démo en pastilles, regroupées, qui pâlissent | 2 | alertes de démo | b26a4ef |
+| Carte | Épingle grave qui pulse sans bouger ; épingles fixes au zoom | 3 |  | 3ebe49a |
+| Carte | Monuments en pastilles Houhou (5 à Paris) | 3 |  | f8aac97 |
+| Carte | Ouverture sur Paris entier | 3 |  | 7362ad1 |
+| Carte | Filtres Tout · Sécurité · Culture · Sorties · Commerces · Entraide | 3 |  | V44 |
+| Carte | Bandeau INFO dans Actu ; réapparaît sur la carte si info urgente | 3 |  | V44 |
+| Carte | Alertes graves toujours visibles quel que soit le filtre | 3 |  | V44 |
+| Signaler | « Que se passe-t-il ? » en 3 familles Sécurité / Déplacements / Entraide | 2 | le signalement reste sur le téléphone | 40789a1 |
+| Signaler | Pictos simples et ronds, gant de boxe pour « Ça chauffe » | 3 |  | 94b6b23 |
+| Signaler | Besoin d'aide (bouton rouge) | 2 |  | 40789a1 |
+| Signaler | Confirmation Envoyer / Annuler, arrêter mon alerte | 2 |  | ac49959 |
+| Signaler | Fiche d'alerte : C'est vrai / Plus là, glisser pour fermer | 2 |  | df49761 |
+| Signaler | Liste des alertes autour | 2 |  | c34a0b7 |
+| Signaler | Points seulement à la confirmation | 2 |  | 40789a1 |
+| SOS | SOS complet : 112/15/17/18, SMS 114, appui long 2 s, motifs, proche, gestes qui sauvent | 2 | appels 112/15/17/18 et SMS 114 réels ; alerte à la communauté simulée | 64ecd03 |
+| Photo | Caméra façon Snap (photo / vidéo), catégorie obligatoire | 3 | photo/vidéo réelles, restent sur le téléphone | 6cb7179 |
+| Photo | Floutage au doigt et filtre de texte | 3 |  | 6cb7179 |
+| Pages | Pages qui glissent : Actu, Alertes, Quartier | 3 |  | 4c7787d |
+| Pages | Actu : fil de la ville (officiel, pros, sponsorisé marqué) | 2 | « À la une » réel (actu.php) ; fil de la ville = exemples | b6c9c94 |
+| Pages | Alertes : 112 et SOS en haut | 3 |  | 4c7787d |
+| Quartier | Mon quartier : Communauté · Publier · Groupes | 2 |  | b6c9c94 |
+| Quartier | Réactions simples, pas de commentaires libres | 2 |  | 1e48e27 |
+| Quartier | Publier : types, 200 caractères, ni nom ni numéro | 2 | publication locale seulement | 1e48e27 |
+| Quartier | Bouton « Répertoire du quartier » dans la page Quartier | 3 |  | V44 |
+| Tribu | Ma tribu : cercles, mini-carte, statuts, inviter | 2 | positions et statuts fictifs | 900fbef |
+| Tribu | Je rentre : durée, qui prévenir, s'arrête à l'arrivée | 2 | rien n'est envoyé aux proches | 23dd92c |
+| Itinéraire | Itinéraire à pied / vélo / voiture avec alertes du trajet | 3 | trajets Mapbox réels ; alertes du trajet = démo | 1e48e27 |
+| Itinéraire | Guidage pas à pas, bouton Arrêter | 3 | GPS réel ; simulation si la position est refusée | 3ebe49a |
+| Itinéraire | Le tracé s'efface ; bouton « Effacer le trajet » | 3 |  | 10752c0 |
+| Mon hibou | Points, niveaux, badges, défis, tenues, parrainage | 2 |  | 6cb7179 |
+| Mon hibou | Hibou évolutif (étoiles, tenue portée) | 2 |  | 900fbef |
+| Formules | Gratuit · Houhou+ · Famille · Pro · Collectivités ; alertes essentielles gratuites | 1 | paiement inactif | 1e48e27 |
+| Réglages | Notifications par catégorie, distance, silence la nuit | 1 | pas encore de notifications envoyées | c34a0b7 |
+| Réglages | Préférences (habitudes désactivées par défaut) | 2 | réglages enregistrés, effet limité | 2e595af |
+| Senior | Mode senior en grosses tuiles + lecture vocale | 3 | lecture vocale réelle | 900fbef |
+| Senior | « Tout va bien aujourd'hui » | 2 |  | 40789a1 |
+| Senior | SOS senior centré, gyrophare (pas de doublon SOS) | 3 | appelle vraiment les secours | 638729d |
+| Senior | Croix pour quitter le mode senior | 3 |  | e02a7e4 |
+| Répertoire | Répertoire : Proches (appel, SMS), Groupes (sans numéro), Communauté (numéros utiles) | 3 | Proches : appels et SMS réels ; Groupes et voisins = exemples | 5d34f20 |
+| Répertoire | Croix en haut du répertoire | 3 |  | e02a7e4 |
+| Style | Typo arrondie garantie (Fredoka + secours arrondi) | 3 |  | 2073312 |
+| Culture | Lieux culturels (musées, histoire, jardins, spectacles, savoir) avec pictos | 3 | lieux réels saisis à la main | V44 |
+| Culture | Fiche lieu : Y aller, J'ai envie d'y aller | 3 | Y aller = vrai trajet | V44 |
+| Sorties | Sorties et commerces de démo, sponsorisé marqué | 1 | exemples | V44 |
+| Perso | Passions dans les préférences | 3 |  | V44 |
+| Perso | « Pour toi » dans le point du hibou et Actu | 3 |  | V44 |
+| Instants | Instants du quartier (Quartier + Actu), disparaissent tout seuls | 2 | instants de démo, rien n'est publié | V44 |
+| Instants | Caméra : Alerter / Instant, qui peut voir, durée, position arrondie | 2 | caméra réelle, rien n'est publié | V44 |
+| Instants | Signaler un contenu (modération) | 2 |  | V44 |
+| Pub | Sponsorisé seulement dans Actu, Découvertes, Bons plans | 1 | emplacements prévus, pas de régie pub | V44 |
+| Sécurité | « Situation inquiétante » au lieu de « Présence suspecte » | 3 |  | V44 |
 
 ## Règles permanentes
 

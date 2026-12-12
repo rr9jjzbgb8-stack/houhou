@@ -83,3 +83,15 @@ A = [
  ('V44 Pub', 'Sponsorisé seulement dans Actu, Découvertes, Bons plans', 'V44', 'true'),
  ('V44 Sécurité', '« Situation inquiétante » au lieu de « Présence suspecte »', 'V44', "!document.getElementById('cats').textContent.includes('suspecte')"),
 ]
+
+# Statuts : 1 interface réalisée · 2 simulée · 3 réellement opérationnelle · 4 testée et validée
+# (4 = test automatique de fonctionnement OK + essai confirmé par Hakim sur iPhone)
+ST = {0:3,1:3,2:(2,'météo et alertes réelles ; transports, sorties, tribu = exemples'),3:3,4:3,5:3,6:3,7:3,8:3,9:(3,'localisation réelle ; zones calculées sur les alertes de démo'),
+ 10:3,11:3,12:(2,'alertes de démo'),13:3,14:3,15:3,16:(2,'le signalement reste sur le téléphone'),17:3,18:2,19:2,20:2,21:2,22:2,
+ 23:(2,'appels 112/15/17/18 et SMS 114 réels ; alerte à la communauté simulée'),24:(3,'photo/vidéo réelles, restent sur le téléphone'),25:3,26:3,
+ 27:(2,'« À la une » réel (actu.php) ; fil de la ville = exemples'),28:3,29:2,30:2,31:(2,'publication locale seulement'),32:(2,'positions et statuts fictifs'),
+ 33:(2,'rien n\'est envoyé aux proches'),34:(3,'trajets Mapbox réels ; alertes du trajet = démo'),35:(3,'GPS réel ; simulation si la position est refusée'),36:3,
+ 37:2,38:2,39:(1,'paiement inactif'),40:(1,'pas encore de notifications envoyées'),41:(2,'réglages enregistrés, effet limité'),42:(3,'lecture vocale réelle'),43:2,
+ 44:(3,'appelle vraiment les secours'),45:3,46:(3,'Proches : appels et SMS réels ; Groupes et voisins = exemples'),47:3,48:3,49:3,50:3,51:3,52:3,
+ 53:(3,'lieux réels saisis à la main'),54:(3,'Y aller = vrai trajet'),55:(1,'exemples'),56:3,57:3,58:(2,'instants de démo, rien n\'est publié'),
+ 59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3}
