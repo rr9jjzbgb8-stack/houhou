@@ -1,4 +1,4 @@
-# Houhou bêta — inventaire des fonctionnalités (IA-3)
+# Houhou bêta — inventaire des fonctionnalités (IA-4)
 
 Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py`, `tests/test_hibou.py`, `tests/ia_serveur/test_serveur.sh` (ça marche vraiment).
 
@@ -13,10 +13,10 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 
 - 1 · Interface réalisée : **5**
 - 2 · Simulée : **30**
-- 3 · Réellement opérationnelle : **65**
+- 3 · Réellement opérationnelle : **66**
 - 4 · Testée et validée : **0**
 
-Total : **100**.
+Total : **101**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -88,6 +88,7 @@ Total : **100**.
 | Répertoire | Croix en haut du répertoire | 3 |  | e02a7e4 |
 | Style | Typo arrondie garantie (Fredoka + secours arrondi) | 3 |  | 2073312 |
 | Style | Hibou du bas sans le mot « Signaler » | 3 |  | IA-2 |
+| Style | Jour / nuit selon l'heure : présentation et fenêtres claires de 7 h à 19 h, sombres la nuit | 3 |  | IA-4 |
 | Culture | Lieux culturels (musées, histoire, jardins, spectacles, savoir) avec pictos | 3 | lieux réels saisis à la main | V44 |
 | Culture | Fiche lieu : Y aller, J'ai envie d'y aller | 3 | Y aller = vrai trajet | V44 |
 | Sorties | Sorties et commerces de démo, sponsorisé marqué | 1 | exemples | V44 |

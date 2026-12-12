@@ -454,6 +454,39 @@ body.navOn #nav2{display:flex}
 #ptt{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:30;display:none;max-width:86vw;background:#fff;color:#2E1A4A;border-radius:20px;padding:12px 16px;font:700 16px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 8px 24px #0006,0 0 0 3px #F7C548}
 #ptt.on{display:block}#ptt small{display:block;margin-top:4px;font-size:12.5px;color:#6B6390}#ptt b{font-weight:700}
 #ptt::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+
+html,body{overflow:hidden!important}
+/* ===== JOUR (7 h – 19 h) : présentation et fenêtres claires ; la nuit, tout reste sombre */
+#onb.jourp{background:radial-gradient(120% 70% at 50% 30%,#FFF6DF,#F6DFA8 75%)!important;color:#2E1A4A}
+#onb.jourp .bg{opacity:.22}
+#onb.jourp .wm1{color:#2E1A4A!important;text-shadow:0 4px 0 #F2B54A88,0 0 26px #ffffffaa!important}
+#onb.jourp .slog{color:#B56A00!important}
+#onb.jourp h2{color:#2E1A4A}#onb.jourp p{color:#5B4F7A!important}
+#onb.jourp #onbLogo b{color:#2E1A4A;text-shadow:0 3px 0 #F2B54A88}
+#onb.jourp .dots i{background:#2E1A4A33}#onb.jourp .dots i.on{background:#E39A12}
+#onb.jourp .skip{background:#2E1A4A14!important;color:#2E1A4A!important}
+#onb.jourp .bub span{border-color:#2E1A4A}
+body.jour .sheet{background:#FFF8EC;color:#2E1A4A;box-shadow:0 -10px 30px #0003}
+body.jour .sheet h3{color:#2E1A4A}
+body.jour .sheet p.s,body.jour .sheet .s,body.jour .sheet .sec,body.jour .sheet small,body.jour .dc h4,body.jour .rsec{color:#6B6390!important}
+body.jour .grab{background:#2E1A4A30}
+body.jour .sheet .li,body.jour .sheet .cat,body.jour .sheet .post,body.jour .sheet .dc,body.jour .sheet .rw,body.jour .sheet .mine,body.jour .sheet .rtc,body.jour .sheet .mem,body.jour .iam.h,body.jour .sheet .comm{background:#fff;color:#2E1A4A;box-shadow:0 2px 0 #E9DCC0,0 0 0 1px #EFE4CC}
+body.jour .sheet .dc.sp{background:linear-gradient(135deg,#FFF1C9,#fff)}
+body.jour .sheet .rtc.on{box-shadow:0 0 0 2.5px #7B5CFF,0 0 0 4.5px #fff}
+body.jour .sheet .chs button,body.jour .sheet .lk,body.jour .sheet .big.g,body.jour #iaSug button,body.jour .revMode button,body.jour #cfmDesc .dq button,body.jour .sheet .av{background:#F3E8D2;color:#2E1A4A}
+body.jour .sheet .chs button.on,body.jour .revMode button.on,body.jour #cfmDesc .dq button.on{background:var(--yellow);color:var(--ink)}
+body.jour .sheet .tabs{background:#F3E8D2}body.jour .sheet .tabs button{color:#2E1A4A}body.jour .sheet .tabs button.on{background:var(--yellow)}
+body.jour .xX{background:#2E1A4A14;color:#2E1A4A}
+body.jour .iam .ial{background:#F6EEDC}body.jour .iam small,body.jour .iam .ial span{color:#6B6390}
+body.jour #iaForm #iaMic{background:#F3E8D2;color:#2E1A4A}body.jour #iaQ,body.jour #cfmNote{box-shadow:0 0 0 1.5px #E6D3AE}
+body.jour #cfm{background:#fff!important;color:#2E1A4A}
+body.jour .arch{color:#4A4170;border-color:#2E1A4A14}
+body.jour .rw .dl{color:#6B6390}
+body.jour #cats .cat:not(.sosb){background:#fff!important;color:#2E1A4A!important;border:1.5px solid #E6D3AE!important;box-shadow:0 3px 0 #E9DCC0!important}
+body.jour #cats .cat:not(.sosb) small,body.jour #cats .cat:not(.sosb) span{color:#6B6390!important}
+body.jour #cats .cat.dg{background:#FFF0F1!important;border-color:#FF6B78!important}
+body.jour #cats .sosb small,body.jour #cats .sosb span{color:#FFD5DA!important}body.jour #cats .grp,body.jour .sheet .sec{color:#7A6E99!important}
+body.jour .tagl{background:#F3E8D2;color:#2E1A4A}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -1684,4 +1717,8 @@ try{$('#onbLogoI').src=OWLSRC}catch(e){}
 const dots=$('#onbDots'),onb=$('#onb');const sync=()=>{const d=dots.querySelectorAll('i');onb.classList.toggle('p1',!d.length||d[0].classList.contains('on'));};
 new MutationObserver(sync).observe(dots,{childList:true,subtree:true,attributes:true});sync();
 })();
+
+// présentation : claire le jour (7 h – 19 h), sombre la nuit
+(()=>{['scroll'].forEach(ev=>{document.body.addEventListener(ev,()=>{if(document.body.scrollTop)document.body.scrollTop=0;});window.addEventListener(ev,()=>{if(window.scrollY)window.scrollTo(0,0);});});
+const h=new Date().getHours();const o=document.getElementById('onb');if(o)o.classList.toggle('jourp',h>=7&&h<19);})();
 </script></body></html>
