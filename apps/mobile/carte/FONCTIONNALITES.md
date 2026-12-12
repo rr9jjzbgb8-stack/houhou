@@ -1,22 +1,33 @@
-# Houhou bêta — inventaire des fonctionnalités (V44)
+# Houhou bêta — inventaire des fonctionnalités (V45)
 
-Source unique : `acquis.py`. Le test `tests/test_acquis.py` vérifie avant chaque version que chaque fonctionnalité est toujours là.
+Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) et `tests/test_navigation.py` (la navigation marche vraiment).
 
 ## Les 4 statuts
 
 1. **Interface réalisée** : l'écran existe, mais rien ne se passe vraiment derrière.
-2. **Simulée** : ça réagit comme en vrai, mais avec des données d'exemple, et rien n'est envoyé à d'autres personnes.
-3. **Réellement opérationnelle** : fonctionne pour de vrai sur le téléphone (carte, GPS, appels, caméra, trajets…).
+2. **Simulée** : ça réagit comme en vrai, avec des données d'exemple ; rien n'est envoyé à d'autres personnes.
+3. **Réellement opérationnelle** : fonctionne pour de vrai sur le téléphone.
 4. **Testée et validée** : un test automatique de fonctionnement passe ET Hakim l'a confirmée sur son iPhone.
 
 ## Bilan
 
 - 1 · Interface réalisée : **4**
-- 2 · Simulée : **22**
-- 3 · Réellement opérationnelle : **37**
+- 2 · Simulée : **23**
+- 3 · Réellement opérationnelle : **47**
 - 4 · Testée et validée : **0**
 
-Total : **63**. Aucune n'est encore au statut 4 : les tests de fonctionnement et la liste d'essais sur iPhone arrivent avec la V45.
+Total : **74**.
+
+## Essais iPhone pour passer au statut 4 (navigation)
+
+1. Autoriser la position, chercher un lieu, choisir Voiture : le trajet part bien de ma position.
+2. Plusieurs itinéraires s'affichent ; toucher l'autre change le tracé violet.
+3. Démarrer : le tracé violet reste visible, la carte suit et tourne.
+4. La voix annonce les virages ; 🔊 la coupe et la remet.
+5. Prendre volontairement une autre rue : « Nouvel itinéraire » en moins de 30 s.
+6. 🚦 Trafic : les bouchons apparaissent en orange et rouge.
+7. ⏹ Arrêter : le tracé disparaît.
+8. Transports : « Ouvrir dans Plans » ouvre le trajet en métro/bus.
 
 ## Détail
 
@@ -60,8 +71,8 @@ Total : **63**. Aucune n'est encore au statut 4 : les tests de fonctionnement et
 | Quartier | Bouton « Répertoire du quartier » dans la page Quartier | 3 |  | V44 |
 | Tribu | Ma tribu : cercles, mini-carte, statuts, inviter | 2 | positions et statuts fictifs | 900fbef |
 | Tribu | Je rentre : durée, qui prévenir, s'arrête à l'arrivée | 2 | rien n'est envoyé aux proches | 23dd92c |
-| Itinéraire | Itinéraire à pied / vélo / voiture avec alertes du trajet | 3 | trajets Mapbox réels ; alertes du trajet = démo | 1e48e27 |
-| Itinéraire | Guidage pas à pas, bouton Arrêter | 3 | GPS réel ; simulation si la position est refusée | 3ebe49a |
+| Itinéraire | Itinéraire à pied / vélo / voiture avec alertes du trajet | 3 | trajets Mapbox réels au départ du GPS ; alertes du trajet = démo | 1e48e27 |
+| Itinéraire | Guidage pas à pas, bouton Arrêter | 3 | remplacé par le guidage V45 | 3ebe49a |
 | Itinéraire | Le tracé s'efface ; bouton « Effacer le trajet » | 3 |  | 10752c0 |
 | Mon hibou | Points, niveaux, badges, défis, tenues, parrainage | 2 |  | 6cb7179 |
 | Mon hibou | Hibou évolutif (étoiles, tenue portée) | 2 |  | 900fbef |
@@ -85,6 +96,17 @@ Total : **63**. Aucune n'est encore au statut 4 : les tests de fonctionnement et
 | Instants | Signaler un contenu (modération) | 2 |  | V44 |
 | Pub | Sponsorisé seulement dans Actu, Découvertes, Bons plans | 1 | emplacements prévus, pas de régie pub | V44 |
 | Sécurité | « Situation inquiétante » au lieu de « Présence suspecte » | 3 |  | V44 |
+| Navigation | Départ depuis la vraie position GPS (corrige le tracé invisible) | 3 |  | V45 |
+| Navigation | Jusqu'à 3 itinéraires au choix (temps, km, heure d'arrivée, alertes, trafic) | 3 |  | V45 |
+| Navigation | Conseil du hibou : itinéraire conseillé selon alertes et trafic | 3 |  | V45 |
+| Navigation | Tracé violet bien visible + bouchons orange/rouge sur le trajet | 3 |  | V45 |
+| Navigation | Bouton Infotrafic sur la carte et pendant le guidage | 3 |  | V45 |
+| Navigation | Guidage vocal en français (coupable), carte qui suit et tourne | 3 | voix de l'iPhone | V45 |
+| Navigation | Recalcul automatique hors trajet (au plus 1 toutes les 15 s) | 3 |  | V45 |
+| Navigation | Alertes Houhou annoncées devant soi pendant le guidage | 3 |  | V45 |
+| Navigation | Heure d'arrivée partagée avec Ma tribu | 2 | rien n'est encore envoyé | V45 |
+| Navigation | Mode conduite : pas de photo au volant | 3 |  | V45 |
+| Navigation | Transports en commun : ouvrir dans Plans ou Google Maps (en attendant IDFM) | 3 | renvoie vers Plans ou Google Maps | V45 |
 
 ## Règles permanentes
 
@@ -94,4 +116,6 @@ Total : **63**. Aucune n'est encore au statut 4 : les tests de fonctionnement et
 - Pas de publicité dans les alertes, le SOS, le guidage, le mode senior ni le répertoire ; toujours marquée « Sponsorisé ».
 - Signalements sur des situations ou des lieux, jamais sur des personnes identifiables.
 - Partage de position temporaire et volontaire ; position arrondie pour les contenus publics.
+- Pas de photo ni de publication au volant.
+- Recalculs limités (1 toutes les 15 s) pour maîtriser les coûts Mapbox.
 - Typo arrondie (Fredoka) partout.

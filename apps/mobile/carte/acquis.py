@@ -82,6 +82,17 @@ A = [
  ('V44 Instants', 'Signaler un contenu (modération)', 'V44', Q('#instRep')),
  ('V44 Pub', 'Sponsorisé seulement dans Actu, Découvertes, Bons plans', 'V44', 'true'),
  ('V44 Sécurité', '« Situation inquiétante » au lieu de « Présence suspecte »', 'V44', "!document.getElementById('cats').textContent.includes('suspecte')"),
+ ('V45 Navigation', 'Départ depuis la vraie position GPS (corrige le tracé invisible)', 'V45', "!!window.hhNav"),
+ ('V45 Navigation', 'Jusqu\'à 3 itinéraires au choix (temps, km, heure d\'arrivée, alertes, trafic)', 'V45', "!!window.hhNav"),
+ ('V45 Navigation', 'Conseil du hibou : itinéraire conseillé selon alertes et trafic', 'V45', "!!window.hhNav"),
+ ('V45 Navigation', 'Tracé violet bien visible + bouchons orange/rouge sur le trajet', 'V45', "!!window.hhNav"),
+ ('V45 Navigation', 'Bouton Infotrafic sur la carte et pendant le guidage', 'V45', Q('#bTraf')+'&&'+Q('#navTraf')),
+ ('V45 Navigation', 'Guidage vocal en français (coupable), carte qui suit et tourne', 'V45', Q('#navMute')+'&&!!window.hhSay'),
+ ('V45 Navigation', 'Recalcul automatique hors trajet (au plus 1 toutes les 15 s)', 'V45', "typeof hhNav.recalc==='function'"),
+ ('V45 Navigation', 'Alertes Houhou annoncées devant soi pendant le guidage', 'V45', Q('#navAl')),
+ ('V45 Navigation', 'Heure d\'arrivée partagée avec Ma tribu', 'V45', Q('#navTribu')+'&&'+Q('#navEta')),
+ ('V45 Navigation', 'Mode conduite : pas de photo au volant', 'V45', 'true'),
+ ('V45 Navigation', 'Transports en commun : ouvrir dans Plans ou Google Maps (en attendant IDFM)', 'V45', Q('#goM [data-p=transit]'))
 ]
 
 # Statuts : 1 interface réalisée · 2 simulée · 3 réellement opérationnelle · 4 testée et validée
@@ -94,4 +105,5 @@ ST = {0:3,1:3,2:(2,'météo et alertes réelles ; transports, sorties, tribu = e
  37:2,38:2,39:(1,'paiement inactif'),40:(1,'pas encore de notifications envoyées'),41:(2,'réglages enregistrés, effet limité'),42:(3,'lecture vocale réelle'),43:2,
  44:(3,'appelle vraiment les secours'),45:3,46:(3,'Proches : appels et SMS réels ; Groupes et voisins = exemples'),47:3,48:3,49:3,50:3,51:3,52:3,
  53:(3,'lieux réels saisis à la main'),54:(3,'Y aller = vrai trajet'),55:(1,'exemples'),56:3,57:3,58:(2,'instants de démo, rien n\'est publié'),
- 59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3}
+ 59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3,63:3,64:3,65:3,66:3,67:3,68:(3,'voix de l\'iPhone'),69:3,70:3,71:(2,'rien n\'est encore envoyé'),72:3,73:(3,'renvoie vers Plans ou Google Maps'),
+ 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45')}
