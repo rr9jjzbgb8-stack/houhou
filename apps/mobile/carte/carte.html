@@ -312,6 +312,13 @@ body .dock{display:flex!important;z-index:12!important}
 @keyframes lg{50%{transform:translateX(3px)}}@keyframes lgl{50%{transform:translateX(-3px)}}
 .lang .dot{position:absolute;top:-5px;width:16px;height:16px;border-radius:9px;background:#E0303F;font:700 10px/16px Fredoka}
 body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8CBEF,0 6px 14px #0002}
+/* hibou expressif : sourcils qui bougent l'un après l'autre */
+.brL,.brR{transform-box:view-box;will-change:transform}
+.brL{animation:brL 6s ease-in-out infinite}.brR{animation:brR 6s ease-in-out infinite}
+@keyframes brL{0%,38%{transform:translateY(0)}44%,54%{transform:translateY(-1.5px)}60%,72%{transform:translateY(0)}77%,83%{transform:translateY(.9px)}88%,100%{transform:translateY(0)}}
+@keyframes brR{0%,14%{transform:translateY(0)}20%,30%{transform:translateY(-1.7px)}36%,72%{transform:translateY(0)}77%,83%{transform:translateY(-.8px)}88%,100%{transform:translateY(0)}}
+body.vigil .brL,body.vigil .brR{animation-duration:2.6s}body.vigil .eyes2{animation-duration:2s}body.vigil .owl{animation-duration:.8s}
+.owl.surpris .brL{animation:none;transform:translateY(-1.5px)}.owl.surpris .brR{animation:none;transform:translateY(-1.7px)}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -911,5 +918,20 @@ const paint=k=>{const i=ORD.indexOf(k),a=ORD[i-1],b=ORD[i+1];const g=ALERTS.filt
 const _g=window.goPage;window.goPage=k=>{_g(k);paint(k);};
 ['#langL','#langR'].forEach(id=>$(id).addEventListener('click',e=>{const k=e.currentTarget.dataset.pg;if(k)goPage(k);}));
 paint('map');setInterval(()=>paint(window.CURPG||'map'),30000);
+})();
+
+// ===== hibou expressif : sourcils animés, plus vif quand il se passe quelque chose
+(()=>{let n=0;
+const add=img=>{const sv=img.ownerSVGElement;if(!sv||sv.dataset.brows)return;sv.dataset.brows=1;n++;
+ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const defs=mk('defs',{});[['L',52,52,118,47],['R',168,24,114,64]].forEach(([s,x,y,w,h])=>{const c=mk('clipPath',{id:'hb'+s+n});c.appendChild(mk('rect',{x,y,width:w,height:h}));defs.appendChild(c);});
+ sv.insertBefore(defs,sv.firstChild);
+ ['L','R'].forEach(s=>{const g=mk('g',{'clip-path':`url(#hb${s}${n})`});const im=mk('image',{href:OWLSRC,width:img.getAttribute('width')||333,height:img.getAttribute('height')||410,class:'br'+s});const at=mk('animateTransform',{attributeName:'transform',type:'translate',dur:document.body.classList.contains('vigil')?'2.6s':'6s',repeatCount:'indefinite',calcMode:'spline',keyTimes:s==='L'?'0;0.38;0.44;0.54;0.6;0.72;0.77;0.83;0.88;1':'0;0.14;0.2;0.3;0.36;0.72;0.77;0.83;0.88;1',keySplines:Array(9).fill('.4 0 .6 1').join(';'),values:s==='L'?'0 0;0 0;0 -4;0 -4;0 0;0 0;0 4;0 4;0 0;0 0':'0 0;0 0;0 -7;0 -7;0 0;0 0;0 -3;0 -3;0 0;0 0'});im.appendChild(at);im.removeAttribute('class');g.appendChild(im);img.after(g);});};
+const scan=()=>document.querySelectorAll('image[data-owl]').forEach(add);scan();
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+// plus actif quand il y a une alerte grave ou un soir de vigilance
+const vig=()=>{const g=ALERTS.some(a=>CAT[a.cat]&&CAT[a.cat].grave&&a.t<30);document.body.classList.toggle('vigil',g);document.querySelectorAll('svg[data-brows] animateTransform').forEach(x=>x.setAttribute('dur',g?'2.6s':'6s'));};vig();setInterval(vig,20000);
+// surpris quand on le touche
+$('#bOwl').addEventListener('pointerdown',()=>{const o=$('#bOwl');o.classList.add('surpris');setTimeout(()=>o.classList.remove('surpris'),600);});
 })();
 </script></body></html>
