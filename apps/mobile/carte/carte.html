@@ -441,6 +441,16 @@ body.navOn #nav2{display:flex}
 .dock .owl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .dock .owl.ecoute svg{animation:owlEcoute .5s ease-in-out infinite alternate}
 @keyframes owlEcoute{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.08) rotate(4deg)}}
+
+/* ===== présentation : tient toujours dans l'écran visible (barres Safari comprises) */
+#onb{inset:auto!important;top:0!important;left:0!important;right:0!important;height:100vh!important;height:100dvh!important}
+#onb .in{min-height:0;padding-bottom:calc(env(safe-area-inset-bottom) + 16px)!important}
+#onb .vis{min-height:0;overflow:hidden}
+#onb .logo1 .owl{height:min(283px,27dvh)!important;width:calc(min(283px,27dvh) * .883)!important}
+#onb .logo1 .owl>*{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}#onb .logo1 .owl{flex:none;overflow:visible}#onb .wm1{font-size:clamp(38px,6.6dvh,58px)!important;margin-top:4px!important}
+#onb .slog{font-size:clamp(14px,2.1dvh,16px)!important;margin:6px 0 4px!important}
+#onb h2{font-size:clamp(21px,3.2dvh,25px)!important;margin-top:10px!important}#onb p{font-size:clamp(14px,2.1dvh,16px)!important;margin-bottom:12px!important}
+#onb .nav button{min-height:52px!important}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
