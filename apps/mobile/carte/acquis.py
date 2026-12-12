@@ -104,7 +104,14 @@ A = [
  ('V47 Signaler', 'Limite par personne : pas 2 fois la même chose en 10 min, 6 par heure (sauf urgences)', 'V47', 'true'),
  ('V47 Signaler', 'Alertes de démo qui expirent aussi', 'V47', 'true'),
  ('V48 Sécurité', 'Filtre automatique : origine, nationalité, couleur de peau, religion, âge, nom refusés', 'V48', "typeof hhBad==='function'&&hhBad('un roumain')&&!hhBad('veste kaki')"),
- ('V48 Signaler', 'Conseil pickpocket : surveille sac, téléphone, ordinateur en terrasse', 'V48', 'true')
+ ('V48 Signaler', 'Conseil pickpocket : surveille sac, téléphone, ordinateur en terrasse', 'V48', 'true'),
+ ('IA', 'Micro 🎙️ dans « Où vas-tu ? » (dictée du téléphone si disponible)', 'IA-1', Q('#qMic')),
+ ('IA', 'Houhou IA dans le menu ; le hibou central ouvre toujours Signaler', 'IA-1', Q('#mIA')+'&&'+Q('#shIA')),
+ ('IA', 'Conversation Houhou IA (serveur ia.php : OpenAI + Mapbox, clés côté serveur)', 'IA-1', "typeof iaAsk==='function'"),
+ ('IA', 'Recherche simple sans IA (vraies données Mapbox), clairement indiquée', 'IA-1', Q('#iaSt')),
+ ('IA', 'Urgences traitées sans l\'IA : 112 et SOS immédiatement', 'IA-1', 'true'),
+ ('IA', 'Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer', 'IA-1', Q('#iaChip')+"&&typeof iaClear==='function'"),
+ ('IA', 'Position arrondie (~100 m), quotas par appareil, plafond global, suivi de consommation', 'IA-1', 'true')
 ]
 
 # Statuts : 1 interface réalisée · 2 simulée · 3 réellement opérationnelle · 4 testée et validée
@@ -118,4 +125,4 @@ ST = {0:3,1:3,2:(2,'météo et alertes réelles ; transports, sorties, tribu = e
  44:(3,'appelle vraiment les secours'),45:3,46:(3,'Proches : appels et SMS réels ; Groupes et voisins = exemples'),47:3,48:3,49:3,50:3,51:3,52:3,
  53:(3,'lieux réels saisis à la main'),54:(3,'Y aller = vrai trajet'),55:(1,'exemples'),56:3,57:3,58:(2,'instants de démo, rien n\'est publié'),
  59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3,63:3,64:3,65:3,66:3,67:3,68:(3,'voix de l\'iPhone'),69:3,70:3,71:(2,'rien n\'est encore envoyé'),72:3,73:(3,'renvoie vers Plans ou Google Maps'),
- 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives'),81:(3,'sur le téléphone ; regroupement serveur à faire'),82:(3,'sur le téléphone ; limite serveur à faire'),83:2,84:3,85:3}
+ 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives'),81:(3,'sur le téléphone ; regroupement serveur à faire'),82:(3,'sur le téléphone ; limite serveur à faire'),83:2,84:3,85:3,86:3,87:3,88:(1,'serveur prêt et testé contre des simulations ; en attente des clés OpenAI et Mapbox serveur'),89:(3,'recherche Mapbox réelle, sans compréhension fine'),90:3,91:3,92:(2,'codé et testé sur serveur de test ; actif quand ia.php sera installé')}

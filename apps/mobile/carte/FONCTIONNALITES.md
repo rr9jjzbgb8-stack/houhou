@@ -1,6 +1,6 @@
-# Houhou bêta — inventaire des fonctionnalités (V48)
+# Houhou bêta — inventaire des fonctionnalités (IA-1)
 
-Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py` (ça marche vraiment).
+Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py` (ça marche vraiment).
 
 ## Les 4 statuts
 
@@ -11,12 +11,12 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 
 ## Bilan
 
-- 1 · Interface réalisée : **4**
-- 2 · Simulée : **25**
-- 3 · Réellement opérationnelle : **57**
+- 1 · Interface réalisée : **5**
+- 2 · Simulée : **26**
+- 3 · Réellement opérationnelle : **62**
 - 4 · Testée et validée : **0**
 
-Total : **86**.
+Total : **93**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -119,6 +119,13 @@ Total : **86**.
 | V47 Signaler | Alertes de démo qui expirent aussi | 2 |  | V47 |
 | V48 Sécurité | Filtre automatique : origine, nationalité, couleur de peau, religion, âge, nom refusés | 3 |  | V48 |
 | V48 Signaler | Conseil pickpocket : surveille sac, téléphone, ordinateur en terrasse | 3 |  | V48 |
+| IA | Micro 🎙️ dans « Où vas-tu ? » (dictée du téléphone si disponible) | 3 |  | IA-1 |
+| IA | Houhou IA dans le menu ; le hibou central ouvre toujours Signaler | 3 |  | IA-1 |
+| IA | Conversation Houhou IA (serveur ia.php : OpenAI + Mapbox, clés côté serveur) | 1 | serveur prêt et testé contre des simulations ; en attente des clés OpenAI et Mapbox serveur | IA-1 |
+| IA | Recherche simple sans IA (vraies données Mapbox), clairement indiquée | 3 | recherche Mapbox réelle, sans compréhension fine | IA-1 |
+| IA | Urgences traitées sans l'IA : 112 et SOS immédiatement | 3 |  | IA-1 |
+| IA | Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer | 3 |  | IA-1 |
+| IA | Position arrondie (~100 m), quotas par appareil, plafond global, suivi de consommation | 2 | codé et testé sur serveur de test ; actif quand ia.php sera installé | IA-1 |
 
 ## Règles permanentes
 
