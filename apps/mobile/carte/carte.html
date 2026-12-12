@@ -213,6 +213,31 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 .page>.pnav,.page>h2{display:none!important}.page{padding-top:calc(env(safe-area-inset-top) + 16px)!important}.page>.s:first-of-type{font-weight:700;color:#fff;font-size:17px}
 .bar .trip{font-size:12.5px!important;padding:6px 9px!important}.bar{gap:6px!important}.bar .rnd{flex:none}
 .bar{align-items:center}.bar .trip,.bar .wx,.bar .rnd{height:38px!important;box-sizing:border-box;border-radius:99px}.bar .trip,.bar .wx{display:flex;align-items:center;gap:5px;padding:0 11px!important;font:700 13.5px Fredoka!important}.bar .rnd{width:38px!important}
+
+/* ===== mode senior en grosses tuiles */
+#senior .sg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#senior .sg .sb{min-height:136px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;font-size:21px;line-height:1.1;padding:14px 15px;text-align:left}
+#senior .sg .sb i{font-style:normal;font-size:40px;margin-bottom:auto}#senior .sg .sb small{font-size:14px;margin-top:5px}
+#senior .sg .sos2{grid-column:1/3;min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;font-size:36px;box-shadow:0 6px 0 #8A0F20,0 0 0 6px #E0303F33}
+#senior .sg .sos2 i{margin:0;font-size:46px}#senior .sg .sos2 small{font-size:16px;display:block}
+/* ===== Ma tribu : petite carte des proches */
+.tmap{position:relative;height:190px;border-radius:22px;overflow:hidden;margin:4px 0 4px;box-shadow:0 0 0 2px #6B61B8}
+.tmap svg{position:absolute;inset:0;width:100%;height:100%}
+.tmap .pp2{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.tmap .pp2 span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px #0006}
+.tmap .pp2 i{width:0;height:0;border:7px solid transparent;border-top:9px solid #fff;margin-top:-1px}
+.tmap .pp2 b{font:700 11px Fredoka;color:#fff;background:#2E1A4ACC;border-radius:99px;padding:1px 7px;margin-top:2px}
+.tmap .bn{position:absolute;left:10px;right:10px;top:10px;background:#fffffff0;color:var(--ink);border-radius:14px;padding:8px 11px;font:600 13px/1.25 Fredoka;box-shadow:0 6px 14px #0005;display:flex;gap:8px;align-items:center}
+.tmap .bn small{display:block;color:#6F5C8F;font-size:11.5px}
+/* ===== hibou évolutif */
+.hero{position:relative;border-radius:24px;padding:14px 12px 12px;text-align:center;background:radial-gradient(90% 80% at 50% 35%,#5A49C8,#241C5E 75%);box-shadow:0 0 0 2px #F7C54866,0 8px 22px #0006;overflow:hidden}
+.hero::before{content:"✦ · ✧ · ✦ · ✧";position:absolute;left:0;right:0;top:46%;font-size:20px;color:#F7C54888;letter-spacing:22px;animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
+.hero .st{font-size:26px;letter-spacing:2px;filter:drop-shadow(0 0 6px #F7C548)}
+.hero .ho{position:relative;width:130px;height:148px;margin:2px auto 0}.hero .ho svg{width:130px;height:148px;filter:drop-shadow(0 0 18px #F7C548AA)}
+.hero .acc{position:absolute;left:50%;top:-8px;transform:translateX(-50%) rotate(-8deg);font-size:46px;filter:drop-shadow(0 3px 4px #0007)}
+.hero h3{margin:4px 0 0;font-size:26px}.hero small{color:#E4DCFF}
+#outf span.on{cursor:pointer}#outf span.wear{background:#F7C548;color:var(--ink)}
+#shMe .meH{display:none}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -269,10 +294,14 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
  <p class="s" style="margin-top:12px;font-size:13px">Les notifications arriveront avec l'appli sur l'App Store. Tes choix sont déjà gardés.</p>
  <button class="big y" data-x="1">C'est bon</button></div>
 <div id="senior"><div class="sh"><svg width="70" height="79" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/><circle cx="117.5" cy="163" r="29" fill="#FDFDFE"/><circle cx="232.5" cy="163" r="29" fill="#FDFDFE"/><g class="eyes2"><circle cx="117.5" cy="163" r="24" fill="#1D1546"/><circle cx="232.5" cy="163" r="24" fill="#1D1546"/><circle cx="126.5" cy="153" r="8" fill="#fff"/><circle cx="241.5" cy="153" r="8" fill="#fff"/></g></svg><b>Houhou</b></div>
- <p class="sp">Gardez ces trois boutons sous la main.</p>
- <button class="sb" id="snSos" style="background:#D7263D">SOS<small>Appeler les secours</small></button>
- <button class="sb" id="snArrive" style="background:#14996C">Je suis bien arrivé<small>Prévenir ma famille</small></button>
- <button class="sb" id="snProche" style="background:#4A7FEA">Appeler un proche<small id="snProcheS">Mon numéro enregistré</small></button>
+ <p class="sp">Tout est là, en grand. Touchez une case.</p>
+ <div class="sg"><button class="sb sos2" id="snSos" style="background:radial-gradient(circle at 30% 30%,#F25A68,#C81F33 70%)"><i>🆘</i><span>SOS<small>Appeler les secours</small></span></button>
+ <button class="sb" id="snProche" style="background:#4A7FEA"><i>📞</i>Appeler un proche<small id="snProcheS">Mon numéro enregistré</small></button>
+ <button class="sb" id="snArrive" style="background:#14996C"><i>🏠</i>Je suis bien arrivé<small>Prévenir ma famille</small></button>
+ <button class="sb" id="snTrip2" style="background:#E8A317"><i>🚶</i>Je rentre<small>Ma famille suit mon trajet</small></button>
+ <button class="sb" id="snTribu" style="background:#7B5CD6"><i>👨‍👩‍👧</i>Ma famille<small>Voir mes proches</small></button>
+ <button class="sb" id="snVoice" style="background:#16A396"><i>🔊</i>Écouter<small>Le hibou lit les nouvelles</small></button>
+ <button class="sb" id="snCarte" style="background:#2E4A9E"><i>🗺️</i>La carte<small>Voir le quartier</small></button></div>
  <button class="sx" id="seniorOff">Revenir au mode normal</button></div>
 <div class="sheet" id="shTrip"><div class="grab"></div><h3>🏠 Je rentre</h3><p class="s">Ta tribu suit ton trajet, puis le partage s'arrête tout seul à l'arrivée.</p>
  <div class="sec">J'ARRIVE DANS…</div><div class="chs" id="durC"><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="45" class="on">45 min</button><button data-m="60">1 h</button><button data-m="120">2 h</button></div>
@@ -286,7 +315,7 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 <g><animateTransform attributeName="transform" type="translate" values="0 0;-11 -2;-11 -2;0 0;11 -1;11 -1;0 0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="4.5s" repeatCount="indefinite"/>
 <circle cx="375.5" cy="838" r="24" fill="#1D1546"/><circle cx="490.5" cy="838" r="24" fill="#1D1546"/><circle cx="384.5" cy="828" r="8" fill="#fff"/><circle cx="499.5" cy="828" r="8" fill="#fff"/></g></svg></div>
 <div id="onb"><div class="bg"></div><div class="in"><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
-<div class="sheet" id="shMe"><div class="grab"></div>
+<div class="sheet" id="shMe"><div class="grab"></div><div class="hero" id="meHero"></div>
  <div class="meH"><svg width="82" height="93" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/></svg><div><small>Mon niveau</small><h3 id="lvName">Oisillon</h3><small id="lvPts">0 point</small></div></div>
  <div class="lvBar"><i id="lvBar"></i></div><p class="s" id="lvNext" style="margin:6px 0 0;text-align:left"></p>
  <div class="sec">GAGNER DES POINTS</div>
@@ -333,7 +362,7 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
  <button class="big g" data-x="1">Fermer</button></div>
 <div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
  <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
- <div id="tMem"></div>
+ <div class="tmap" id="tMap"></div><div id="tMem"></div>
  <button class="big y" id="tTrip">🏠 Je rentre</button>
  <button class="big g" id="tInv">➕ Inviter un proche</button>
  <p class="s" style="font-size:12.5px;margin-top:10px">Partage toujours temporaire et volontaire. Jamais de surveillance permanente. Démo : rien n'est encore envoyé.</p>
@@ -720,5 +749,41 @@ $('#alrSos').addEventListener('click',()=>{goPage('map');setTimeout(()=>open('#s
 $('#pgAct').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;b.dataset.go==='List'?goPage('alr'):tribuOpen();});
 $('#live').addEventListener('click',e=>{e.stopImmediatePropagation();goPage('alr');},true);
 alrPaint();setInterval(alrPaint,30000);document.querySelectorAll('[data-nav] button').forEach(b=>b.classList.toggle('on',b.dataset.pg==='map'));Object.entries(PG).forEach(([kk,id])=>{$(id).style.transform='translateX('+(ORD.indexOf(kk)-2)*100+'%)';});
+})();
+
+// ===== senior en tuiles, carte de Ma tribu, hibou évolutif
+(()=>{const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}};
+// senior
+$('#snTrip2').addEventListener('click',()=>{haptic();open('#shTrip');});
+$('#snTribu').addEventListener('click',()=>{haptic();tribuOpen();});
+$('#snCarte').addEventListener('click',()=>{haptic();$('#seniorOff').click();});
+$('#snVoice').addEventListener('click',()=>{haptic();if(!window.speechSynthesis){toast('Lecture vocale indisponible sur ce téléphone.');return;}
+ const g=ALERTS.filter(a=>CAT[a.cat]&&CAT[a.cat].grave).length,h=new Date().getHours();
+ const t=(h<18?'Bonjour. ':'Bonsoir. ')+'Il fait '+($('#wxT').textContent||'').replace('°',' degrés')+'. '+(g?g+' zone à éviter autour de vous. ':'Rien de grave autour de vous. ')+'Maman est bien arrivée à la maison. Bonne journée, le hibou veille.';
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;speechSynthesis.speak(u);toast('🔊 Le hibou lit les nouvelles…');});
+// Ma tribu : petite carte
+const MAPP={fam:[['👩','Maman',.22,.72,'#3FD39A'],['👧','Inès',.56,.66,'#F7C548'],['👴','Papi',.82,.8,'#3FD39A']],amis:[['🧑','Yanis',.3,.62,'#3FD39A']]};
+const BAN={fam:['🦉','Maman est bien arrivée à la maison','il y a 2 h · 18:42'],amis:['🦉','Yanis est bien arrivé','01:10']};
+function tmap(c){const j=document.body.classList.contains('jour');const bg=j?'#F3ECDD':'#2B2560',st=j?'#FFFFFF':'#4A4290',pk=j?'#BFE3B4':'#2F5A4E',wa=j?'#9CC9F2':'#2E4FA8';
+ $('#tMap').innerHTML=`<svg viewBox="0 0 340 190" preserveAspectRatio="xMidYMid slice"><rect width="340" height="190" fill="${bg}"/>
+ <path d="M-10 150 C60 120 120 170 190 140 S300 90 350 110" stroke="${wa}" stroke-width="16" fill="none" stroke-linecap="round"/>
+ <ellipse cx="270" cy="45" rx="45" ry="26" fill="${pk}"/><ellipse cx="60" cy="40" rx="30" ry="18" fill="${pk}"/>
+ ${[[0,70,340,95],[0,20,340,40],[80,0,110,190],[200,0,170,190],[290,0,300,190]].map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${st}" stroke-width="7" stroke-linecap="round"/>`).join('')}
+ <circle cx="75" cy="137" r="30" fill="#3FD39A33" stroke="#3FD39A" stroke-width="2" stroke-dasharray="5 4"/><text x="75" y="175" font-size="11" text-anchor="middle" fill="${j?'#2E1A4A':'#C9BEE6'}" font-family="Fredoka">🏠 Maison</text>
+ <path d="M75 137 Q140 110 187 95" stroke="#F7C548" stroke-width="3" stroke-dasharray="6 5" fill="none"/></svg>
+ ${(MAPP[c]||[]).map(m=>`<div class="pp2" style="left:${m[2]*100}%;top:${m[3]*100}%"><span style="box-shadow:0 0 0 3px ${m[4]},0 4px 10px #0006">${m[0]}</span><i></i><b>${m[1]}</b></div>`).join('')}
+ <div class="bn"><span style="font-size:20px">${BAN[c][0]}</span><div><b>${BAN[c][1]}</b><small>${BAN[c][2]}</small></div></div>`;}
+const _to=window.tribuOpen;window.tribuOpen=()=>{const b=$('#tCirc button.on');tmap(b&&b.dataset.c!=='new'?b.dataset.c:'fam');_to();};
+$('#tCirc').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.c!=='new')tmap(b.dataset.c);});
+// hibou évolutif
+const OUT=[['🧢',50],['🧶',150],['⛑️',400],['🕶️',1000],['🎅',0],['👑',2500]];
+const OWLSVG=$('#bOwl').innerHTML.replace('width="90" height="102"','width="130" height="148"');
+function hero(){const i=lvOf(PTS),nx=LEVELS[i+1],w=LS('hhWear');const n=Math.min(5,i+1);
+ $('#meHero').innerHTML=`<div class="st">${'⭐'.repeat(n)}${'<span style="opacity:.25">⭐</span>'.repeat(5-n)}</div><div class="ho">${OWLSVG}${w?`<span class="acc">${w}</span>`:''}</div><h3>${LEVELS[i][1]}</h3><small>${PTS} point${PTS>1?'s':''} · niveau ${i+1} sur ${LEVELS.length}${nx?' · encore '+(nx[0]-PTS)+' pour '+nx[1]:''}</small>`;
+ $('#meHero').querySelectorAll('image[data-owl]').forEach(x=>x.setAttribute('href',OWLSRC));
+ $('#outf').querySelectorAll('span').forEach((sp,k)=>{sp.dataset.k=k;sp.classList.toggle('wear',!!w&&OUT[k]&&OUT[k][0]===w);});}
+const _pm2=paintMe;paintMe=function(){_pm2();hero();};
+$('#outf').addEventListener('click',e=>{const sp=e.target.closest('span');if(!sp)return;const o=OUT[+sp.dataset.k];if(!o)return;
+ if(PTS<o[1]){toast('Tenue à débloquer : encore '+(o[1]-PTS)+' points 🦉');return;}haptic();const w=LS('hhWear');LS('hhWear',w===o[0]?'':o[0]);hero();toast(w===o[0]?'Tenue retirée':'Ton hibou porte sa nouvelle tenue ✨');});
 })();
 </script></body></html>
