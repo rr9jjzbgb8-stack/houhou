@@ -1,4 +1,4 @@
-# Houhou bêta — inventaire des fonctionnalités (IA-4)
+# Houhou bêta — inventaire des fonctionnalités (IA-5)
 
 Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py`, `tests/test_hibou.py`, `tests/ia_serveur/test_serveur.sh` (ça marche vraiment).
 
@@ -13,10 +13,10 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 
 - 1 · Interface réalisée : **5**
 - 2 · Simulée : **30**
-- 3 · Réellement opérationnelle : **66**
+- 3 · Réellement opérationnelle : **69**
 - 4 · Testée et validée : **0**
 
-Total : **101**.
+Total : **104**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -89,6 +89,7 @@ Total : **101**.
 | Style | Typo arrondie garantie (Fredoka + secours arrondi) | 3 |  | 2073312 |
 | Style | Hibou du bas sans le mot « Signaler » | 3 |  | IA-2 |
 | Style | Jour / nuit selon l'heure : présentation et fenêtres claires de 7 h à 19 h, sombres la nuit | 3 |  | IA-4 |
+| Style | Formules et prix lisibles le jour | 3 |  | IA-5 |
 | Culture | Lieux culturels (musées, histoire, jardins, spectacles, savoir) avec pictos | 3 | lieux réels saisis à la main | V44 |
 | Culture | Fiche lieu : Y aller, J'ai envie d'y aller | 3 | Y aller = vrai trajet | V44 |
 | Sorties | Sorties et commerces de démo, sponsorisé marqué | 1 | exemples | V44 |
@@ -110,6 +111,8 @@ Total : **101**.
 | Navigation | Heure d'arrivée partagée avec Ma tribu | 2 | rien n'est encore envoyé | V45 |
 | Navigation | Mode conduite : pas de photo au volant | 3 |  | V45 |
 | Navigation | Transports en commun : ouvrir dans Plans ou Google Maps (en attendant IDFM) | 3 | renvoie vers Plans ou Google Maps | V45 |
+| Navigation | Toujours une sortie : croix sur chaque fenêtre, glisser vers le bas, geste retour de l'iPhone, Échap | 3 |  | IA-5 |
+| Navigation | Pages Actu / Alertes / Quartier : bouton « 🗺️ Carte » et ✕ en haut, glisser vers le bas = carte | 3 |  | IA-5 |
 | V46 Recherche | Loupe 🔍 pour lancer, ✕ pour effacer la recherche | 3 |  | V46 |
 | V46 Signaler | Signalement uniquement à ma position GPS (jamais au centre de la carte) | 3 | position réelle ; envoi aux voisins simulé | V46 |
 | V46 Signaler | « Mes signalements » sur la carte : voir, arrêter, retrouvé | 3 |  | V46 |
