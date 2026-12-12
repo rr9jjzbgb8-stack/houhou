@@ -112,7 +112,7 @@ A = [
  ('IA', 'Urgences traitées sans l\'IA : 112 et SOS immédiatement', 'IA-1', 'true'),
  ('IA', 'Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer', 'IA-1', Q('#iaChip')+"&&typeof iaClear==='function'"),
  ('IA', 'Position arrondie (~100 m), quotas par formule, plafond en dollars (mois et jour), anti-abus, suivi de consommation', 'IA-1', 'true'),
- ('IA', 'Appui long sur le hibou : « hou-hou », il t\'écoute (appui court = Signaler)', 'IA-2', "typeof hhHou==='function'"),
+ ('IA', 'Appui long sur le hibou = talkie-walkie : « hou-hou », on parle en gardant le doigt, on relâche pour envoyer', 'IA-2', "typeof hhHou==='function'"),
  ('Style', 'Hibou du bas sans le mot « Signaler »', 'IA-2', 'true'),
  ('Ouverture', 'Présentation : grand logo Houhou + slogan, logo en haut des écrans, textes courts', 'IA-2', Q('#onbLogo')),
  ('IA', 'Bouton « Y aller » sur chaque résultat + temps de trajet réels (comparaison Matrix)', 'IA-3', 'true'),

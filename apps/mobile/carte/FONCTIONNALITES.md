@@ -128,7 +128,7 @@ Total : **100**.
 | IA | Urgences traitées sans l'IA : 112 et SOS immédiatement | 3 |  | IA-1 |
 | IA | Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer | 3 |  | IA-1 |
 | IA | Position arrondie (~100 m), quotas par formule, plafond en dollars (mois et jour), anti-abus, suivi de consommation | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-1 |
-| IA | Appui long sur le hibou : « hou-hou », il t'écoute (appui court = Signaler) | 3 | son créé par l'appli ; écoute si la dictée existe, sinon clavier | IA-2 |
+| IA | Appui long sur le hibou = talkie-walkie : « hou-hou », on parle en gardant le doigt, on relâche pour envoyer | 3 | son créé par l'appli ; écoute si la dictée existe, sinon clavier | IA-2 |
 | IA | Bouton « Y aller » sur chaque résultat + temps de trajet réels (comparaison Matrix) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
 | IA | Page d'installation des clés par Hakim (hors de www, droits 600, s'efface toute seule) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
 | IA | Tableau de bord administrateur (utilisateurs, questions, coûts, erreurs, temps de réponse, alertes budget, sécurité) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |

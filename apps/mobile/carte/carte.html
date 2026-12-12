@@ -451,6 +451,9 @@ body.navOn #nav2{display:flex}
 #onb .slog{font-size:clamp(14px,2.1dvh,16px)!important;margin:6px 0 4px!important}
 #onb h2{font-size:clamp(21px,3.2dvh,25px)!important;margin-top:10px!important}#onb p{font-size:clamp(14px,2.1dvh,16px)!important;margin-bottom:12px!important}
 #onb .nav button{min-height:52px!important}
+#ptt{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:30;display:none;max-width:86vw;background:#fff;color:#2E1A4A;border-radius:20px;padding:12px 16px;font:700 16px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 8px 24px #0006,0 0 0 3px #F7C548}
+#ptt.on{display:block}#ptt small{display:block;margin-top:4px;font-size:12.5px;color:#6B6390}#ptt b{font-weight:700}
+#ptt::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:9px solid transparent;border-bottom:0;border-top-color:#fff}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -1621,7 +1624,7 @@ async function ask(q){q=String(q||'').trim();if(!q||busy)return;busy=true;$('#ia
   w.remove();render(r,extra);H.push({r:'u',t:q},{r:'ia',t:r.texte||''});}
  catch(e){w.remove();render({texte:'Le hibou n\'a pas pu répondre. Réessaie dans un moment.'},'Erreur');}
  busy=false;fromVoice=false;}
-window.iaAsk=ask;
+window.iaAsk=ask;window.iaAskVoix=q=>{fromVoice=true;ask(q);};
 $('#iaForm').addEventListener('submit',e=>{e.preventDefault();ask($('#iaQ').value);});
 $('#iaSug').addEventListener('click',e=>{const b=e.target.closest('button');if(b){haptic();ask(b.textContent);}});
 const openIA=()=>{close();setTimeout(()=>{open('#shIA');etat();if(!msgs.children.length)add('h','Bonjour ! Je suis Houhou. Demande-moi un lieu, un trajet, ou ce qui se passe autour de toi. 🦉<small>Hibou du bas : appui court pour signaler, appui long pour me parler.</small>');},200);};
@@ -1641,20 +1644,41 @@ $('#qMic').addEventListener('click',()=>{haptic();ecoute($('#qMic'),false);});
 $('#iaMic').addEventListener('click',()=>{haptic();ecoute($('#iaMic'),true);});
 })();
 
-// ===== appui long sur le hibou : « hou-hou », puis il t'écoute (un appui court ouvre toujours Signaler)
-(()=>{const O=$('#bOwl');let t=null,long=false,AC=null;
+// ===== appui long sur le hibou = talkie-walkie : « hou-hou », on parle en gardant le doigt, on relâche pour envoyer
+(()=>{const O=$('#bOwl');let t=null,long=false,AC=null,rec=null,txt='',fini=false,erreur='';
 const hou=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const n=AC.currentTime;
- [[0,.28,520,470],[.42,.55,500,420]].forEach(([d,l,f1,f2])=>{const o=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
+ [[0,.22,520,470],[.3,.4,500,420]].forEach(([d,l,f1,f2])=>{const o=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
   o.type='sine';o.frequency.setValueAtTime(f1,n+d);o.frequency.exponentialRampToValueAtTime(f2,n+d+l);v.frequency.value=6;vg.gain.value=9;v.connect(vg);vg.connect(o.frequency);
-  g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.32,n+d+.06);g.gain.exponentialRampToValueAtTime(.001,n+d+l);o.connect(g);g.connect(AC.destination);o.start(n+d);v.start(n+d);o.stop(n+d+l+.05);v.stop(n+d+l+.05);});}catch(e){}};
+  g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.3,n+d+.05);g.gain.exponentialRampToValueAtTime(.001,n+d+l);o.connect(g);g.connect(AC.destination);o.start(n+d);v.start(n+d);o.stop(n+d+l+.05);v.stop(n+d+l+.05);});}catch(e){}};
 window.hhHou=hou;
-const fin=()=>{clearTimeout(t);t=null;};
-O.addEventListener('pointerdown',()=>{long=false;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}fin();
- t=setTimeout(()=>{long=true;haptic();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}O.classList.add('ecoute');hou();},550);});
-O.addEventListener('pointerup',()=>{fin();if(long){O.classList.remove('ecoute');toast('🦉 Hou hou ! Je t\'écoute…',2500);window.iaEcoute?iaEcoute():(window.iaOpen&&iaOpen());}});
-['pointerleave','pointercancel'].forEach(ev=>O.addEventListener(ev,()=>{fin();O.classList.remove('ecoute');}));
+const B=document.createElement('div');B.id='ptt';document.body.appendChild(B);
+const bulle=(h,on=true)=>{B.innerHTML=h;B.classList.toggle('on',on);};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MSG={'not-allowed':'Le micro est refusé. Va dans Réglages › Safari › Micro, choisis « Autoriser », puis réessaie.',
+ 'service-not-allowed':'La dictée est désactivée. Va dans Réglages › Général › Clavier et active « Dictée ».',
+ 'audio-capture':'Aucun micro disponible.','network':'La dictée a besoin d\'internet.','no-speech':'Je n\'ai rien entendu.'};
+function clavier(m){bulle('',false);window.iaOpen&&iaOpen();setTimeout(()=>{const q=$('#iaQ');q&&q.focus();toast((m?m+' ':'')+'Tu peux aussi dicter avec le micro 🎙️ du clavier.',6500);},450);}
+function ecouter(){txt='';fini=false;erreur='';
+ if(!SR){rec=null;bulle('🦉 Hou hou ! Relâche, puis dicte avec le micro du clavier.');return;}
+ try{rec=new SR();rec.lang=navigator.language&&/^fr/i.test(navigator.language)?navigator.language:'fr-FR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{txt='';for(const x of e.results)txt+=x[0].transcript;bulle('🎙️ <b>'+txt.replace(/[<>&]/g,'')+'</b><small>Relâche pour envoyer</small>');};
+  rec.onerror=e=>{erreur=e.error||'erreur';};
+  rec.onend=()=>{fini=true;if(!long)conclure();};
+  rec.start();bulle('🦉 Hou hou ! Je t\'écoute…<small>Parle en gardant le doigt, relâche pour envoyer</small>');
+ }catch(e){rec=null;erreur='service-not-allowed';bulle('🦉 Hou hou !');}}
+function conclure(){const q=txt.trim();
+ if(q){bulle('',false);window.iaOpen&&iaOpen();setTimeout(()=>{window.iaAskVoix?iaAskVoix(q):iaAsk(q);},350);}
+ else if(erreur&&erreur!=='no-speech'&&erreur!=='aborted')clavier(MSG[erreur]||'La dictée n\'a pas marché ici.');
+ else clavier(SR?'Je n\'ai rien entendu.':'Ton iPhone ne permet pas la dictée dans cette page.');}
+const stopT=()=>{clearTimeout(t);t=null;};
+O.addEventListener('pointerdown',()=>{long=false;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}stopT();
+ t=setTimeout(()=>{long=true;haptic();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}O.classList.add('ecoute');hou();ecouter();},500);});
+const lacher=()=>{stopT();if(!long)return;O.classList.remove('ecoute');long=false;window._pttFin=Date.now();
+ if(rec&&!fini){try{rec.stop();}catch(e){conclure();}setTimeout(()=>{if(!fini){fini=true;try{rec.abort()}catch(e){}conclure();}},2500);}else conclure();};
+O.addEventListener('pointerup',lacher);O.addEventListener('pointercancel',lacher);
+O.addEventListener('pointerleave',()=>{if(!long)stopT();});
 O.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('click',e=>{if(long&&e.target.closest&&e.target.closest('#bOwl')){e.stopImmediatePropagation();e.preventDefault();long=false;}},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bOwl')&&(long||Date.now()-(window._pttFin||0)<700)){e.stopImmediatePropagation();e.preventDefault();}},true);
 // présentation : logo en haut des écrans 2 à 4
 try{$('#onbLogoI').src=OWLSRC}catch(e){}
 const dots=$('#onbDots'),onb=$('#onb');const sync=()=>{const d=dots.querySelectorAll('i');onb.classList.toggle('p1',!d.length||d[0].classList.contains('on'));};
