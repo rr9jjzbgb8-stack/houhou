@@ -208,7 +208,7 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 .sosbar{display:flex;gap:8px;margin:4px 0 6px}.sosbar a,.sosbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border:0;border-radius:18px;text-decoration:none;font:700 17px Fredoka;color:#fff}
 .sosbar a{background:radial-gradient(circle at 35% 30%,#F25A68,#C81F33 70%);box-shadow:0 4px 0 #8A0F20}.sosbar button{background:#7B5CD6;box-shadow:0 4px 0 #4B3596}
 .news{display:block;text-decoration:none;color:inherit}
-#qTabs{display:none!important}.edge{width:28px}
+.edge{width:28px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -637,7 +637,7 @@ $('#pType').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#pTxt').addEventListener('input',pOk);
 $('#pGo').addEventListener('click',()=>{const t=$('#pTxt').value.trim();if(BAD2.some(r=>r.test(t))){toast('Pas de numéro, d\'e-mail ni d\'insulte, s\'il te plaît.');return;}
  POSTS.unshift({w:'Toi',av:PT[pk],b:'non',k:pk,t,m:0,th:0,mine:1});const g=pk==='bonne'||pk==='retrouve'?5:0;if(g){addPts(g,'bonne');}
- $('#pTxt').value='';pk=null;$('#pType').querySelectorAll('button').forEach(x=>x.classList.remove('on'));pOk();$('#qPub').hidden=true;quartPaint();toast('Publié dans ton quartier'+(g?' · +'+g+' points 😊':' ✨'));});
+ $('#pTxt').value='';pk=null;$('#pType').querySelectorAll('button').forEach(x=>x.classList.remove('on'));pOk();$('#qTabs').querySelector('[data-t="fil"]').click();quartPaint();toast('Publié dans ton quartier'+(g?' · +'+g+' points 😊':' ✨'));});
 // --- Ma tribu
 const TRIBU={fam:[['👩','Maman','Bien arrivée à la maison · 18:42','#3FD39A'],['👧','Inès','Je rentre · arrivée prévue 19:15','#F7C548'],['👴','Papi','Mode senior · tout va bien ce matin','#3FD39A'],['👨','Papa','Partage désactivé','#8B7BAA']],amis:[['🧑','Yanis','Bien arrivé · 01:10','#3FD39A'],['👩‍🦱','Sarah','Partage désactivé','#8B7BAA']]};
 let circ='fam';
@@ -686,7 +686,7 @@ $('#bRef').addEventListener('click',()=>{haptic();LS('hhRef','1');share('Rejoins
 // ===== pages qui glissent : 📰 Actu ← 🗺️ Carte → ⚠️ Alertes → 💬 Quartier
 (()=>{const ORD=['act','alr','map','com'],PG={act:'#pgAct',alr:'#pgAlr',com:'#pgCom'};let cur='map';
 // le quartier vit maintenant dans sa page
-const cb=$('#comBody');const pb=document.createElement('button');pb.className='big y';pb.style.marginTop='0';pb.textContent='✍️ Publier dans mon quartier';cb.appendChild(pb);['#qTabs','#qPub','#qFil'].forEach(id=>cb.appendChild($(id)));const gh=document.createElement('div');gh.className='sec';gh.textContent='GROUPES DU QUARTIER';cb.appendChild(gh);cb.appendChild($('#qGrp'));$('#qGrp').hidden=false;$('#qFil').hidden=false;$('#qPub').hidden=true;pb.addEventListener('click',()=>{haptic();$('#qPub').hidden=!$('#qPub').hidden;});
+const cb=$('#comBody');['#qTabs','#qFil','#qGrp','#qPub'].forEach(id=>cb.appendChild($(id)));
 const svg=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg>`;
 const mins=t=>t<60?'il y a '+t+' min':'il y a '+Math.round(t/60)+' h';
 function alrPaint(){const L=ALERTS.map((a,i)=>[a,i]).filter(([a])=>CAT[a.cat]);
