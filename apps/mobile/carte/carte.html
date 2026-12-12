@@ -210,10 +210,12 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 .news{display:block;text-decoration:none;color:inherit}
 .edge{width:28px}
 .bar .trip{position:static!important;font-size:13.5px;padding:7px 11px;white-space:nowrap;flex:none}.bar .wx{white-space:nowrap;flex:none}.bar{gap:7px}
+.page>.pnav,.page>h2{display:none!important}.page{padding-top:calc(env(safe-area-inset-top) + 16px)!important}.page>.s:first-of-type{font-weight:700;color:#fff;font-size:17px}
+.bar .trip{font-size:12.5px!important;padding:6px 9px!important}.bar{gap:6px!important}.bar .rnd{flex:none}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
- <div class="bar"><span class="wm" style="display:none">Houhou</span><button class="trip" id="bTrip">🏠 <span id="tripT">Je rentre</span></button><button class="trip qb" id="bQuart">💬 Mon quartier</button>
+ <div class="bar"><span class="wm" style="display:none">Houhou</span><button class="trip" id="bTrip">🏠 <span id="tripT">Je rentre</span></button><button class="trip qb" id="bQuart">💬 Quartier</button>
   <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit" style="display:none">☀️</button><a class="wx ml" id="wx" href="https://meteofrance.com/previsions-meteo-france/paris/75000" target="_blank" rel="noopener" aria-label="Météo"><span id="wxI">⛅</span><span id="wxT">--°</span></a><button class="rnd" id="bSenior" aria-label="Mode senior" style="font-size:19px">👵</button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:18px;letter-spacing:1px">⋯</button></div>
  <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
  <div id="results"></div>
@@ -341,10 +343,10 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 <div class="pnav" id="pnavMap" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div>
 <div class="edge l" id="edgeL"></div><div class="edge r" id="edgeR"></div>
 <div class="page" id="pgAct"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>📰 L'actu de ta ville</h2><p class="s" id="actD"></p><div id="actBody"></div></div>
-<div class="page" id="pgAlr"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>⚠️ Alertes autour de toi</h2><p class="s">La sécurité d'abord. Touche une alerte pour la voir sur la carte.</p>
+<div class="page" id="pgAlr"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>⚠️ Alertes autour de toi</h2><p class="s">⚠️ Alertes autour de toi</p>
  <div class="sosbar"><a href="tel:112">📞 112 · Urgences</a><button id="alrSos">🆘 SOS</button></div><div id="alrBody"></div>
  <p class="s" style="font-size:12.5px;margin-top:14px">Une absence d'alerte ne garantit pas la sécurité. N'interviens jamais toi-même : on alerte, les secours agissent.</p></div>
-<div class="page" id="pgCom"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>💬 Mon quartier</h2><p class="s">Entraide, bonnes nouvelles et vie locale</p><div id="comBody"></div></div>
+<div class="page" id="pgCom"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>💬 Mon quartier</h2><p class="s">💬 Mon quartier</p><div id="comBody"></div></div>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -698,7 +700,7 @@ function alrPaint(){const L=ALERTS.map((a,i)=>[a,i]).filter(([a])=>CAT[a.cat]);
  $('#alrBody').innerHTML=(sec('🔴 À ÉVITER',c=>c.grave)+sec('🟠 EN COURS',c=>!c.grave&&!c.pos)+sec('🟢 ENTRAIDE',c=>c.pos))||'<p class="s">Aucune alerte autour de toi pour l\'instant.</p>';
  const g=L.filter(([a])=>CAT[a.cat].grave).length;document.querySelectorAll('.nb').forEach(b=>{b.textContent=g||L.length;b.style.background=g?'#E0303F':'#6B61B8';});}
 function actPaint(){window._dayNoOpen=1;try{dayOpen();}finally{window._dayNoOpen=0;}
- $('#actD').textContent=$('#dayH').textContent+' · '+$('#dayD').textContent;
+ $('#actD').textContent='📰 '+$('#dayH').textContent+' · '+$('#dayD').textContent;
  const N=(window.TICKL||[]).slice(0,10),KI={urgent:'🚨',trafic:'🚇',attention:'⚠️',meteo:'🌦️',sortir:'🎨',paris:'📍',monde:'🌍'};
  $('#actBody').innerHTML=(N.length?`<div class="dc"><h4>À LA UNE</h4>${N.map(x=>`<a class="news" ${x.u?`href="${esc(x.u)}" target="_blank" rel="noopener"`:''}><p style="margin:6px 0">${KI[x.k]||'•'} ${esc(x.t)} <small style="color:var(--lav)">${esc(x.s||'')}</small></p></a>`).join('')}</div>`:'')+(window.FILV?`<div class="sec">🏛️ LE FIL DE LA VILLE</div><div id="actFil">${FILV()}</div>`:'')+(window.DAYH||'').replace(/id="day(List|Tribu)"/g,'data-go="$1"');}
 window.actPaint=actPaint;$('#actBody').addEventListener('click',e=>{if(window.rxH)rxH(e);});
