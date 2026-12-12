@@ -283,11 +283,13 @@ body.jour #tabs{border-color:#D8CBEF!important}
 #shRep h3{font-size:26px}#shRep p.s{margin-bottom:4px}#shRep .ul{display:block;width:120px;height:4px;border-radius:9px;background:linear-gradient(90deg,#FF7A1A,#F2B54A);margin:0 auto 12px}
 #cats{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 #cats .cat{background:linear-gradient(180deg,#342375,#251A59);border:1.5px solid #8A7BE07A;border-radius:18px;padding:4px 4px 8px;gap:2px;box-shadow:0 0 12px #7B6CD933,0 3px 0 #15103A;font:700 14px/1.1 Fredoka;color:#fff}
-#cats .cat img{width:100%;height:82px;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 55%,transparent 100%)}
+#cats .cat img{width:100%;height:62px;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 55%,transparent 100%)}
 #cats .cat small{display:block;font:500 9.5px/1.2 Fredoka;color:#D9D0FF;margin-top:2px}
 #cats .cat.dg{background:linear-gradient(180deg,#5A1E3E,#3A1638);border-color:#FF4D5E;box-shadow:0 0 16px #E0303F88,0 3px 0 #15103A}
 #cats .cat.sosb{grid-column:1/4;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 14px;background:linear-gradient(180deg,#C8283B,#8E1428);border-color:#FF6B78;box-shadow:0 0 18px #E0303F88,0 4px 0 #5A0A16;text-align:left}
 #cats .cat.sosb img{width:76px;height:56px}#cats .cat.sosb b{font-size:26px;display:block}#cats .cat.sosb small{font-size:12px;color:#FFE0E4}#cats .cat.sosb em{margin-left:auto;font-style:normal;font-size:30px}
+body.jour .tabs{background:#EDE3F7}body.jour .tabs button{color:#5B4A86}body.jour .tabs button.on{color:var(--ink)}
+#cats .cat{padding-bottom:6px}#cats .cat small{font-size:9px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -583,7 +585,7 @@ $('#tripOk').addEventListener('click',()=>{haptic();tripStop(true);close();toast
 $('#bTrip').addEventListener('click',()=>open('#shTrip'));
 if(tripEnd){tripTm=setInterval(tripPaint,20000);}tripPaint();
 // ===== météo (Open-Meteo, sans clé)
-const WX=(c,d)=>c<=1?(d?'☀️':'🌙'):c<=3?(d?'⛅':'☁️'):c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
+const WX=(c,d)=>c<=1?(d?'☀️':'🌙'):c<=3?(d?'⛅':'☁️'):c<=48?'☁️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
 async function meteo(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current=temperature_2m,weather_code,is_day&timezone=Europe%2FParis');const j=await r.json();const c=j.current;
  $('#wxI').textContent=WX(c.weather_code,c.is_day);$('#wxT').textContent=Math.round(c.temperature_2m)+'°';}catch(e){$('#wxT').textContent='--°';}}
 meteo();setInterval(meteo,15*60000);
