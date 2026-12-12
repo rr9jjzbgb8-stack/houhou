@@ -328,6 +328,8 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
 #nav.on{display:flex;gap:12px;align-items:center}#nav .ar{font-size:34px;flex:none}#nav div{flex:1}#nav small{display:block;font:600 13px Fredoka;opacity:.9;margin-top:2px}
 #nav button{flex:none;border:0;border-radius:14px;background:#fff;color:#C81F33;font:700 14px Fredoka;padding:9px 11px}
 body.navOn .top{visibility:hidden}body.navOn .lang,body:has(#go.on) .lang{display:none!important}
+#rtX{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 150px);z-index:9;display:none;border:0;border-radius:99px;background:#2E1A4AEE;color:#fff;font:700 14px Fredoka;padding:9px 14px;box-shadow:0 0 0 1.5px #F7C548,0 6px 14px #0006}#rtX.on{display:block}
+body.jour #rtX{background:#FFF8EC;color:var(--ink)}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -483,6 +485,7 @@ body.navOn .top{visibility:hidden}body.navOn .lang,body:has(#go.on) .lang{displa
  <button class="big y" data-x="1">C'est bon</button></div>
 <button class="lang l" id="langL"></button><button class="lang r" id="langR"></button>
 <div id="nav"><span class="ar" id="navAr">⬆️</span><div><span id="navT">C'est parti</span><small id="navS"></small></div><button id="navStop">⏹ Arrêter</button></div>
+<button id="rtX">🧭 Trajet affiché · ✕ Effacer</button>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -962,5 +965,13 @@ window.startNav=(rt,f,p)=>{st=(rt.legs&&rt.legs[0]&&rt.legs[0].steps)||[];k=st.l
 const demo=rt=>{const cs=rt.geometry.coordinates;let i=0;clearInterval(sim);sim=setInterval(()=>{i+=Math.max(1,Math.round(cs.length/40));if(i>=cs.length){at(cs[cs.length-1]);clearInterval(sim);return;}at(cs[i]);},1500);};
 window.stopNav=()=>{if(W!=null)navigator.geolocation.clearWatch(W);W=null;clearInterval(sim);$('#nav').classList.remove('on');document.body.classList.remove('navOn');['hh-route','hh-route-c'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('hh-route'))map.removeSource('hh-route');map.easeTo({pitch:15,zoom:13,duration:900});};
 $('#navStop').addEventListener('click',()=>{haptic();stopNav();toast('Guidage arrêté');});
+})();
+
+// ===== le tracé ne reste jamais tout seul : bouton pour l'effacer
+(()=>{const clear=()=>{['hh-route','hh-route-c'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('hh-route'))map.removeSource('hh-route');$('#rtX').classList.remove('on');};
+window.clearRoute=clear;
+$('#rtX').addEventListener('click',()=>{haptic();if(window.stopNav&&document.body.classList.contains('navOn'))stopNav();clear();toast('Trajet effacé');});
+const _s=window.stopNav;window.stopNav=()=>{_s();clear();};
+setInterval(()=>{let has=false;try{has=!!map.getSource('hh-route');}catch(e){}$('#rtX').classList.toggle('on',has&&!$('#go').classList.contains('on')&&!document.body.classList.contains('navOn'));},800);
 })();
 </script></body></html>
