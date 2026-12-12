@@ -335,10 +335,12 @@ body.jour #rtX{background:#FFF8EC;color:var(--ink)}
 .rw .ca{border:0;border-radius:99px;height:40px;min-width:46px;padding:0 12px;font:700 14px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;background:#14996C;color:#fff;flex:none}.rw .ca.ms{background:#4A7FEA}.rw .ca.rd{background:#D33445}.rw .ca.ap{background:var(--yellow);color:var(--ink)}
 .rw .dl{border:0;background:none;color:var(--lav);font:700 18px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;padding:0 4px}
 .rsec{font:700 12px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;letter-spacing:.08em;color:var(--lav);margin:14px 2px 2px}
-#shAnn.big h3{font-size:28px}#shAnn.big .rw{padding:14px}#shAnn.big .rw b{font-size:22px}#shAnn.big .rw small{font-size:16px}#shAnn.big .rw .ca{height:58px;min-width:64px;font-size:19px;border-radius:20px}#shAnn.big .tabs button{height:48px;font-size:15.5px}
+#shAnn.xl h3{font-size:26px}#shAnn.xl .rw{padding:14px}#shAnn.xl .rw b{font-size:20px;line-height:1.15}#shAnn.xl .rw small{font-size:15px}#shAnn.xl .rw .ca{height:54px;min-width:58px;font-size:18px;border-radius:18px}#shAnn.xl .tabs button{height:46px;font-size:14.5px}
 .repBtn{display:block;width:100%;border:0;border-radius:16px;height:42px;margin:6px 0 2px;background:#ffffff18;color:#fff;font:700 15px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif}
 body.jour .repBtn{background:#fff;color:var(--ink)}
 html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif}
+#shAnn{padding-top:22px}.xX{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font:700 20px system-ui;display:grid;place-items:center;z-index:2}
+#senior .sh{position:relative;padding-right:52px}#snX{position:absolute;right:0;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#ffffff1f;color:inherit;font:700 22px system-ui;display:grid;place-items:center}body.jour #snX{background:#2E1A4A14}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -395,8 +397,7 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
  <div class="sec">DISTANCE</div><div class="dist"><button data-d="500">500 m</button><button data-d="1000">1 km</button><button data-d="2000">2 km</button></div>
  <p class="s" style="margin-top:12px;font-size:13px">Les notifications arriveront avec l'appli sur l'App Store. Tes choix sont déjà gardés.</p>
  <button class="big y" data-x="1">C'est bon</button></div>
-<div id="senior"><div class="sh"><svg width="70" height="79" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/><circle cx="117.5" cy="163" r="29" fill="#FDFDFE"/><circle cx="232.5" cy="163" r="29" fill="#FDFDFE"/><g class="eyes2"><circle cx="117.5" cy="163" r="24" fill="#1D1546"/><circle cx="232.5" cy="163" r="24" fill="#1D1546"/><circle cx="126.5" cy="153" r="8" fill="#fff"/><circle cx="241.5" cy="153" r="8" fill="#fff"/></g></svg><b>Houhou</b></div>
- <p class="sp">Tout est là, en grand. Touchez une case.</p>
+<div id="senior"><div class="sh"><svg width="70" height="79" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/><circle cx="117.5" cy="163" r="29" fill="#FDFDFE"/><circle cx="232.5" cy="163" r="29" fill="#FDFDFE"/><g class="eyes2"><circle cx="117.5" cy="163" r="24" fill="#1D1546"/><circle cx="232.5" cy="163" r="24" fill="#1D1546"/><circle cx="126.5" cy="153" r="8" fill="#fff"/><circle cx="241.5" cy="153" r="8" fill="#fff"/></g></svg><b>Houhou</b><button id="snX" aria-label="Quitter le mode senior">✕</button></div>
  <div class="sg"><button class="sb sos2" id="snSos" style="background:radial-gradient(circle at 30% 30%,#F25A68,#C81F33 70%)"><i>🚨</i><span>SOS<small>Appeler les secours</small></span></button>
  <button class="sb ok2" id="snOk" style="background:#14996C"><i>✅</i><span>Tout va bien aujourd'hui<small>Prévenir ma famille d'un geste</small></span></button>
  <button class="sb" id="snProche" style="background:#4A7FEA"><i>📒</i>Mon répertoire<small id="snProcheS">Appeler un proche</small></button>
@@ -463,7 +464,7 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
   <p class="s" style="font-size:12.5px;text-align:left;margin:8px 0 0">Pas de commentaires libres : des réactions simples, pour garder un quartier agréable. Pour un danger, utilise le hibou Signaler ou SOS.</p>
   <button class="big y" id="pGo" disabled>Publier dans mon quartier</button></div>
  <button class="big g" data-x="1">Fermer</button></div>
-<div class="sheet" id="shAnn"><div class="grab"></div><h3>📒 Mon répertoire</h3><p class="s">Les bons contacts, au bon moment</p>  <div class="tabs" id="rTabs"><button data-t="pro" class="on">❤️ Proches</button><button data-t="grp">👥 Groupes</button><button data-t="com">🏘️ Communauté</button></div>  <div id="rList"></div>  <button class="big g" id="rClose">Fermer</button></div>
+<div class="sheet" id="shAnn"><div class="grab"></div><button class="xX" id="rX" aria-label="Fermer">✕</button><h3>📒 Mon répertoire</h3><p class="s">Les bons contacts, au bon moment</p>  <div class="tabs" id="rTabs"><button data-t="pro" class="on">❤️ Proches</button><button data-t="grp">👥 Groupes</button><button data-t="com">🏘️ Communauté</button></div>  <div id="rList"></div>  <button class="big g" id="rClose">Fermer</button></div>
 <div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
  <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
  <div class="tmap" id="tMap"></div><div id="tMem"></div>
@@ -989,14 +990,14 @@ setInterval(()=>{let has=false;try{has=!!map.getSource('hh-route');}catch(e){}$(
 (()=>{const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let R=[];try{R=JSON.parse(localStorage.getItem('hhRep')||'[]')}catch(e){}
 try{const old=localStorage.getItem('houhouProche');if(old&&!R.some(r=>r.t===old)){R.unshift({n:'Mon proche',t:old,e:'❤️'});}}catch(e){}
-if(!R.length)R=[{n:'Ma fille (exemple)',t:'',e:'👧'}];
+if(!R.length)R=[{n:'Ma fille',t:'',e:'👧'}];
 const save=()=>{try{localStorage.setItem('hhRep',JSON.stringify(R))}catch(e){}};
 const MEM=[['Sylvie','Voisine du 3e · 👍 fiable'],['Marc','Gardien'],['Nadia','Référente du groupe'],['Paul','Bénévole · courses']];
 const USE=[['🆘','112','Urgence, partout en Europe','rd'],['🚑','15','SAMU · urgence médicale','rd'],['🚓','17','Police secours','rd'],['🚒','18','Pompiers','rd'],['🤟','114','Urgence par SMS (sourds, ou si on ne peut pas parler)','rd','sms'],['💜','3919','Violences femmes info · gratuit','ms'],['🧒','119','Enfance en danger · gratuit','ms'],['💊','3237','Pharmacie de garde','ms'],['☎️','0800474788','Solitud\'écoute · seniors · gratuit','ms']];
 let tab='pro';
 const tel=t=>/^0\d{9}$/.test(t)?t.replace(/(\d{2})(?=\d)/g,'$1 '):(/^0800\d{6}$/.test(t)?t:t);
 function paint(){let h='';
-if(tab==='pro'){h+=R.map((r,i)=>`<div class="rw"><span class="av">${E(r.e||'👤')}</span><div><b>${E(r.n)}</b><small>${r.t?E(tel(r.t)):'Pas encore de numéro'}</small></div>${r.t?`<button class="ca" data-call="${E(r.t)}">📞</button><button class="ca ms" data-sms="${E(r.t)}">💬</button>`:`<button class="ca ap" data-num="${i}">＋ N°</button>`}<button class="dl" data-del="${i}" aria-label="Retirer">✕</button></div>`).join('');
+if(tab==='pro'){h+=R.map((r,i)=>`<div class="rw"><span class="av">${E(r.e||'👤')}</span><div><b>${E(r.n)}</b><small>${r.t?E(tel(r.t)):'Exemple · ajoute son numéro'}</small></div>${r.t?`<button class="ca" data-call="${E(r.t)}">📞</button><button class="ca ms" data-sms="${E(r.t)}">💬</button>`:`<button class="ca ap" data-num="${i}">＋ N°</button>`}<button class="dl" data-del="${i}" aria-label="Retirer">✕</button></div>`).join('');
 h+='<button class="big y" id="rAdd">➕ Ajouter un proche</button><p class="s" style="font-size:12.5px;margin-top:8px">Ces numéros restent sur ton téléphone. Dans l\'appli finale, tu pourras les choisir directement dans tes Contacts.</p>';}
 else if(tab==='grp'){const mine=(window.GRP||[]).map((g,i)=>[g,i]).filter(([g,i])=>{try{return localStorage.getItem('hhG'+i)}catch(e){return 0}});
 if(!mine.length)h+='<p class="s">Tu n\'as encore rejoint aucun groupe.</p><button class="big y" id="rJoin">👥 Voir les groupes</button>';
@@ -1007,7 +1008,7 @@ h+='<div class="rsec">VOISINS SOLIDAIRES VÉRIFIÉS</div>'+[['🛒','Paul','Cour
 h+='<p class="s" style="font-size:12.5px;margin-top:10px">En cas de danger, appelle d\'abord les secours. Les voisins solidaires aident pour le quotidien, jamais à la place des secours.</p>';}
 $('#rList').innerHTML=h;}
 const setTab=t=>{tab=t;$('#rTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));paint();};
-window.repOpen=(t,big)=>{$('#shAnn').classList.toggle('big',!!big);setTab(t||'pro');open('#shAnn');};
+window.repOpen=(t,big)=>{$('#shAnn').classList.toggle('xl',!!big);setTab(t||'pro');open('#shAnn');};
 $('#rTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();setTab(b.dataset.t);});
 $('#rClose').addEventListener('click',close);
 $('#rList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();const d=b.dataset;
@@ -1022,4 +1023,7 @@ $('#qRep').addEventListener('click',()=>{haptic();const g=$('#qTabs .on');repOpe
 $('#qTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#qRep').style.display=b.dataset.t==='pub'?'none':'block';});
 $('#tRep').addEventListener('click',()=>{haptic();close();setTimeout(()=>repOpen('pro'),250);});
 })();
+
+$('#rX').addEventListener('click',()=>{haptic();close();});
+$('#snX').addEventListener('click',()=>{haptic();$('#seniorOff').click();});
 </script></body></html>
