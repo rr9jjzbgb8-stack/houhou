@@ -427,6 +427,20 @@ body.navOn #nav2{display:flex}
 #iaChip{display:none;pointer-events:auto;border:0;border-radius:99px;height:32px;padding:0 12px;background:#fff;color:#2E1A4A;font:700 13px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;box-shadow:0 0 0 2px #F7C548,0 4px 10px #0005;align-items:center}#iaChip.on{display:flex}
 .iaPin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#F7C548;border:2.5px solid #2E1A4A;box-shadow:0 3px 8px #0006;display:grid;place-items:center;cursor:pointer}
 .iaPin b{transform:rotate(45deg);font:700 13px Fredoka,ui-rounded,system-ui,sans-serif;color:#2E1A4A}
+
+/* ===== présentation : le logo d'abord */
+#onbLogo{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}#onbLogo img{width:52px;height:64px;object-fit:contain;filter:drop-shadow(0 4px 10px #0006)}
+#onbLogo b{font:700 40px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;color:#fff;letter-spacing:.5px;text-shadow:0 3px 0 #15103A}
+#onb.p1 #onbLogo{visibility:hidden}
+#onb .logo1{display:flex;flex-direction:column;align-items:center}
+#onb .wm1{margin-top:6px;font:700 58px/1 Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 4px 0 #15103A,0 0 30px #7B5CFF88}
+#onb .slog{margin-top:10px;font:700 16px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;color:#F7C548}
+#onb h2{font-size:25px!important}#onb p{font-size:16px!important;margin-bottom:16px!important}
+/* ===== le mot « Signaler » sous le hibou est retiré */
+.dock .owl::before{display:none!important}
+.dock .owl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.dock .owl.ecoute svg{animation:owlEcoute .5s ease-in-out infinite alternate}
+@keyframes owlEcoute{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.08) rotate(4deg)}}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -507,7 +521,7 @@ body.navOn #nav2{display:flex}
 <circle cx="375.5" cy="838" r="28.5" fill="#FDFDFE"/><circle cx="490.5" cy="838" r="28.5" fill="#FDFDFE"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;-11 -2;-11 -2;0 0;11 -1;11 -1;0 0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="4.5s" repeatCount="indefinite"/>
 <circle cx="375.5" cy="838" r="24" fill="#1D1546"/><circle cx="490.5" cy="838" r="24" fill="#1D1546"/><circle cx="384.5" cy="828" r="8" fill="#fff"/><circle cx="499.5" cy="828" r="8" fill="#fff"/></g></svg></div>
-<div id="onb"><div class="bg"></div><div class="in"><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
+<div id="onb"><div class="bg"></div><div class="in"><div id="onbLogo"><img id="onbLogoI" alt=""><b>Houhou</b></div><div class="vis" id="onbVis"></div><div id="onbTxt"></div><div class="dots" id="onbDots"></div><div class="nav"><button class="skip" id="onbSkip">Passer</button><button class="next" id="onbNext">Suivant</button></div></div></div>
 <div class="sheet" id="shMe"><div class="grab"></div><div class="hero" id="meHero"></div>
  <div class="meH"><svg width="82" height="93" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/></svg><div><small>Mon niveau</small><h3 id="lvName">Oisillon</h3><small id="lvPts">0 point</small></div></div>
  <div class="lvBar"><i id="lvBar"></i></div><p class="s" id="lvNext" style="margin:6px 0 0;text-align:left"></p>
@@ -762,9 +776,9 @@ actu();setInterval(actu,10*60000);
 // ===== ouverture : image Houhou, puis présentation, puis la carte
 const OWLBIG=$('#bOwl').innerHTML.replace('width="90" height="102"','width="200" height="226"');
 const ONB=[
- {v:`<div class="owl" style="width:200px;height:226px;animation:bob 1.4s ease-in-out infinite alternate">${OWLBIG}</div>`,t:'Ton hibou veille sur la ville',p:'La carte montre en direct ce qui se passe autour de toi : alertes, entraide, infos.'},
- {v:`<div class="bub">${['rixe','vol','foule'].map(k=>`<span style="background:${CAT[k].c}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${CAT[k].i}</svg></span>`).join('')}</div>`,t:'Signaler, c\'est deux gestes',p:'Touche le hibou, choisis une bulle, confirme. Les voisins confirment derrière toi.'},
- {v:`<div class="sos" style="width:120px;height:120px;font-size:38px;display:grid;place-items:center">SOS</div>`,t:'Les secours d\'abord',p:'En danger : appelle le 112 (17 police, 15 SAMU). Ensuite, préviens la communauté. N\'interviens jamais toi-même.'},
+ {v:`<div class="logo1"><div class="owl" style="width:250px;height:283px;animation:bob 1.4s ease-in-out infinite alternate">${OWLBIG}</div><div class="wm1">Houhou</div><div class="slog">Un hibou averti en vaut deux</div></div>`,t:'Ton hibou veille sur ta ville',p:'Alertes, entraide, sorties : en direct.'},
+ {v:`<div class="bub">${['rixe','vol','foule'].map(k=>`<span style="background:${CAT[k].c}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${CAT[k].i}</svg></span>`).join('')}</div>`,t:'Signaler en 2 gestes',p:'Touche le hibou pour signaler. Appui long : il t\'écoute.'},
+ {v:`<div class="sos" style="width:120px;height:120px;font-size:38px;display:grid;place-items:center">SOS</div>`,t:'Les secours d\'abord',p:'En danger : appelle le 112, puis SOS.'},
  {v:`<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><span class="trip" style="position:static;font-size:22px;padding:12px 22px">🏠 Je rentre</span><svg width="300" height="196" viewBox="0 0 300 196" style="overflow:visible"><defs>
 <linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#F2A93B"/></linearGradient>
 <linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FD3C0"/><stop offset="1" stop-color="#0E8C7E"/></linearGradient>
@@ -784,7 +798,7 @@ const ONB=[
 <path d="M98 -16 V52 M132 -30 V52 M166 -34 V52 M200 -30 V52 M234 -16 V52" stroke="#fff" stroke-width="5" opacity=".35"/>
 <rect x="42" y="38" width="248" height="38" rx="19" fill="#FF8FC0" stroke="#fff" stroke-width="9"/>
 <path d="M62 57 H270" stroke="#fff" stroke-width="5" opacity=".4" stroke-dasharray="12 10"/>
-<circle cx="166" cy="-50" r="28" fill="#fff"/><circle cx="157" cy="-58" r="8" fill="#FFE4F0"/></g></g></svg></svg></div>`,t:'Rentrer serein, ensemble',p:'Enfants, parents, conjoint, amis : ta tribu suit ton trajet jusqu\'à ton arrivée. Pour les aînés, le mode senior 👵 : trois gros boutons.'}];
+<circle cx="166" cy="-50" r="28" fill="#fff"/><circle cx="157" cy="-58" r="8" fill="#FFE4F0"/></g></g></svg></svg></div>`,t:'Rentre serein',p:'Ta tribu suit ton trajet jusqu\'à l\'arrivée.'}];
 let oi=0;const onb=$('#onb');
 function onbGo(i){oi=i;const d=ONB[i];$('#onbVis').innerHTML=`<div class="sl">${d.v}</div>`;$('#onbTxt').innerHTML=`<div class="sl"><h2>${d.t}</h2><p>${d.p}</p></div>`;
  $('#onbVis').querySelectorAll('image[data-owl]').forEach(x=>x.setAttribute('href',OWLSRC));$('#onbDots').innerHTML=ONB.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('#onbNext').textContent=i===ONB.length-1?'C\'est parti !':'Suivant';}
@@ -1599,7 +1613,7 @@ async function ask(q){q=String(q||'').trim();if(!q||busy)return;busy=true;$('#ia
 window.iaAsk=ask;
 $('#iaForm').addEventListener('submit',e=>{e.preventDefault();ask($('#iaQ').value);});
 $('#iaSug').addEventListener('click',e=>{const b=e.target.closest('button');if(b){haptic();ask(b.textContent);}});
-const openIA=()=>{close();setTimeout(()=>{open('#shIA');etat();if(!msgs.children.length)add('h','Bonjour ! Je suis Houhou. Demande-moi un lieu, un trajet, ou ce qui se passe autour de toi. 🦉<small>Le bouton du hibou, en bas, sert toujours à signaler.</small>');},200);};
+const openIA=()=>{close();setTimeout(()=>{open('#shIA');etat();if(!msgs.children.length)add('h','Bonjour ! Je suis Houhou. Demande-moi un lieu, un trajet, ou ce qui se passe autour de toi. 🦉<small>Hibou du bas : appui court pour signaler, appui long pour me parler.</small>');},200);};
 window.iaOpen=openIA;
 $('#mIA').addEventListener('click',()=>{haptic();openIA();});
 $('#iaX').addEventListener('click',()=>{haptic();close();});
@@ -1610,8 +1624,29 @@ function ecoute(btn,dansIA){if(!SR){if(!dansIA)openIA();setTimeout(()=>{$('#iaQ'
  try{const r=new SR();r.lang=(navigator.language||'fr-FR');r.interimResults=true;r.maxAlternatives=1;btn.classList.add('ecoute');let fin='';
   r.onresult=e=>{fin='';for(const x of e.results)fin+=x[0].transcript;$('#iaQ').value=fin;};
   r.onend=()=>{btn.classList.remove('ecoute');if(fin.trim()){fromVoice=true;ask(fin);}};r.onerror=()=>{btn.classList.remove('ecoute');};
-  if(!dansIA)openIA();setTimeout(()=>r.start(),dansIA?0:350);}catch(e){btn.classList.remove('ecoute');}}
+  r.start();if(!dansIA)openIA();}catch(e){btn.classList.remove('ecoute');if(!dansIA)openIA();}}
+window.iaEcoute=()=>ecoute($('#iaMic'),false);
 $('#qMic').addEventListener('click',()=>{haptic();ecoute($('#qMic'),false);});
 $('#iaMic').addEventListener('click',()=>{haptic();ecoute($('#iaMic'),true);});
+})();
+
+// ===== appui long sur le hibou : « hou-hou », puis il t'écoute (un appui court ouvre toujours Signaler)
+(()=>{const O=$('#bOwl');let t=null,long=false,AC=null;
+const hou=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const n=AC.currentTime;
+ [[0,.28,520,470],[.42,.55,500,420]].forEach(([d,l,f1,f2])=>{const o=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f1,n+d);o.frequency.exponentialRampToValueAtTime(f2,n+d+l);v.frequency.value=6;vg.gain.value=9;v.connect(vg);vg.connect(o.frequency);
+  g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.32,n+d+.06);g.gain.exponentialRampToValueAtTime(.001,n+d+l);o.connect(g);g.connect(AC.destination);o.start(n+d);v.start(n+d);o.stop(n+d+l+.05);v.stop(n+d+l+.05);});}catch(e){}};
+window.hhHou=hou;
+const fin=()=>{clearTimeout(t);t=null;};
+O.addEventListener('pointerdown',()=>{long=false;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}fin();
+ t=setTimeout(()=>{long=true;haptic();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}O.classList.add('ecoute');hou();},550);});
+O.addEventListener('pointerup',()=>{fin();if(long){O.classList.remove('ecoute');toast('🦉 Hou hou ! Je t\'écoute…',2500);window.iaEcoute?iaEcoute():(window.iaOpen&&iaOpen());}});
+['pointerleave','pointercancel'].forEach(ev=>O.addEventListener(ev,()=>{fin();O.classList.remove('ecoute');}));
+O.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('click',e=>{if(long&&e.target.closest&&e.target.closest('#bOwl')){e.stopImmediatePropagation();e.preventDefault();long=false;}},true);
+// présentation : logo en haut des écrans 2 à 4
+try{$('#onbLogoI').src=OWLSRC}catch(e){}
+const dots=$('#onbDots'),onb=$('#onb');const sync=()=>{const d=dots.querySelectorAll('i');onb.classList.toggle('p1',!d.length||d[0].classList.contains('on'));};
+new MutationObserver(sync).observe(dots,{childList:true,subtree:true,attributes:true});sync();
 })();
 </script></body></html>

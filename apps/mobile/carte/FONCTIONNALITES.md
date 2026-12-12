@@ -1,4 +1,4 @@
-# Houhou bêta — inventaire des fonctionnalités (IA-1)
+# Houhou bêta — inventaire des fonctionnalités (IA-2)
 
 Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py` (ça marche vraiment).
 
@@ -13,10 +13,10 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 
 - 1 · Interface réalisée : **5**
 - 2 · Simulée : **26**
-- 3 · Réellement opérationnelle : **62**
+- 3 · Réellement opérationnelle : **65**
 - 4 · Testée et validée : **0**
 
-Total : **93**.
+Total : **96**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -36,6 +36,7 @@ Total : **93**.
 | Ouverture | Image d'ouverture (hibou, yeux qui bougent, slogan) | 3 |  | a39f480 |
 | Ouverture | Présentation en 4 étapes, Passer / Suivant | 3 |  | a39f480 |
 | Ouverture | Le point du hibou à l'ouverture (désactivable) | 2 | météo et alertes réelles ; transports, sorties, tribu = exemples | 1e48e27 |
+| Ouverture | Présentation : grand logo Houhou + slogan, logo en haut des écrans, textes courts | 3 |  | IA-2 |
 | Carte | Carte Mapbox Houhou nuit / jour | 3 |  | aff1df1 |
 | Carte | Recherche « Où vas-tu ? » (toute ville, lieux) | 3 |  | aff1df1 |
 | Carte | Météo en haut (soleil, nuage, gouttes, vent) | 3 |  | 94b6b23 |
@@ -86,6 +87,7 @@ Total : **93**.
 | Répertoire | Répertoire : Proches (appel, SMS), Groupes (sans numéro), Communauté (numéros utiles) | 3 | Proches : appels et SMS réels ; Groupes et voisins = exemples | 5d34f20 |
 | Répertoire | Croix en haut du répertoire | 3 |  | e02a7e4 |
 | Style | Typo arrondie garantie (Fredoka + secours arrondi) | 3 |  | 2073312 |
+| Style | Hibou du bas sans le mot « Signaler » | 3 |  | IA-2 |
 | Culture | Lieux culturels (musées, histoire, jardins, spectacles, savoir) avec pictos | 3 | lieux réels saisis à la main | V44 |
 | Culture | Fiche lieu : Y aller, J'ai envie d'y aller | 3 | Y aller = vrai trajet | V44 |
 | Sorties | Sorties et commerces de démo, sponsorisé marqué | 1 | exemples | V44 |
@@ -126,6 +128,7 @@ Total : **93**.
 | IA | Urgences traitées sans l'IA : 112 et SOS immédiatement | 3 |  | IA-1 |
 | IA | Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer | 3 |  | IA-1 |
 | IA | Position arrondie (~100 m), quotas par appareil, plafond global, suivi de consommation | 2 | codé et testé sur serveur de test ; actif quand ia.php sera installé | IA-1 |
+| IA | Appui long sur le hibou : « hou-hou », il t'écoute (appui court = Signaler) | 3 | son créé par l'appli ; écoute si la dictée existe, sinon clavier | IA-2 |
 
 ## Règles permanentes
 
