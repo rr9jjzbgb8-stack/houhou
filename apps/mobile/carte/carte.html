@@ -147,6 +147,35 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 .toast.on{transform:none;opacity:1}
 .mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
 #err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#fff;padding:30px;z-index:40;background:#1E1A3E}
+
+/* ===== modules 12/12 : point du hibou, quartier, tribu, itinéraire, bonus */
+.trip.qb{background:linear-gradient(180deg,#C7B8FF,#7B5CD6);color:#fff;box-shadow:0 3px 0 #4B3596,0 6px 12px #0004}
+.tick>b{cursor:pointer}
+.dc{background:#3A3470;border-radius:20px;padding:12px 14px;margin-top:9px;box-shadow:0 3px 0 #15103A}
+.dc h4{margin:0 0 4px;font:700 11.5px Fredoka;letter-spacing:1px;color:var(--lav)}.dc p{margin:0;font-size:15px;line-height:1.38}
+.dc.sp{background:linear-gradient(135deg,#4A3F8F,#3A3470);box-shadow:0 0 0 2px #F7C54899}
+.dc .lk{border:0;background:#ffffff1c;color:#fff;border-radius:99px;height:32px;padding:0 12px;font:700 13px Fredoka;margin-top:8px}
+.tag2{display:inline-block;font:700 10.5px Fredoka;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px;color:#fff}
+.dayTop{display:flex;align-items:center;gap:12px}.dayTop h3{margin:0;text-align:left}.dayTop small{color:var(--lav)}
+.tabs{display:flex;gap:6px;background:#ffffff14;border-radius:16px;padding:4px;margin:4px 0 6px}.tabs button{flex:1;border:0;border-radius:12px;height:38px;background:none;color:#fff;font:700 15px Fredoka}.tabs button.on{background:var(--yellow);color:var(--ink)}
+.post{background:#3A3470;border-radius:20px;padding:12px 14px;margin-top:9px;box-shadow:0 3px 0 #15103A}.post.sp{box-shadow:0 0 0 2px #F7C54899}
+.post .ph,.mem{display:flex;align-items:center;gap:10px}.av{width:40px;height:40px;border-radius:50%;background:#ffffff20;display:grid;place-items:center;font-size:21px;flex:none}
+.post .ph b,.mem b{display:block;font-size:15px}.post .ph small,.mem small{color:var(--lav);font-size:12.5px}
+.post p{margin:8px 0 0;font-size:15px;line-height:1.38}
+.rx{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.rx button{border:0;border-radius:99px;height:32px;padding:0 11px;background:#ffffff18;color:#fff;font:600 13px Fredoka}.rx button.on{background:var(--yellow);color:var(--ink)}
+.mem{background:#3A3470;border-radius:18px;padding:10px 12px;margin-top:8px}.mem>div{flex:1;min-width:0}
+.mem button{border:0;border-radius:99px;height:34px;padding:0 12px;background:#ffffff1c;color:#fff;font:700 13px Fredoka;flex:none}
+.grp{display:flex;align-items:center;gap:10px;background:#3A3470;border-radius:18px;padding:10px 12px;margin-top:8px}.grp>div{flex:1}.grp b{display:block}.grp small{color:var(--lav);font-size:12.5px}
+.grp button{border:0;border-radius:99px;height:34px;padding:0 14px;background:var(--yellow);color:var(--ink);font:700 13px Fredoka}.grp button.on{background:#14996C;color:#fff}
+.ptype{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.ptype button{flex:none;border:0;border-radius:14px;padding:8px 11px;background:#3A3470;color:#fff;font:600 13.5px Fredoka}.ptype button.on{background:var(--yellow);color:var(--ink)}
+#pTxt{width:100%;box-sizing:border-box;margin-top:8px;border:0;border-radius:14px;padding:12px;font:600 15px Fredoka;color:var(--ink);resize:none}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg span{background:#3A3470;border-radius:16px;padding:10px 4px;text-align:center;font:600 12px/1.2 Fredoka;opacity:.38}.bdg span.on{opacity:1;box-shadow:0 0 0 2px var(--yellow)}.bdg span i{display:block;font-style:normal;font-size:25px;margin-bottom:3px}
+.ch{background:#3A3470;border-radius:16px;padding:10px 12px;margin-top:8px;font:600 14px Fredoka}.ch .lvBar{height:8px;margin-top:6px}.ch small{color:var(--lav)}
+#go{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 118px);z-index:6;background:#2A2458;color:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 10px 24px #0007,0 0 0 1.5px #6B61B8;display:none}#go.on{display:block}
+#go .gh{display:flex;align-items:center;gap:8px}#go .gh b{flex:1;font-size:16px}#go .gh button{border:0;background:#ffffff18;color:#fff;width:32px;height:32px;border-radius:50%;font:700 15px Fredoka}
+#go .gm{display:flex;gap:8px;margin-top:8px}#go .gm button{flex:1;border:0;border-radius:14px;height:42px;background:#3A3470;color:#fff;font:700 14.5px Fredoka}#go .gm button.on{background:var(--yellow);color:var(--ink)}
+#go .gr{margin-top:8px;font-size:14px;line-height:1.4}#go .gr .big{min-height:46px;margin-top:8px;font-size:15px}
+.plan .sm{font-size:12.5px;color:var(--lav);margin-top:6px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -155,7 +184,7 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
  <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
  <div id="results"></div>
  <div class="tick" id="tick"><b>INFO</b><div class="tw"><div class="tr" id="tr">Chargement des infos…</div></div></div>
- <div class="row2"><div class="lc"><div class="live" id="live">EN DIRECT · <span id="nAl">0</span> alertes</div><button class="trip" id="bTrip">🏠 <span id="tripT">Je rentre</span></button></div><div class="rc"><button class="zbtn" id="bZones" aria-label="Voir les zones"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button></div></div>
+ <div class="row2"><div class="lc"><div class="live" id="live">EN DIRECT · <span id="nAl">0</span> alertes</div><button class="trip" id="bTrip">🏠 <span id="tripT">Je rentre</span></button><button class="trip qb" id="bQuart">💬 Mon quartier</button></div><div class="rc"><button class="zbtn" id="bZones" aria-label="Voir les zones"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button></div></div>
 </div>
 <div class="dock">
  <button class="sos" id="bSOS" aria-label="SOS">SOS</button>
@@ -180,6 +209,9 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
  <button class="big g" id="bClose">Fermer</button></div>
 <div class="sheet" id="shMenu"><div class="grab"></div><h3>Menu</h3><p class="s">Un hibou averti en vaut deux</p>
  <button class="big y mi" data-a="plus" style="text-align:left">⭐ Houhou+ · les abonnements</button>
+ <button class="big g mi" data-a="day">☀️ Le point du hibou</button>
+ <button class="big g mi" data-a="quart">💬 Mon quartier</button>
+ <button class="big g mi" data-a="tribu">👨‍👩‍👧 Ma tribu</button>
  <button class="big g mi" data-a="me">🦉 Mon hibou · mes points</button>
  <button class="big g mi" data-a="trip">🏠 Je rentre · Ma tribu</button>
  <button class="big g mi" data-a="mine">📋 Mes alertes</button>
@@ -223,13 +255,20 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
  <div class="sec">GAGNER DES POINTS</div>
  <ul class="gestes"><li>+10 par alerte (circulation, foule, pickpocket, animal perdu…)</li><li>+3 si tu ajoutes une photo, une vidéo ou un mot</li><li>+3 quand tu confirmes l'alerte d'un voisin</li><li><b>0 point</b> pour une demande d'aide ou une alerte grave : là, on aide, on ne gagne rien.</li><li>Une fausse alerte fait perdre des points.</li></ul>
  <div class="sec">LES NIVEAUX</div><div class="lvls" id="lvls"></div>
+ <div class="sec">MES BADGES</div><div class="bdg" id="bdg"></div>
+ <div class="sec">DÉFIS DE LA SEMAINE</div><div id="chal"></div>
+ <div class="sec">TENUES DE MON HIBOU</div><div class="bdg" id="outf"></div>
+ <button class="big y" id="bRef">🎁 Parrainer un ami · 1 mois offert chacun</button>
+ <p class="s" style="font-size:12.5px;margin-top:8px">Jamais de points pour s'approcher d'un danger ni pour une demande d'aide.</p>
  <button class="big y" id="mePlus">⭐ Découvrir Houhou+ · dès 2,99 €</button>
  <button class="big g" data-x="1">Fermer</button></div>
-<div class="sheet" id="shPlus"><div class="grab"></div><h3>⭐ Houhou+</h3><p class="s">La carte reste gratuite pour tout le monde. Houhou+ ajoute la protection en plus.</p>
- <div class="plan"><b>Gratuit</b><div class="pr">0 €</div><ul><li>Carte en direct, signaler, SOS</li><li>Je rentre · Ma tribu, mode senior</li><li>Mon hibou, points et niveaux</li></ul></div>
- <div class="plan"><b>Houhou+ Mensuel</b><div class="pr">2,99 € <small>/ mois</small></div><ul><li>Alerte grave qui sonne, même téléphone verrouillé</li><li>Rayon d'alerte réglable autour de chez toi</li><li>Trajet qui évite les coins signalés</li><li>Historique complet, sans publicité</li></ul><button class="big g pl" data-plan="mensuel">Ça m'intéresse</button></div>
- <div class="plan best"><span class="tag">2 mois offerts</span><b>Houhou+ Annuel</b><div class="pr">24,99 € <small>/ an</small></div><ul><li>Tout Houhou+ Mensuel</li><li>Badge « Membre fondateur » sur ton hibou</li></ul><button class="big y pl" data-plan="annuel">Ça m'intéresse</button></div>
- <p class="s" style="font-size:13px">Prix proposés, à valider. Le paiement n'est pas actif pendant la bêta.</p>
+<div class="sheet" id="shPlus"><div class="grab"></div><h3>⭐ Les formules Houhou</h3><p class="s">Les secours, le SOS et les alertes restent gratuits pour tout le monde, pour toujours.</p>
+ <div class="plan"><b>Gratuit</b><div class="pr">0 € <small>pour toujours</small></div><ul><li>Carte en direct, Signaler, SOS</li><li>Je rentre, Ma tribu (3 proches), mode senior</li><li>Mon quartier et le point du hibou</li><li>Points, badges et défis</li></ul></div>
+ <div class="plan best"><span class="tag">1er mois offert</span><b>Houhou+</b><div class="pr">2,99 € <small>/ mois</small></div><div class="sm">ou 24,99 € / an : 2 mois offerts + badge Membre fondateur</div><ul><li>Alerte grave qui sonne, même téléphone verrouillé</li><li>Itinéraire qui contourne les zones signalées</li><li>Zones favorites : maison, école, travail</li><li>Sans publicité, historique complet</li><li>Tenues exclusives pour ton hibou</li></ul><button class="big y pl" data-plan="plus">Ça m'intéresse</button></div>
+ <div class="plan"><b>Houhou Famille</b><div class="pr">4,99 € <small>/ mois</small></div><div class="sm">ou 39,99 € / an · jusqu'à 6 proches</div><ul><li>Tout Houhou+ pour toute la tribu</li><li>Plusieurs cercles : famille, amis, voisins</li><li>« Bien arrivé » automatique aux lieux choisis, seulement quand chacun l'active</li><li>Mode senior réglé à distance pour les grands-parents</li></ul><button class="big g pl" data-plan="famille">Ça m'intéresse</button></div>
+ <div class="plan"><b>Houhou Pro</b><div class="pr">dès 19,90 € <small>HT / mois</small></div><ul><li>Commerçants, pharmacies, associations</li><li>Page vérifiée et badge « Pro vérifié »</li><li>Publications dans Mon quartier, toujours marquées « sponsorisé »</li><li>Statistiques de visibilité</li></ul><button class="big g pl" data-plan="pro">Ça m'intéresse</button></div>
+ <div class="plan"><b>Houhou Collectivités</b><div class="pr">sur devis</div><ul><li>Informations officielles et alertes de la mairie</li><li>Badge « Officiel » sur la carte et dans Mon quartier</li><li>Tableau de bord du territoire</li></ul><button class="big g pl" data-plan="collectivite">Ça m'intéresse</button></div>
+ <p class="s" style="font-size:13px;margin-top:12px">🎁 Parrainage : 1 mois de Houhou+ offert pour toi et ton ami.<br>Prix proposés, à valider. Le paiement n'est pas actif pendant la bêta.</p>
  <button class="big g" data-x="1">Fermer</button></div>
 <div id="cam"><video id="camV" playsinline muted autoplay></video>
  <div class="camTop"><button id="camX" aria-label="Fermer">✕</button><span id="camRec">● REC <b id="camT">0</b> s</span><button id="camFlip" aria-label="Changer de caméra">⟲</button></div>
@@ -241,6 +280,30 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
   <p class="s" style="font-size:12px;margin:8px 0 0;text-align:left">Pas de visage, de plaque, de nom ni de numéro. Démo : la photo reste sur ton téléphone. Dans l'appli, visages et plaques seront floutés automatiquement et un contrôle bloquera les contenus faux ou intimes.</p>
   <div style="display:flex;gap:10px;margin-top:10px"><button class="big g" id="revNo" style="margin:0">Refaire</button><button class="big y" id="revGo" style="margin:0" disabled>Envoyer ici</button></div></div></div>
  <input type="file" id="camFile" accept="image/*,video/*" capture="environment" hidden></div>
+<div class="sheet" id="shDay"><div class="grab"></div>
+ <div class="dayTop"><svg width="60" height="70" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/></svg><div><small>Le point du hibou</small><h3 id="dayH">Bonjour !</h3><small id="dayD"></small></div></div>
+ <div id="dayBody"></div>
+ <label class="tg" style="margin-top:12px"><span>☀️ Me montrer le point à chaque ouverture</span><input type="checkbox" id="dayTg" checked></label>
+ <button class="big y" data-x="1">Voir ma ville</button></div>
+<div class="sheet" id="shQuart"><div class="grab"></div><h3>💬 Mon quartier</h3><p class="s" id="qSub">Ce qui se passe autour de toi</p>
+ <div class="tabs" id="qTabs"><button data-t="fil" class="on">Le fil</button><button data-t="grp">Groupes</button><button data-t="pub">Publier</button></div>
+ <div id="qFil"></div>
+ <div id="qGrp" hidden></div>
+ <div id="qPub" hidden><div class="sec">C'EST QUOI ?</div><div class="ptype" id="pType"><button data-k="entraide">🤝 Entraide</button><button data-k="retrouve">🐾 Perdu · retrouvé</button><button data-k="event">🎉 Événement</button><button data-k="question">❓ Question</button><button data-k="bonne">😊 Bonne nouvelle</button></div>
+  <textarea id="pTxt" rows="3" maxlength="200" placeholder="Ton message (pas de nom, de numéro ni d'adresse précise)"></textarea>
+  <p class="s" style="font-size:12.5px;text-align:left;margin:8px 0 0">Pas de commentaires libres : des réactions simples, pour garder un quartier agréable. Pour un danger, utilise le hibou Signaler ou SOS.</p>
+  <button class="big y" id="pGo" disabled>Publier dans mon quartier</button></div>
+ <button class="big g" data-x="1">Fermer</button></div>
+<div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
+ <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
+ <div id="tMem"></div>
+ <button class="big y" id="tTrip">🏠 Je rentre</button>
+ <button class="big g" id="tInv">➕ Inviter un proche</button>
+ <p class="s" style="font-size:12.5px;margin-top:10px">Partage toujours temporaire et volontaire. Jamais de surveillance permanente. Démo : rien n'est encore envoyé.</p>
+ <button class="big g" data-x="1">Fermer</button></div>
+<div id="go"><div class="gh"><span style="font-size:20px">🧭</span><b id="goN"></b><button id="goX" aria-label="Fermer">✕</button></div>
+ <div class="gm" id="goM"><button data-p="walking">🚶 À pied</button><button data-p="cycling">🚲 Vélo</button><button data-p="driving-traffic">🚗 Voiture</button></div>
+ <div class="gr" id="goR"></div></div>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -309,7 +372,7 @@ $('#fSearch').addEventListener('submit',async e=>{e.preventDefault();const q=$('
   R.innerHTML=j.features.map((f,i)=>`<button data-i="${i}">${esc(f.properties.name)}<small>${esc(f.properties.place_formatted||'')}</small></button>`).join('');R.style.display='block';
   R.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=j.features[+b.dataset.i];R.style.display='none';const t=f.properties.feature_type;
    const z=t==='country'?5:t==='region'?7.5:t==='place'||t==='district'?11.8:t==='locality'||t==='neighborhood'?13.6:16;
-   if(f.properties.bbox&&z<12)map.fitBounds(f.properties.bbox,{padding:60,duration:1800});else map.flyTo({center:f.geometry.coordinates,zoom:z,pitch:z>11?45:0,speed:1.4});};
+   if(f.properties.bbox&&z<12)map.fitBounds(f.properties.bbox,{padding:60,duration:1800});else map.flyTo({center:f.geometry.coordinates,zoom:z,pitch:z>11?45:0,speed:1.4});if(window.showGo)showGo(f,z);};
  }catch(err){toast('Recherche indisponible pour le moment.');}});
 $('#q').addEventListener('input',()=>{if(!$('#q').value)$('#results').style.display='none'});
 // position
@@ -422,13 +485,13 @@ const ONB=[
 let oi=0;const onb=$('#onb');
 function onbGo(i){oi=i;const d=ONB[i];$('#onbVis').innerHTML=`<div class="sl">${d.v}</div>`;$('#onbTxt').innerHTML=`<div class="sl"><h2>${d.t}</h2><p>${d.p}</p></div>`;
  $('#onbVis').querySelectorAll('image[data-owl]').forEach(x=>x.setAttribute('href',OWLSRC));$('#onbDots').innerHTML=ONB.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('#onbNext').textContent=i===ONB.length-1?'C\'est parti !':'Suivant';}
-const onbEnd=()=>{onb.style.transition='opacity .5s';onb.style.opacity='0';setTimeout(()=>{onb.style.display='none'},500);setTimeout(()=>toast('Bienvenue ! Voici ta ville en direct.'),600);};
+const onbEnd=()=>{onb.style.transition='opacity .5s';onb.style.opacity='0';setTimeout(()=>{onb.style.display='none'},500);setTimeout(()=>{let on=true;try{on=localStorage.getItem('hhDay')!=='0'}catch(e){}if(on&&window.dayOpen)dayOpen();else toast('Bienvenue ! Voici ta ville en direct.');},600);};
 $('#onbNext').addEventListener('click',()=>{haptic();oi<ONB.length-1?onbGo(oi+1):onbEnd();});$('#onbSkip').addEventListener('click',onbEnd);
 let ox=null;onb.addEventListener('touchstart',e=>{ox=e.touches[0].clientX},{passive:true});onb.addEventListener('touchend',e=>{if(ox===null)return;const dx=e.changedTouches[0].clientX-ox;ox=null;if(dx<-50&&oi<ONB.length-1)onbGo(oi+1);else if(dx>50&&oi>0)onbGo(oi-1);});
 const SP=$('#splash');let spDone=false;const spEnd=()=>{if(spDone)return;spDone=true;onbGo(0);onb.style.display='flex';SP.classList.add('out');setTimeout(()=>SP.remove(),700);};
 SP.addEventListener('click',spEnd);setTimeout(spEnd,2800);
 $('#shMenu').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const a=b.dataset.a;close();
- if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='me')setTimeout(()=>{paintMe();open('#shMe')},250);else if(a==='plus')setTimeout(()=>open('#shPlus'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);
+ if(a==='mine')setTimeout(()=>showList(true),250);else if(a==='notif')setTimeout(()=>open('#shNotif'),250);else if(a==='senior')$('#bSenior').click();else if(a==='trip')setTimeout(()=>open('#shTrip'),250);else if(a==='me')setTimeout(()=>{paintMe();open('#shMe')},250);else if(a==='plus')setTimeout(()=>open('#shPlus'),250);else if(a==='theme')$('#bTheme').click();else if(a==='loc')$('#bLoc').click();else if(a==='zones')$('#bZones').click();else if(a==='sos')setTimeout(()=>open('#shSOS'),250);else if(a==='day')setTimeout(()=>dayOpen(),250);else if(a==='quart')setTimeout(()=>quartOpen(),250);else if(a==='tribu')setTimeout(()=>tribuOpen(),250);
  else if(a==='about')toast('Houhou : les voisins s\'alertent en direct. Les secours d\'abord, ensuite la communauté.',6000);});
 $('#bZones').addEventListener('click',()=>{zonesOn=!zonesOn;$('#bZones').classList.toggle('on',zonesOn);applyZones();if(zonesOn){if(map.getZoom()>11.2)map.easeTo({zoom:10.8,pitch:0,duration:900});toast('Zones : là où il y a eu le plus de signalements récents.');}});
 document.querySelector('.wm').addEventListener('click',()=>{close();pend=null;$('#cfm').style.display='none';$('#results').style.display='none';$('#q').value='';$('#q').blur();document.querySelectorAll('.mapboxgl-popup').forEach(p=>p.remove());});$('#bSOS').addEventListener('click',()=>{haptic();open('#shSOS')});
@@ -479,5 +542,104 @@ document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>{hapt
   const m=media.cv?{img:media.cv.toDataURL('image/jpeg',.8)}:{vid:media.vid};const k=pick;close2();report(k,t,m);});
  $('#camFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;C.className='on';
   if(f.type.startsWith('video')){review({vid:URL.createObjectURL(f)});return;}const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,1280/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);review({cv:c});};im.src=URL.createObjectURL(f);});
+})();
+
+// ===== modules 12/12 : point du hibou, mon quartier, ma tribu, itinéraire, bonus
+(()=>{const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}};
+document.querySelectorAll('#shDay image[data-owl]').forEach(x=>x.setAttribute('href',OWLSRC));
+const ago=m=>m<60?'il y a '+m+' min':'il y a '+Math.round(m/60)+' h';
+// --- Le point du hibou (à l'ouverture)
+const TR=[['🚇','Métro 1 · trafic normal'],['🚆','RER A · quelques ralentissements à La Défense'],['🚗','Périphérique : chargé porte Maillot']];
+const SORT=[['🎄','Marchés de Noël ouverts jusqu\'à 20 h'],['🎨','Expo gratuite au Petit Palais ce week-end']];
+window.dayOpen=()=>{const h=new Date().getHours();$('#dayH').textContent=(h<5?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir')+' !';
+ $('#dayD').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const gr=ALERTS.filter(a=>CAT[a.cat]&&CAT[a.cat].grave).length,tot=ALERTS.length,pos=ALERTS.filter(a=>CAT[a.cat]&&CAT[a.cat].pos);
+ const wi=$('#wxI').textContent,wt=$('#wxT').textContent,rain=/🌧|⛈|❄/.test(wi);
+ $('#dayBody').innerHTML=
+ `<div class="dc"><h4>MÉTÉO</h4><p style="font-size:20px">${wi} ${esc(wt)} <small style="font-size:14px;color:var(--lav)">Paris</small></p><p style="font-size:14px;color:var(--lav)">${rain?'☂️ Pense au parapluie.':'Bonne journée pour sortir.'}</p></div>`+
+ `<div class="dc"><h4>AUTOUR DE TOI</h4><p><b>${tot}</b> alerte${tot>1?'s':''} en cours${gr?` · <span style="color:#FF8A95;font-weight:700">${gr} à éviter</span>`:' · rien de grave'}</p><button class="lk" id="dayList">Voir la liste</button></div>`+
+ `<div class="dc"><h4>TRANSPORTS <span class="tag2" style="background:#6B61B8">exemples</span></h4>${TR.map(x=>`<p>${x[0]} ${x[1]}</p>`).join('')}</div>`+
+ `<div class="dc"><h4>SORTIR AUJOURD'HUI <span class="tag2" style="background:#6B61B8">exemples</span></h4>${SORT.map(x=>`<p>${x[0]} ${x[1]}</p>`).join('')}</div>`+
+ `<div class="dc"><h4>BONNE NOUVELLE 😊</h4><p>${pos.length?esc(pos[0].note||CAT[pos[0].cat].l):'Léa a retrouvé Mistigri, son chat roux. Merci le quartier !'}</p></div>`+
+ `<div class="dc"><h4>MA TRIBU</h4><p>👩 Maman est bien arrivée · 18:42</p><p>👧 Inès rentre · arrivée prévue 19:15</p><button class="lk" id="dayTribu">Ouvrir Ma tribu</button></div>`+
+ `<div class="dc sp"><h4>SPONSORISÉ · PARTENAIRE LOCAL</h4><p>🥐 Le Fournil : −10 % sur la galette des rois pour les membres Houhou cette semaine.</p></div>`;
+ $('#dayTg').checked=LS('hhDay')!=='0';$('#dayList').onclick=()=>{close();setTimeout(()=>showList(false),250)};$('#dayTribu').onclick=()=>{close();setTimeout(tribuOpen,250)};open('#shDay');};
+$('#dayTg').addEventListener('change',e=>LS('hhDay',e.target.checked?'1':'0'));
+$('#tick').querySelector('b').addEventListener('click',()=>{haptic();dayOpen();});
+// --- Mon quartier
+const BADGE={off:['🏛️ Officiel','#2B7FC2'],pro:['✔ Pro vérifié','#14996C'],non:['Non confirmé','#6F5C8F'],sp:['Sponsorisé','#B07A14']};
+let POSTS=[
+ {w:'Mairie de Saint-Cloud',av:'🏛️',b:'off',t:'Marché de Noël place Magdeleine samedi et dimanche, de 10 h à 19 h. Rue Royale fermée à la circulation.',m:25,th:14},
+ {w:'Léa · Montretout',av:'🐾',b:'conf',n:4,t:'Mistigri est rentré à la maison ! Merci à tous ceux qui ont partagé 🧡',m:40,th:32},
+ {w:'Pharmacie du Parc',av:'💊',b:'pro',t:'Pharmacie de garde ce dimanche : ouverte de 9 h à 20 h.',m:60,th:8},
+ {w:'Le Fournil',av:'🥐',b:'sp',t:'−10 % sur la galette des rois pour les membres Houhou cette semaine.',m:90,th:5},
+ {w:'Karim · Centre',av:'🤝',b:'non',k:'entraide',t:'Quelqu\'un aurait une rallonge électrique à prêter pour ce soir ? Je la rends demain.',m:120,th:2},
+ {w:'Association Les Coteaux',av:'🎄',b:'pro',t:'Collecte de jouets jusqu\'au 20 décembre à la salle des fêtes.',m:180,th:21}];
+const GRP=[['🏢','Mon immeuble','12 voisins · privé'],['🏘️','Saint-Cloud centre','348 voisins'],['🐾','Animaux perdus','91 membres'],['👵','Entraide seniors','57 membres']];
+function quartPaint(){
+ $('#qFil').innerHTML=POSTS.map((p,i)=>{const bd=p.b==='conf'?['✅ Confirmé par '+p.n+' voisins','#14996C']:BADGE[p.b];
+  return `<div class="post${p.b==='sp'?' sp':''}"><div class="ph"><span class="av">${p.av}</span><div><b>${esc(p.w)}<span class="tag2" style="background:${bd[1]}">${bd[0]}</span></b><small>${ago(p.m)}</small></div></div><p>${esc(p.t)}</p>
+  <div class="rx"><button data-r="th" data-i="${i}" class="${p.my?'on':''}">🙏 Merci · ${p.th}</button>${p.b==='non'||p.b==='conf'?`<button data-r="ok" data-i="${i}" class="${p.ok?'on':''}">✅ Je confirme</button>`:''}${p.k==='entraide'&&!p.mine?`<button data-r="help" data-i="${i}">🤝 Je peux aider</button>`:''}</div></div>`;}).join('');
+ $('#qGrp').innerHTML=GRP.map((g,i)=>`<div class="grp"><span class="av">${g[0]}</span><div><b>${g[1]}</b><small>${g[2]}</small></div><button data-g="${i}" class="${LS('hhG'+i)?'on':''}">${LS('hhG'+i)?'Membre':'Rejoindre'}</button></div>`).join('')+'<p class="s" style="font-size:12.5px;margin-top:10px">Groupes modérés. Une alerte « immeuble » prévient tous les membres d\'un coup.</p>';}
+window.quartOpen=()=>{quartPaint();open('#shQuart');};
+$('#bQuart').addEventListener('click',()=>{haptic();quartOpen();});
+$('#qTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();$('#qTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));['fil','grp','pub'].forEach(t=>$('#q'+t[0].toUpperCase()+t.slice(1)).hidden=t!==b.dataset.t);});
+$('#qFil').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;haptic();const p=POSTS[+b.dataset.i],r=b.dataset.r;
+ if(r==='th'){p.my=!p.my;p.th+=p.my?1:-1;}
+ else if(r==='ok'&&!p.ok){p.ok=1;p.n=(p.n||0)+1;if(p.n>=3)p.b='conf';addPts(3,'confirmation');toast('Merci, c\'est confirmé ✅ +3 points');}
+ else if(r==='help'){addPts(5,'aide');toast('Message privé envoyé à '+p.w.split(' ')[0]+' (démo) · +5 points 🤝',4200);}
+ quartPaint();});
+$('#qGrp').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;haptic();const k='hhG'+b.dataset.g;LS(k,LS(k)?'':'1');quartPaint();});
+let pk=null;const PT={entraide:'🤝',retrouve:'🐾',event:'🎉',question:'❓',bonne:'😊'};
+const BAD2=[/(\+33|0)[1-9]([ .-]?\d{2}){4}/,/[\w.-]+@[\w-]+\.\w+/,/\b(connard|salope|pute|enculé|nique|bougnoul|négro|pd)\b/i];
+const pOk=()=>{$('#pGo').disabled=!(pk&&$('#pTxt').value.trim().length>=5);};
+$('#pType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();pk=b.dataset.k;$('#pType').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pOk();});
+$('#pTxt').addEventListener('input',pOk);
+$('#pGo').addEventListener('click',()=>{const t=$('#pTxt').value.trim();if(BAD2.some(r=>r.test(t))){toast('Pas de numéro, d\'e-mail ni d\'insulte, s\'il te plaît.');return;}
+ POSTS.unshift({w:'Toi',av:PT[pk],b:'non',k:pk,t,m:0,th:0,mine:1});const g=pk==='bonne'||pk==='retrouve'?5:0;if(g){addPts(g,'bonne');}
+ $('#pTxt').value='';pk=null;$('#pType').querySelectorAll('button').forEach(x=>x.classList.remove('on'));pOk();$('#qTabs').querySelector('[data-t="fil"]').click();quartPaint();toast('Publié dans ton quartier'+(g?' · +'+g+' points 😊':' ✨'));});
+// --- Ma tribu
+const TRIBU={fam:[['👩','Maman','Bien arrivée à la maison · 18:42','#3FD39A'],['👧','Inès','Je rentre · arrivée prévue 19:15','#F7C548'],['👴','Papi','Mode senior · tout va bien ce matin','#3FD39A'],['👨','Papa','Partage désactivé','#8B7BAA']],amis:[['🧑','Yanis','Bien arrivé · 01:10','#3FD39A'],['👩‍🦱','Sarah','Partage désactivé','#8B7BAA']]};
+let circ='fam';
+function tribuPaint(){$('#tMem').innerHTML=TRIBU[circ].map((m,i)=>`<div class="mem"><span class="av">${m[0]}</span><div><b>${m[1]}</b><small style="color:${m[3]}">● ${m[2]}</small></div><button data-m="${i}">👋 Des nouvelles ?</button></div>`).join('');}
+window.tribuOpen=()=>{tribuPaint();open('#shTribu');};
+$('#tCirc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();if(b.dataset.c==='new'){toast('Nouveau cercle : voisins, école, sport… (Houhou Famille)',4000);return;}circ=b.dataset.c;$('#tCirc').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tribuPaint();});
+$('#tMem').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;haptic();const m=TRIBU[circ][+b.dataset.m];b.textContent='Envoyé ✓';b.disabled=true;toast(m[1]+' a reçu : « Tout va bien ? 🦉 » (démo)',4000);});
+$('#tTrip').addEventListener('click',()=>{close();setTimeout(()=>open('#shTrip'),250);});
+const share=(txt)=>{const d={title:'Houhou',text:txt,url:'https://houhou.app'};if(navigator.share)navigator.share(d).catch(()=>{});else toast('Lien à partager : houhou.app',4000);};
+$('#tInv').addEventListener('click',()=>{haptic();share('Rejoins ma tribu sur Houhou, le hibou qui veille sur la ville 🦉');});
+// --- Itinéraire Houhou
+let goF=null,goP='walking';
+const dm=(a,b)=>{const k=Math.cos(a[1]*Math.PI/180);return Math.hypot((a[0]-b[0])*111320*k,(a[1]-b[1])*110540);};
+const clr=()=>{['hh-route','hh-route-c'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('hh-route'))map.removeSource('hh-route');};
+window.showGo=(f,z)=>{if(z<13.6)return;goF=f;$('#goN').textContent=f.properties.name;$('#goR').innerHTML='<p style="margin:0;color:var(--lav)">Choisis comment tu y vas : Houhou vérifie les alertes sur le trajet.</p>';$('#goM').querySelectorAll('button').forEach(x=>x.classList.remove('on'));clr();$('#go').classList.add('on');};
+$('#goX').addEventListener('click',()=>{$('#go').classList.remove('on');clr();});
+$('#goM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!goF)return;haptic();goP=b.dataset.p;$('#goM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+ const o=meM?meM.getLngLat():map.getCenter(),d=goF.geometry.coordinates;$('#goR').innerHTML='<p style="margin:0">Calcul du trajet…</p>';
+ try{const r=await fetch(`https://api.mapbox.com/directions/v5/mapbox/${goP}/${o.lng},${o.lat};${d[0]},${d[1]}?geometries=geojson&overview=full&language=fr&access_token=${TOKEN}`);const j=await r.json();const rt=j.routes&&j.routes[0];if(!rt)throw 0;
+  clr();map.addSource('hh-route',{type:'geojson',data:{type:'Feature',properties:{},geometry:rt.geometry}});
+  map.addLayer({id:'hh-route-c',type:'line',source:'hh-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2E1A4A','line-width':11,'line-opacity':.5}});
+  map.addLayer({id:'hh-route',type:'line',source:'hh-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F7C548','line-width':6}});
+  const cs=rt.geometry.coordinates,B=cs.reduce((B,c)=>[[Math.min(B[0][0],c[0]),Math.min(B[0][1],c[1])],[Math.max(B[1][0],c[0]),Math.max(B[1][1],c[1])]],[[180,90],[-180,-90]]);
+  map.fitBounds(B,{padding:{top:230,bottom:300,left:50,right:50},duration:1500,pitch:0});
+  const near=ALERTS.filter(a=>!(CAT[a.cat]&&CAT[a.cat].pos)&&cs.some(c=>dm(c,[a.lng,a.lat])<150));
+  const mn=Math.round(rt.duration/60),km=(rt.distance/1000).toFixed(1).replace('.',',');
+  $('#goR').innerHTML=`<p style="margin:0;font-size:16px"><b>⏱ ${mn<60?mn+' min':Math.floor(mn/60)+' h '+(mn%60)}</b> · ${km} km</p>`+
+   (near.length?`<p style="margin:4px 0 0;color:#FFB4BB">⚠️ ${near.length} alerte${near.length>1?'s':''} sur le trajet : ${near.slice(0,2).map(a=>esc(CAT[a.cat].l)+' ('+esc(a.rue)+')').join(', ')}</p><p style="margin:4px 0 0;color:var(--lav);font-size:13px">⭐ Houhou+ : itinéraire qui contourne les zones signalées.</p>`:`<p style="margin:4px 0 0;color:#8FF0C4">✅ Aucune alerte signalée sur ce trajet pour l'instant.</p>`)+
+   `<button class="big y" id="goTrip">🏠 Je rentre avec ce trajet · ${mn} min</button><p style="margin:6px 0 0;color:var(--lav);font-size:12px">Une absence d'alerte ne garantit pas la sécurité. En cas de danger : 112.</p>`;
+  $('#goTrip').onclick=()=>{$('#go').classList.remove('on');open('#shTrip');};
+ }catch(err){$('#goR').innerHTML='<p style="margin:0">Itinéraire indisponible pour le moment.</p>';}});
+// --- Bonus : badges, défis, tenues, parrainage
+const cnt=k=>+(LS(k)||0),inc=k=>LS(k,cnt(k)+1);
+const _ap=addPts;addPts=function(n,why){_ap(n);if(why==='confirmation')inc('hhDc');if(why==='bonne')inc('hhDb');if(why==='aide')inc('hhDa');};
+function bonusPaint(){
+ const B=[['🌟','Fondateur',1],['🤝','Bon voisin',PTS>=20||cnt('hhDa')>0],['✅','Fiable',PTS>=50],['🐾','Retrouveur',cnt('hhDb')>0],['🎁','Parrain',!!LS('hhRef')],['🦉','Sentinelle',PTS>=400]];
+ $('#bdg').innerHTML=B.map(b=>`<span class="${b[2]?'on':''}"><i>${b[0]}</i>${b[1]}</span>`).join('');
+ const C=[['Confirme 3 alertes de voisins','hhDc',3,'+15 points'],['Partage une bonne nouvelle','hhDb',1,'+10 points'],['Aide un voisin dans Mon quartier','hhDa',1,'+10 points'],['Invite un proche dans ta tribu','hhRef',1,'1 mois Houhou+']];
+ $('#chal').innerHTML=C.map(c=>{const v=Math.min(cnt(c[1]),c[2]);return `<div class="ch">${v>=c[2]?'✅':'🎯'} ${c[0]} <small>· ${c[3]}</small><div class="lvBar"><i style="width:${Math.round(v/c[2]*100)}%"></i></div><small>${v} / ${c[2]}</small></div>`;}).join('');
+ const O=[['🧢','Casquette',50,'Guetteur'],['🧶','Bonnet',150,'Vigie'],['⛑️','Casque',400,'Sentinelle'],['🕶️','Lunettes',1000,'Grand-Duc'],['🎅','Bonnet de Noël',0,'décembre'],['👑','Couronne',2500,'Maître Hibou']];
+ $('#outf').innerHTML=O.map(o=>`<span class="${PTS>=o[2]?'on':''}"><i>${o[0]}</i>${o[1]}<br><small style="color:var(--lav)">${o[2]?o[3]:o[3]}</small></span>`).join('');}
+const _pm=paintMe;paintMe=function(){_pm();bonusPaint();};
+$('#bRef').addEventListener('click',()=>{haptic();LS('hhRef','1');share('Rejoins-moi sur Houhou : 1 mois de Houhou+ offert pour nous deux 🦉');toast('Quand ton ami s\'inscrit : 1 mois de Houhou+ offert pour vous deux (démo)',4500);bonusPaint();});
 })();
 </script></body></html>
