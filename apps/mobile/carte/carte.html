@@ -193,7 +193,7 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
 #pnavMap.hint{animation:hintP 1s ease-in-out 4}@keyframes hintP{50%{box-shadow:0 0 0 3px #F7C548,0 0 18px #F7C548}}
 /* boutons du bas plus bas et plus serrés : on voit mieux la carte */
 .dock{padding:0 46px calc(env(safe-area-inset-bottom) + 0px)!important}
-.dock .owl{margin-bottom:-4px}.dock .sos,.dock .cam{position:relative;top:14px}body.pg #pnavMap,body.pg .edge{display:none}
+.dock .owl{margin-bottom:-4px}.dock .sos,.dock .cam{position:relative;top:14px}#pnavMap{display:none!important}body.pg .edge{display:none}
 .page{position:fixed;inset:0;z-index:10;background:radial-gradient(130% 60% at 50% 0%,#3A2F8C,#1E1A3E 65%);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:calc(env(safe-area-inset-top) + 58px) 16px calc(env(safe-area-inset-bottom) + 140px);box-sizing:border-box;visibility:hidden}
 .page.on{visibility:visible}
 body.jour .page{background:radial-gradient(130% 60% at 50% 0%,#FFF6E6,#FBF0DE 65%);color:var(--ink)}
@@ -208,6 +208,7 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 .sosbar{display:flex;gap:8px;margin:4px 0 6px}.sosbar a,.sosbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border:0;border-radius:18px;text-decoration:none;font:700 17px Fredoka;color:#fff}
 .sosbar a{background:radial-gradient(circle at 35% 30%,#F25A68,#C81F33 70%);box-shadow:0 4px 0 #8A0F20}.sosbar button{background:#7B5CD6;box-shadow:0 4px 0 #4B3596}
 .news{display:block;text-decoration:none;color:inherit}
+#qTabs{display:none!important}.edge{width:28px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -336,13 +337,13 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
 <div id="go"><div class="gh"><span style="font-size:20px">🧭</span><b id="goN"></b><button id="goX" aria-label="Fermer">✕</button></div>
  <div class="gm" id="goM"><button data-p="walking">🚶 À pied</button><button data-p="cycling">🚲 Vélo</button><button data-p="driving-traffic">🚗 Voiture</button></div>
  <div class="gr" id="goR"></div></div>
-<div class="pnav" id="pnavMap" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div>
+<div class="pnav" id="pnavMap" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div>
 <div class="edge l" id="edgeL"></div><div class="edge r" id="edgeR"></div>
-<div class="page" id="pgAct"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>📰 L'actu de ta ville</h2><p class="s" id="actD"></p><div id="actBody"></div></div>
-<div class="page" id="pgAlr"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>⚠️ Alertes autour de toi</h2><p class="s">La sécurité d'abord. Touche une alerte pour la voir sur la carte.</p>
+<div class="page" id="pgAct"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>📰 L'actu de ta ville</h2><p class="s" id="actD"></p><div id="actBody"></div></div>
+<div class="page" id="pgAlr"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>⚠️ Alertes autour de toi</h2><p class="s">La sécurité d'abord. Touche une alerte pour la voir sur la carte.</p>
  <div class="sosbar"><a href="tel:112">📞 112 · Urgences</a><button id="alrSos">🆘 SOS</button></div><div id="alrBody"></div>
  <p class="s" style="font-size:12.5px;margin-top:14px">Une absence d'alerte ne garantit pas la sécurité. N'interviens jamais toi-même : on alerte, les secours agissent.</p></div>
-<div class="page" id="pgCom"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>💬 Mon quartier</h2><p class="s">Entraide, bonnes nouvelles et vie locale</p><div id="comBody"></div></div>
+<div class="page" id="pgCom"><div class="pnav" data-nav><button data-pg="act"><i>📰</i><span>Actu</span></button><button data-pg="alr" class="al"><i>⚠️</i><span>Alertes</span><b class="nb">0</b></button><button data-pg="map"><i>🗺️</i><span>Carte</span></button><button data-pg="com"><i>💬</i><span>Quartier</span></button></div><h2>💬 Mon quartier</h2><p class="s">Entraide, bonnes nouvelles et vie locale</p><div id="comBody"></div></div>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -636,7 +637,7 @@ $('#pType').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#pTxt').addEventListener('input',pOk);
 $('#pGo').addEventListener('click',()=>{const t=$('#pTxt').value.trim();if(BAD2.some(r=>r.test(t))){toast('Pas de numéro, d\'e-mail ni d\'insulte, s\'il te plaît.');return;}
  POSTS.unshift({w:'Toi',av:PT[pk],b:'non',k:pk,t,m:0,th:0,mine:1});const g=pk==='bonne'||pk==='retrouve'?5:0;if(g){addPts(g,'bonne');}
- $('#pTxt').value='';pk=null;$('#pType').querySelectorAll('button').forEach(x=>x.classList.remove('on'));pOk();$('#qTabs').querySelector('[data-t="fil"]').click();quartPaint();toast('Publié dans ton quartier'+(g?' · +'+g+' points 😊':' ✨'));});
+ $('#pTxt').value='';pk=null;$('#pType').querySelectorAll('button').forEach(x=>x.classList.remove('on'));pOk();$('#qPub').hidden=true;quartPaint();toast('Publié dans ton quartier'+(g?' · +'+g+' points 😊':' ✨'));});
 // --- Ma tribu
 const TRIBU={fam:[['👩','Maman','Bien arrivée à la maison · 18:42','#3FD39A'],['👧','Inès','Je rentre · arrivée prévue 19:15','#F7C548'],['👴','Papi','Mode senior · tout va bien ce matin','#3FD39A'],['👨','Papa','Partage désactivé','#8B7BAA']],amis:[['🧑','Yanis','Bien arrivé · 01:10','#3FD39A'],['👩‍🦱','Sarah','Partage désactivé','#8B7BAA']]};
 let circ='fam';
@@ -683,9 +684,9 @@ $('#bRef').addEventListener('click',()=>{haptic();LS('hhRef','1');share('Rejoins
 })();
 
 // ===== pages qui glissent : 📰 Actu ← 🗺️ Carte → ⚠️ Alertes → 💬 Quartier
-(()=>{const ORD=['act','map','alr','com'],PG={act:'#pgAct',alr:'#pgAlr',com:'#pgCom'};let cur='map';
+(()=>{const ORD=['act','alr','map','com'],PG={act:'#pgAct',alr:'#pgAlr',com:'#pgCom'};let cur='map';
 // le quartier vit maintenant dans sa page
-const cb=$('#comBody');['#qTabs','#qFil','#qGrp','#qPub'].forEach(id=>cb.appendChild($(id)));
+const cb=$('#comBody');const pb=document.createElement('button');pb.className='big y';pb.style.marginTop='0';pb.textContent='✍️ Publier dans mon quartier';cb.appendChild(pb);['#qTabs','#qPub','#qFil'].forEach(id=>cb.appendChild($(id)));const gh=document.createElement('div');gh.className='sec';gh.textContent='GROUPES DU QUARTIER';cb.appendChild(gh);cb.appendChild($('#qGrp'));$('#qGrp').hidden=false;$('#qFil').hidden=false;$('#qPub').hidden=true;pb.addEventListener('click',()=>{haptic();$('#qPub').hidden=!$('#qPub').hidden;});
 const svg=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg>`;
 const mins=t=>t<60?'il y a '+t+' min':'il y a '+Math.round(t/60)+' h';
 function alrPaint(){const L=ALERTS.map((a,i)=>[a,i]).filter(([a])=>CAT[a.cat]);
@@ -711,6 +712,6 @@ $('#pgAlr').addEventListener('click',e=>{const b=e.target.closest('.al1');if(!b)
 $('#alrSos').addEventListener('click',()=>{goPage('map');setTimeout(()=>open('#shSOS'),300);});
 $('#pgAct').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;b.dataset.go==='List'?goPage('alr'):tribuOpen();});
 $('#live').addEventListener('click',e=>{e.stopImmediatePropagation();goPage('alr');},true);
-alrPaint();setInterval(alrPaint,30000);setTimeout(()=>{const n=$('#pnavMap');n.classList.add('hint');setTimeout(()=>n.classList.remove('hint'),4200);},9000);document.querySelectorAll('[data-nav] button').forEach(b=>b.classList.toggle('on',b.dataset.pg==='map'));Object.entries(PG).forEach(([kk,id])=>{$(id).style.transform='translateX('+(ORD.indexOf(kk)-1)*100+'%)';});
+alrPaint();setInterval(alrPaint,30000);document.querySelectorAll('[data-nav] button').forEach(b=>b.classList.toggle('on',b.dataset.pg==='map'));Object.entries(PG).forEach(([kk,id])=>{$(id).style.transform='translateX('+(ORD.indexOf(kk)-2)*100+'%)';});
 })();
 </script></body></html>
