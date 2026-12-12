@@ -330,6 +330,14 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
 body.navOn .top{visibility:hidden}body.navOn .lang,body:has(#go.on) .lang{display:none!important}
 #rtX{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 150px);z-index:9;display:none;border:0;border-radius:99px;background:#2E1A4AEE;color:#fff;font:700 14px Fredoka;padding:9px 14px;box-shadow:0 0 0 1.5px #F7C548,0 6px 14px #0006}#rtX.on{display:block}
 body.jour #rtX{background:#FFF8EC;color:var(--ink)}
+#shAnn .tabs button{font-size:14px;white-space:nowrap;padding:0 4px}
+.rw{display:flex;align-items:center;gap:10px;background:#3A3470;border-radius:18px;padding:10px 12px;margin-top:8px}.rw>div{flex:1;min-width:0}.rw b{display:block}.rw small{color:var(--lav);font-size:12.5px}
+.rw .ca{border:0;border-radius:99px;height:40px;min-width:46px;padding:0 12px;font:700 14px Fredoka;background:#14996C;color:#fff;flex:none}.rw .ca.ms{background:#4A7FEA}.rw .ca.rd{background:#D33445}.rw .ca.ap{background:var(--yellow);color:var(--ink)}
+.rw .dl{border:0;background:none;color:var(--lav);font:700 18px Fredoka;padding:0 4px}
+.rsec{font:700 12px Fredoka;letter-spacing:.08em;color:var(--lav);margin:14px 2px 2px}
+#shAnn.big h3{font-size:28px}#shAnn.big .rw{padding:14px}#shAnn.big .rw b{font-size:22px}#shAnn.big .rw small{font-size:16px}#shAnn.big .rw .ca{height:58px;min-width:64px;font-size:19px;border-radius:20px}#shAnn.big .tabs button{height:48px;font-size:15.5px}
+.repBtn{display:block;width:100%;border:0;border-radius:16px;height:42px;margin:6px 0 2px;background:#ffffff18;color:#fff;font:700 15px Fredoka}
+body.jour .repBtn{background:#fff;color:var(--ink)}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -390,7 +398,7 @@ body.jour #rtX{background:#FFF8EC;color:var(--ink)}
  <p class="sp">Tout est là, en grand. Touchez une case.</p>
  <div class="sg"><button class="sb sos2" id="snSos" style="background:radial-gradient(circle at 30% 30%,#F25A68,#C81F33 70%)"><i>🆘</i><span>SOS<small>Appeler les secours</small></span></button>
  <button class="sb ok2" id="snOk" style="background:#14996C"><i>✅</i><span>Tout va bien aujourd'hui<small>Prévenir ma famille d'un geste</small></span></button>
- <button class="sb" id="snProche" style="background:#4A7FEA"><i>📞</i>Appeler un proche<small id="snProcheS">Mon numéro enregistré</small></button>
+ <button class="sb" id="snProche" style="background:#4A7FEA"><i>📒</i>Mon répertoire<small id="snProcheS">Appeler un proche</small></button>
  <button class="sb" id="snArrive" style="background:#14996C"><i>🏠</i>Je suis bien arrivé<small>Prévenir ma famille</small></button>
  <button class="sb" id="snTrip2" style="background:#E8A317"><i>🚶</i>Je rentre<small>Ma famille suit mon trajet</small></button>
  <button class="sb" id="snTribu" style="background:#7B5CD6"><i>👨‍👩‍👧</i>Ma famille<small>Voir mes proches</small></button>
@@ -447,18 +455,19 @@ body.jour #rtX{background:#FFF8EC;color:var(--ink)}
  <button class="big y" data-x="1">Voir ma ville</button></div>
 <div class="sheet" id="shQuart"><div class="grab"></div><h3>💬 Mon quartier</h3><p class="s" id="qSub">Ce qui se passe autour de toi</p>
  <div class="tabs" id="qTabs"><button data-t="fil" class="on">Communauté</button><button data-t="pub">Publier</button><button data-t="grp">Groupes</button></div>
- <div id="qFil"></div>
+ <button class="repBtn" id="qRep">📒 Répertoire du quartier</button><div id="qFil"></div>
  <div id="qGrp" hidden></div>
  <div id="qPub" hidden><div class="sec">C'EST QUOI ?</div><div class="ptype" id="pType"><button data-k="entraide">🤝 Entraide</button><button data-k="retrouve">🐾 Perdu · retrouvé</button><button data-k="event">🎉 Événement</button><button data-k="question">❓ Question</button><button data-k="bonne">😊 Bonne nouvelle</button></div>
   <textarea id="pTxt" rows="3" maxlength="200" placeholder="Ton message (pas de nom, de numéro ni d'adresse précise)"></textarea>
   <p class="s" style="font-size:12.5px;text-align:left;margin:8px 0 0">Pas de commentaires libres : des réactions simples, pour garder un quartier agréable. Pour un danger, utilise le hibou Signaler ou SOS.</p>
   <button class="big y" id="pGo" disabled>Publier dans mon quartier</button></div>
  <button class="big g" data-x="1">Fermer</button></div>
+<div class="sheet" id="shAnn"><div class="grab"></div><h3>📒 Mon répertoire</h3><p class="s">Les bons contacts, au bon moment</p>  <div class="tabs" id="rTabs"><button data-t="pro" class="on">❤️ Proches</button><button data-t="grp">👥 Groupes</button><button data-t="com">🏘️ Communauté</button></div>  <div id="rList"></div>  <button class="big g" id="rClose">Fermer</button></div>
 <div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
  <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
  <div class="tmap" id="tMap"></div><div id="tMem"></div>
  <button class="big y" id="tTrip">🏠 Je rentre</button>
- <button class="big g" id="tInv">➕ Inviter un proche</button>
+ <button class="big g" id="tInv">➕ Inviter un proche</button>  <button class="big g" id="tRep">📒 Mon répertoire</button>
  <p class="s" style="font-size:12.5px;margin-top:10px">Partage toujours temporaire et volontaire. Jamais de surveillance permanente. Démo : rien n'est encore envoyé.</p>
  <button class="big g" data-x="1">Fermer</button></div>
 <div id="go"><div class="gh"><span style="font-size:20px">🧭</span><b id="goN"></b><button id="goX" aria-label="Fermer">✕</button></div>
@@ -612,8 +621,8 @@ $('#bSenior').addEventListener('click',()=>{haptic();setSenior(true);});$('#seni
 $('#snSos').addEventListener('click',()=>{haptic();open('#shSOS');});
 $('#snArrive').addEventListener('click',()=>{haptic();tripStop(true);toast('« Je suis bien arrivé » : ta famille sera prévenue dans l\'appli (démo).',5000);});
 let proche='';try{proche=localStorage.getItem('houhouProche')||''}catch(e){}
-const showProche=()=>{$('#snProcheS').textContent=proche?proche:'Touche pour enregistrer un numéro';};showProche();
-$('#snProche').addEventListener('click',()=>{haptic();if(!proche){const n=(prompt('Numéro du proche à appeler :')||'').replace(/[^0-9+]/g,'');if(n.length<6)return;proche=n;try{localStorage.setItem('houhouProche',n)}catch(e){}showProche();}location.href='tel:'+proche;});
+const showProche=()=>{};showProche();
+$('#snProche').addEventListener('click',()=>{haptic();if(window.repOpen){repOpen('pro',true);return;}if(!proche){const n=(prompt('Numéro du proche à appeler :')||'').replace(/[^0-9+]/g,'');if(n.length<6)return;proche=n;try{localStorage.setItem('houhouProche',n)}catch(e){}showProche();}location.href='tel:'+proche;});
 // ===== Je rentre · Ma tribu
 let tripDur=45,tripEnd=0,tripTm=null,tripWho=['Parents'];
 const fmtD=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min';
@@ -763,7 +772,7 @@ let POSTS=[
  {w:'Le Fournil',av:'🥐',b:'sp',t:'−10 % sur la galette des rois pour les membres Houhou cette semaine.',m:90,th:5},
  {w:'Karim · Centre',av:'🤝',b:'non',k:'entraide',t:'Quelqu\'un aurait une rallonge électrique à prêter pour ce soir ? Je la rends demain.',m:120,th:2},
  {w:'Association Les Coteaux',av:'🎄',b:'pro',t:'Collecte de jouets jusqu\'au 20 décembre à la salle des fêtes.',m:180,th:21}];
-const GRP=[['🏢','Mon immeuble','12 voisins · privé'],['🏘️','Saint-Cloud centre','348 voisins'],['🐾','Animaux perdus','91 membres'],['👵','Entraide seniors','57 membres']];
+const GRP=window.GRP=[['🏢','Mon immeuble','12 voisins · privé'],['🏘️','Saint-Cloud centre','348 voisins'],['🐾','Animaux perdus','91 membres'],['👵','Entraide seniors','57 membres']];
 function quartPaint(){
  const card=(p,i)=>{const bd=p.b==='conf'?['✅ Confirmé par '+p.n+' voisins','#14996C']:BADGE[p.b];
   return `<div class="post${p.b==='sp'?' sp':''}"><div class="ph"><span class="av">${p.av}</span><div><b>${esc(p.w)}<span class="tag2" style="background:${bd[1]}">${bd[0]}</span></b><small>${ago(p.m)}</small></div></div><p>${esc(p.t)}</p>
@@ -973,5 +982,43 @@ window.clearRoute=clear;
 $('#rtX').addEventListener('click',()=>{haptic();if(window.stopNav&&document.body.classList.contains('navOn'))stopNav();clear();toast('Trajet effacé');});
 const _s=window.stopNav;window.stopNav=()=>{_s();clear();};
 setInterval(()=>{let has=false;try{has=!!map.getSource('hh-route');}catch(e){}$('#rtX').classList.toggle('on',has&&!$('#go').classList.contains('on')&&!document.body.classList.contains('navOn'));},800);
+})();
+
+// ===== Répertoire : proches (numéros perso), groupes (sans numéro), communauté (numéros utiles)
+(()=>{const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let R=[];try{R=JSON.parse(localStorage.getItem('hhRep')||'[]')}catch(e){}
+try{const old=localStorage.getItem('houhouProche');if(old&&!R.some(r=>r.t===old)){R.unshift({n:'Mon proche',t:old,e:'❤️'});}}catch(e){}
+if(!R.length)R=[{n:'Ma fille (exemple)',t:'',e:'👧'}];
+const save=()=>{try{localStorage.setItem('hhRep',JSON.stringify(R))}catch(e){}};
+const MEM=[['Sylvie','Voisine du 3e · 👍 fiable'],['Marc','Gardien'],['Nadia','Référente du groupe'],['Paul','Bénévole · courses']];
+const USE=[['🆘','112','Urgence, partout en Europe','rd'],['🚑','15','SAMU · urgence médicale','rd'],['🚓','17','Police secours','rd'],['🚒','18','Pompiers','rd'],['🤟','114','Urgence par SMS (sourds, ou si on ne peut pas parler)','rd','sms'],['💜','3919','Violences femmes info · gratuit','ms'],['🧒','119','Enfance en danger · gratuit','ms'],['💊','3237','Pharmacie de garde','ms'],['☎️','0800474788','Solitud\'écoute · seniors · gratuit','ms']];
+let tab='pro';
+const tel=t=>/^0\d{9}$/.test(t)?t.replace(/(\d{2})(?=\d)/g,'$1 '):(/^0800\d{6}$/.test(t)?t:t);
+function paint(){let h='';
+if(tab==='pro'){h+=R.map((r,i)=>`<div class="rw"><span class="av">${E(r.e||'👤')}</span><div><b>${E(r.n)}</b><small>${r.t?E(tel(r.t)):'Pas encore de numéro'}</small></div>${r.t?`<button class="ca" data-call="${E(r.t)}">📞</button><button class="ca ms" data-sms="${E(r.t)}">💬</button>`:`<button class="ca ap" data-num="${i}">＋ N°</button>`}<button class="dl" data-del="${i}" aria-label="Retirer">✕</button></div>`).join('');
+h+='<button class="big y" id="rAdd">➕ Ajouter un proche</button><p class="s" style="font-size:12.5px;margin-top:8px">Ces numéros restent sur ton téléphone. Dans l\'appli finale, tu pourras les choisir directement dans tes Contacts.</p>';}
+else if(tab==='grp'){const mine=(window.GRP||[]).map((g,i)=>[g,i]).filter(([g,i])=>{try{return localStorage.getItem('hhG'+i)}catch(e){return 0}});
+if(!mine.length)h+='<p class="s">Tu n\'as encore rejoint aucun groupe.</p><button class="big y" id="rJoin">👥 Voir les groupes</button>';
+mine.forEach(([g,i])=>{h+=`<div class="rsec">${E(g[0]+' '+g[1].toUpperCase())}</div>`+MEM.map(m=>`<div class="rw"><span class="av">🦉</span><div><b>${E(m[0])}</b><small>${E(m[1])}</small></div><button class="ca ms" data-msg="${E(m[0])}">💬 Écrire</button></div>`).join('');});
+h+='<p class="s" style="font-size:12.5px;margin-top:10px">Dans les groupes, on s\'écrit dans l\'appli : aucun numéro ni adresse n\'est jamais affiché.</p>';}
+else{h+='<div class="rsec">NUMÉROS UTILES</div>'+USE.map(u=>`<div class="rw"><span class="av">${u[0]}</span><div><b>${tel(u[1])}</b><small>${E(u[2])}</small></div><button class="ca ${u[3]}" data-${u[4]==='sms'?'sms':'call'}="${u[1]}">${u[4]==='sms'?'💬':'📞'}</button></div>`).join('');
+h+='<div class="rsec">VOISINS SOLIDAIRES VÉRIFIÉS</div>'+[['🛒','Paul','Courses, pharmacie'],['🔧','Karim','Petits bricolages'],['🐕','Léa','Garde d\'animaux']].map(v=>`<div class="rw"><span class="av">${v[0]}</span><div><b>${v[1]} ✔️</b><small>${E(v[2])} · bénévole</small></div><button class="ca ms" data-msg="${v[1]}">💬 Écrire</button></div>`).join('');
+h+='<p class="s" style="font-size:12.5px;margin-top:10px">En cas de danger, appelle d\'abord les secours. Les voisins solidaires aident pour le quotidien, jamais à la place des secours.</p>';}
+$('#rList').innerHTML=h;}
+const setTab=t=>{tab=t;$('#rTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));paint();};
+window.repOpen=(t,big)=>{$('#shAnn').classList.toggle('big',!!big);setTab(t||'pro');open('#shAnn');};
+$('#rTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();setTab(b.dataset.t);});
+$('#rClose').addEventListener('click',close);
+$('#rList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();const d=b.dataset;
+if(d.call)location.href='tel:'+d.call;
+else if(d.sms)location.href='sms:'+d.sms;
+else if(d.msg)toast('Message à '+d.msg+' : dans l\'appli finale (démo).');
+else if(d.del!==undefined){if(confirm('Retirer '+R[+d.del].n+' du répertoire ?')){R.splice(+d.del,1);save();paint();}}
+else if(d.num!==undefined){const n=(prompt('Numéro de '+R[+d.num].n+' :')||'').replace(/[^0-9+]/g,'');if(n.length>=6){R[+d.num].t=n;save();paint();}}
+else if(b.id==='rAdd'){const n=(prompt('Prénom ou surnom :')||'').trim().slice(0,30);if(!n)return;const t=(prompt('Numéro de '+n+' :')||'').replace(/[^0-9+]/g,'');R.push({n,t:t.length>=6?t:'',e:'❤️'});save();paint();}
+else if(b.id==='rJoin'){close();setTimeout(()=>{quartOpen();const g=$('#qTabs [data-t="grp"]');g&&g.click();},250);}});
+$('#qRep').addEventListener('click',()=>{haptic();const g=$('#qTabs .on');repOpen(g&&g.dataset.t==='grp'?'grp':'com');});
+$('#qTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#qRep').style.display=b.dataset.t==='pub'?'none':'block';});
+$('#tRep').addEventListener('click',()=>{haptic();close();setTimeout(()=>repOpen('pro'),250);});
 })();
 </script></body></html>
