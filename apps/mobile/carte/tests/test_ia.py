@@ -15,7 +15,7 @@ async def run(mode):
         elif r.request.method=='GET': await r.fulfill(json={'configure':True})
         else:
           posts.append(json.loads(r.request.post_data))
-          await r.fulfill(json={'configure':True,'texte':'Voici 2 pharmacies tout près : la Pharmacie A à 130 m et la Pharmacie B à 400 m. Horaires à vérifier.','lieux':[{'nom':'Pharmacie A','lng':2.301,'lat':48.871,'distance_m':130},{'nom':'Pharmacie B','lng':2.304,'lat':48.872,'distance_m':400}],'zone':{'type':'Polygon','coordinates':[[[2.29,48.86],[2.31,48.86],[2.31,48.88],[2.29,48.88],[2.29,48.86]]]},'trajet':None,'modele':'gpt-5.4-nano'})
+          await r.fulfill(json={'configure':True,'texte':'Voici 2 pharmacies tout près : la Pharmacie A à 130 m et la Pharmacie B à 400 m. Horaires à vérifier.','lieux':[{'nom':'Pharmacie A','lng':2.301,'lat':48.871,'distance_m':130,'minutes':2},{'nom':'Pharmacie B','lng':2.304,'lat':48.872,'distance_m':400}],'zone':{'type':'Polygon','coordinates':[[[2.29,48.86],[2.31,48.86],[2.31,48.88],[2.29,48.88],[2.29,48.86]]]},'trajet':None,'modele':'gpt-5.4-nano'})
       elif 'searchbox' in u:
         await r.fulfill(json={'features':[{'properties':{'name':'Boulangerie du Coin','address':'3 rue B'},'geometry':{'coordinates':[2.3012,48.8705]}},{'properties':{'name':'Boulangerie Loin','address':'8 rue C'},'geometry':{'coordinates':[2.36,48.89]}}]})
       elif 'directions' in u:
@@ -54,6 +54,11 @@ async def run(mode):
       R['pictos sur la carte + zone accessible']=await pg.evaluate("document.querySelectorAll('.iaPin').length===2&&!!map.getLayer('hh-iso')")
       await pg.screenshot(path='ia-chat.png')
       await pg.click('#iaMsgs [data-a=carte]');await pg.wait_for_timeout(600);await pg.screenshot(path='ia-carte.png')
+      R['temps de trajet réel affiché']=await pg.evaluate("document.querySelector('#iaMsgs .ial span').textContent.includes('2 min')")
+      R['bouton « Y aller » sur chaque résultat']=await pg.evaluate("document.querySelectorAll('#iaMsgs .iago').length===2")
+      await pg.evaluate("open('#shIA')");await pg.wait_for_timeout(400);await pg.click('#iaMsgs [data-go="1"]');await pg.wait_for_timeout(1500)
+      R['« Y aller » lance l\'itinéraire']=await pg.evaluate("document.getElementById('go').classList.contains('on')&&document.querySelectorAll('#goR .rtc').length>=1")
+      await pg.evaluate("document.getElementById('goX').click()")
       R['bouton effacer les résultats']=await pg.evaluate("document.getElementById('iaChip').classList.contains('on')")
       await pg.click('#iaChip');R['résultats effacés']=await pg.evaluate("document.querySelectorAll('.iaPin').length===0&&!map.getLayer('hh-iso')")
       R['le hibou central ouvre toujours Signaler']=await pg.evaluate("close();document.getElementById('bOwl').click();document.getElementById('shRep').classList.contains('on')")

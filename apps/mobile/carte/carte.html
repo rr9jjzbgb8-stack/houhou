@@ -417,7 +417,7 @@ body.navOn #nav2{display:flex}
 .iam small{display:block;margin-top:6px;font-size:11.5px;color:var(--lav)}
 .iam .ial{display:flex;align-items:center;gap:8px;margin-top:7px;background:#ffffff12;border-radius:12px;padding:7px 9px;cursor:pointer}
 .iam .ial b{flex:1;font-size:14px}.iam .ial i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#F7C548;color:#2E1A4A;display:grid;place-items:center;font-size:12px;flex:none}
-.iam .ial span{font-size:12px;color:var(--lav)}
+.iam .ial span{font-size:12px;color:var(--lav)}.iam .iago{flex:none;border:0;border-radius:10px;height:30px;padding:0 9px;background:#F7C548;color:#2E1A4A;font:700 12px Fredoka,ui-rounded,system-ui,sans-serif}
 .iam .iab{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.iam .iab button,.iam .iab a{border:0;border-radius:12px;height:36px;padding:0 12px;background:#F7C548;color:#2E1A4A;font:700 13.5px Fredoka,ui-rounded,system-ui,sans-serif;text-decoration:none;display:flex;align-items:center}
 .iam .iab .r{background:#E0303F;color:#fff}
 #iaSug{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:6px 0 2px}#iaSug::-webkit-scrollbar{display:none}
@@ -1558,7 +1558,7 @@ function fit(L,zone){const P=L.map(o=>[o.lng,o.lat]);if(zone&&zone.coordinates)P
 function go(o,mode){close();setTimeout(()=>{window.showGo&&showGo({properties:{name:o.nom},geometry:{coordinates:[o.lng,o.lat]}},14);
  if(mode){const b=document.querySelector('#goM [data-p="'+mode+'"]');b&&b.click();}},300);}
 function render(r,extra){let h=E(r.texte||'');
- if(r.lieux&&r.lieux.length){h+=r.lieux.map((o,i)=>`<div class="ial" data-i="${i}"><i>${i+1}</i><b>${E(o.nom)}</b><span>${o.distance_m!=null?(o.distance_m<1000?o.distance_m+' m':(o.distance_m/1000).toFixed(1).replace('.',',')+' km'):''}</span></div>`).join('');
+ if(r.lieux&&r.lieux.length){h+=r.lieux.map((o,i)=>`<div class="ial" data-i="${i}"><i>${i+1}</i><b>${E(o.nom)}</b><span>${o.minutes!=null?'🚶 '+o.minutes+' min':o.distance_m!=null?(o.distance_m<1000?o.distance_m+' m':(o.distance_m/1000).toFixed(1).replace('.',',')+' km'):''}</span><button class="iago" data-go="${i}">🧭 Y aller</button></div>`).join('');
   h+=`<div class="iab"><button data-a="carte">🗺️ Voir sur la carte</button></div>`;}
  if(r.trajet)h+=`<div class="iab"><button data-a="trajet">🧭 Voir les itinéraires</button></div>`;
  if(r.urgence)h+=`<div class="iab"><a class="r" href="tel:112">📞 Appeler le 112</a><button class="r" data-a="sos">🆘 Ouvrir SOS</button></div>`;
@@ -1566,8 +1566,9 @@ function render(r,extra){let h=E(r.texte||'');
  const d=add('h',h);d._r=r;
  if(r.lieux&&r.lieux.length)showRes(r.lieux,r.zone);else if(r.zone)showRes([],r.zone);
  if(fromVoice||document.body.classList.contains('senior'))say(r.texte);}
-msgs.addEventListener('click',e=>{const m=e.target.closest('.iam');if(!m||!m._r)return;const r=m._r;const t=e.target.closest('[data-i],[data-a]');if(!t)return;haptic();
- if(t.dataset.i!==undefined){go(r.lieux[+t.dataset.i]);}
+msgs.addEventListener('click',e=>{const m=e.target.closest('.iam');if(!m||!m._r)return;const r=m._r;const t=e.target.closest('[data-go],[data-i],[data-a]');if(!t)return;haptic();
+ if(e.target.closest('[data-go]')){go(r.lieux[+e.target.closest('[data-go]').dataset.go],'walking');}
+ else if(t.dataset.i!==undefined){go(r.lieux[+t.dataset.i]);}
  else if(t.dataset.a==='carte'){close();setTimeout(()=>fit(r.lieux,r.zone),250);}
  else if(t.dataset.a==='trajet'){const T=r.trajet;go({nom:T.nom,lng:T.lng,lat:T.lat},T.mode);}
  else if(t.dataset.a==='sos'){close();setTimeout(()=>open('#shSOS'),250);}

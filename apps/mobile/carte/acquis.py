@@ -111,10 +111,14 @@ A = [
  ('IA', 'Recherche simple sans IA (vraies données Mapbox), clairement indiquée', 'IA-1', Q('#iaSt')),
  ('IA', 'Urgences traitées sans l\'IA : 112 et SOS immédiatement', 'IA-1', 'true'),
  ('IA', 'Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer', 'IA-1', Q('#iaChip')+"&&typeof iaClear==='function'"),
- ('IA', 'Position arrondie (~100 m), quotas par appareil, plafond global, suivi de consommation', 'IA-1', 'true'),
+ ('IA', 'Position arrondie (~100 m), quotas par formule, plafond en dollars (mois et jour), anti-abus, suivi de consommation', 'IA-1', 'true'),
  ('IA', 'Appui long sur le hibou : « hou-hou », il t\'écoute (appui court = Signaler)', 'IA-2', "typeof hhHou==='function'"),
  ('Style', 'Hibou du bas sans le mot « Signaler »', 'IA-2', 'true'),
- ('Ouverture', 'Présentation : grand logo Houhou + slogan, logo en haut des écrans, textes courts', 'IA-2', Q('#onbLogo'))
+ ('Ouverture', 'Présentation : grand logo Houhou + slogan, logo en haut des écrans, textes courts', 'IA-2', Q('#onbLogo')),
+ ('IA', 'Bouton « Y aller » sur chaque résultat + temps de trajet réels (comparaison Matrix)', 'IA-3', 'true'),
+ ('IA', 'Page d\'installation des clés par Hakim (hors de www, droits 600, s\'efface toute seule)', 'IA-3', 'true'),
+ ('IA', 'Tableau de bord administrateur (utilisateurs, questions, coûts, erreurs, temps de réponse, alertes budget, sécurité)', 'IA-3', 'true'),
+ ('IA', 'Personnalité du hibou : chaleureux, curieux, humour léger ; ludique, factuel ou sérieux selon le contexte', 'IA-3', 'true')
 ]
 
 # Statuts : 1 interface réalisée · 2 simulée · 3 réellement opérationnelle · 4 testée et validée
@@ -128,4 +132,4 @@ ST = {0:3,1:3,2:(2,'météo et alertes réelles ; transports, sorties, tribu = e
  44:(3,'appelle vraiment les secours'),45:3,46:(3,'Proches : appels et SMS réels ; Groupes et voisins = exemples'),47:3,48:3,49:3,50:3,51:3,52:3,
  53:(3,'lieux réels saisis à la main'),54:(3,'Y aller = vrai trajet'),55:(1,'exemples'),56:3,57:3,58:(2,'instants de démo, rien n\'est publié'),
  59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3,63:3,64:3,65:3,66:3,67:3,68:(3,'voix de l\'iPhone'),69:3,70:3,71:(2,'rien n\'est encore envoyé'),72:3,73:(3,'renvoie vers Plans ou Google Maps'),
- 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives'),81:(3,'sur le téléphone ; regroupement serveur à faire'),82:(3,'sur le téléphone ; limite serveur à faire'),83:2,84:3,85:3,86:3,87:3,88:(1,'serveur prêt et testé contre des simulations ; en attente des clés OpenAI et Mapbox serveur'),89:(3,'recherche Mapbox réelle, sans compréhension fine'),90:3,91:3,92:(2,'codé et testé sur serveur de test ; actif quand ia.php sera installé'),93:(3,'son créé par l\'appli ; écoute si la dictée existe, sinon clavier'),94:3,95:3}
+ 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives'),81:(3,'sur le téléphone ; regroupement serveur à faire'),82:(3,'sur le téléphone ; limite serveur à faire'),83:2,84:3,85:3,86:3,87:3,88:(1,'serveur prêt et testé contre des simulations ; en attente des clés OpenAI et Mapbox serveur'),89:(3,'recherche Mapbox réelle, sans compréhension fine'),90:3,91:3,92:(2,'codé et testé sur serveur de test ; actif quand ia.php sera installé'),93:(3,'son créé par l\'appli ; écoute si la dictée existe, sinon clavier'),94:3,95:3,96:(2,'testé contre de faux services (13/13) ; réel après installation des clés'),97:(2,'testé contre de faux services (13/13) ; réel après installation des clés'),98:(2,'testé contre de faux services (13/13) ; réel après installation des clés'),99:(2,'testé contre de faux services (13/13) ; réel après installation des clés'),92:(2,'testé contre de faux services (13/13) ; réel après installation des clés')}

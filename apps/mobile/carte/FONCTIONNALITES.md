@@ -1,6 +1,6 @@
-# Houhou bêta — inventaire des fonctionnalités (IA-2)
+# Houhou bêta — inventaire des fonctionnalités (IA-3)
 
-Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py` (ça marche vraiment).
+Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py`, `tests/test_ia.py`, `tests/test_hibou.py`, `tests/ia_serveur/test_serveur.sh` (ça marche vraiment).
 
 ## Les 4 statuts
 
@@ -12,11 +12,11 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 ## Bilan
 
 - 1 · Interface réalisée : **5**
-- 2 · Simulée : **26**
+- 2 · Simulée : **30**
 - 3 · Réellement opérationnelle : **65**
 - 4 · Testée et validée : **0**
 
-Total : **96**.
+Total : **100**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -127,8 +127,12 @@ Total : **96**.
 | IA | Recherche simple sans IA (vraies données Mapbox), clairement indiquée | 3 | recherche Mapbox réelle, sans compréhension fine | IA-1 |
 | IA | Urgences traitées sans l'IA : 112 et SOS immédiatement | 3 |  | IA-1 |
 | IA | Résultats en pictos numérotés sur la carte + zone accessible + bouton effacer | 3 |  | IA-1 |
-| IA | Position arrondie (~100 m), quotas par appareil, plafond global, suivi de consommation | 2 | codé et testé sur serveur de test ; actif quand ia.php sera installé | IA-1 |
+| IA | Position arrondie (~100 m), quotas par formule, plafond en dollars (mois et jour), anti-abus, suivi de consommation | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-1 |
 | IA | Appui long sur le hibou : « hou-hou », il t'écoute (appui court = Signaler) | 3 | son créé par l'appli ; écoute si la dictée existe, sinon clavier | IA-2 |
+| IA | Bouton « Y aller » sur chaque résultat + temps de trajet réels (comparaison Matrix) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
+| IA | Page d'installation des clés par Hakim (hors de www, droits 600, s'efface toute seule) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
+| IA | Tableau de bord administrateur (utilisateurs, questions, coûts, erreurs, temps de réponse, alertes budget, sécurité) | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
+| IA | Personnalité du hibou : chaleureux, curieux, humour léger ; ludique, factuel ou sérieux selon le contexte | 2 | testé contre de faux services (13/13) ; réel après installation des clés | IA-3 |
 
 ## Règles permanentes
 
