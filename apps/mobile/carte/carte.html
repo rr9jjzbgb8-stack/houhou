@@ -319,7 +319,7 @@ body.jour .page .dc,body.jour .page .post,body.jour .page .grp,body.jour .page .
  <label class="tg" style="margin-top:12px"><span>☀️ Me montrer le point à chaque ouverture</span><input type="checkbox" id="dayTg" checked></label>
  <button class="big y" data-x="1">Voir ma ville</button></div>
 <div class="sheet" id="shQuart"><div class="grab"></div><h3>💬 Mon quartier</h3><p class="s" id="qSub">Ce qui se passe autour de toi</p>
- <div class="tabs" id="qTabs"><button data-t="fil" class="on">Le fil</button><button data-t="grp">Groupes</button><button data-t="pub">Publier</button></div>
+ <div class="tabs" id="qTabs"><button data-t="fil" class="on">Communauté</button><button data-t="pub">Publier</button><button data-t="grp">Groupes</button></div>
  <div id="qFil"></div>
  <div id="qGrp" hidden></div>
  <div id="qPub" hidden><div class="sec">C'EST QUOI ?</div><div class="ptype" id="pType"><button data-k="entraide">🤝 Entraide</button><button data-k="retrouve">🐾 Perdu · retrouvé</button><button data-k="event">🎉 Événement</button><button data-k="question">❓ Question</button><button data-k="bonne">😊 Bonne nouvelle</button></div>
@@ -609,6 +609,8 @@ $('#tick').querySelector('b').addEventListener('click',()=>{haptic();dayOpen();}
 // --- Mon quartier
 const BADGE={off:['🏛️ Officiel','#2B7FC2'],pro:['✔ Pro vérifié','#14996C'],non:['Non confirmé','#6F5C8F'],sp:['Sponsorisé','#B07A14']};
 let POSTS=[
+ {w:'Sofia · Les Coteaux',av:'🔑',b:'conf',n:3,t:'Trouvé un trousseau de clés devant la boulangerie, je le garde au chaud. Écrivez-moi !',m:70,th:11},
+ {w:'Marc · Centre',av:'🛒',b:'non',k:'entraide',t:'Je fais les courses demain matin : si un voisin âgé a besoin de quelque chose, je passe.',m:150,th:19},
  {w:'Mairie de Saint-Cloud',av:'🏛️',b:'off',t:'Marché de Noël place Magdeleine samedi et dimanche, de 10 h à 19 h. Rue Royale fermée à la circulation.',m:25,th:14},
  {w:'Léa · Montretout',av:'🐾',b:'conf',n:4,t:'Mistigri est rentré à la maison ! Merci à tous ceux qui ont partagé 🧡',m:40,th:32},
  {w:'Pharmacie du Parc',av:'💊',b:'pro',t:'Pharmacie de garde ce dimanche : ouverte de 9 h à 20 h.',m:60,th:8},
@@ -617,18 +619,18 @@ let POSTS=[
  {w:'Association Les Coteaux',av:'🎄',b:'pro',t:'Collecte de jouets jusqu\'au 20 décembre à la salle des fêtes.',m:180,th:21}];
 const GRP=[['🏢','Mon immeuble','12 voisins · privé'],['🏘️','Saint-Cloud centre','348 voisins'],['🐾','Animaux perdus','91 membres'],['👵','Entraide seniors','57 membres']];
 function quartPaint(){
- $('#qFil').innerHTML=POSTS.map((p,i)=>{const bd=p.b==='conf'?['✅ Confirmé par '+p.n+' voisins','#14996C']:BADGE[p.b];
+ const card=(p,i)=>{const bd=p.b==='conf'?['✅ Confirmé par '+p.n+' voisins','#14996C']:BADGE[p.b];
   return `<div class="post${p.b==='sp'?' sp':''}"><div class="ph"><span class="av">${p.av}</span><div><b>${esc(p.w)}<span class="tag2" style="background:${bd[1]}">${bd[0]}</span></b><small>${ago(p.m)}</small></div></div><p>${esc(p.t)}</p>
-  <div class="rx"><button data-r="th" data-i="${i}" class="${p.my?'on':''}">🙏 Merci · ${p.th}</button>${p.b==='non'||p.b==='conf'?`<button data-r="ok" data-i="${i}" class="${p.ok?'on':''}">✅ Je confirme</button>`:''}${p.k==='entraide'&&!p.mine?`<button data-r="help" data-i="${i}">🤝 Je peux aider</button>`:''}</div></div>`;}).join('');
+  <div class="rx"><button data-r="th" data-i="${i}" class="${p.my?'on':''}">🙏 Merci · ${p.th}</button>${p.b==='non'||p.b==='conf'?`<button data-r="ok" data-i="${i}" class="${p.ok?'on':''}">✅ Je confirme</button>`:''}${p.k==='entraide'&&!p.mine?`<button data-r="help" data-i="${i}">🤝 Je peux aider</button>`:''}</div></div>`;};const ville=p=>['off','pro','sp'].includes(p.b);$('#qFil').innerHTML=POSTS.map((p,i)=>ville(p)?'':card(p,i)).join('');window.FILV=()=>POSTS.map((p,i)=>ville(p)?card(p,i):'').join('');
  $('#qGrp').innerHTML=GRP.map((g,i)=>`<div class="grp"><span class="av">${g[0]}</span><div><b>${g[1]}</b><small>${g[2]}</small></div><button data-g="${i}" class="${LS('hhG'+i)?'on':''}">${LS('hhG'+i)?'Membre':'Rejoindre'}</button></div>`).join('')+'<p class="s" style="font-size:12.5px;margin-top:10px">Groupes modérés. Une alerte « immeuble » prévient tous les membres d\'un coup.</p>';}
 window.quartPaint=quartPaint;window.quartOpen=()=>{quartPaint();goPage('com');};
 $('#bQuart').addEventListener('click',()=>{haptic();quartOpen();});
 $('#qTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();$('#qTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));['fil','grp','pub'].forEach(t=>$('#q'+t[0].toUpperCase()+t.slice(1)).hidden=t!==b.dataset.t);});
-$('#qFil').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;haptic();const p=POSTS[+b.dataset.i],r=b.dataset.r;
+const rxH=e=>{const b=e.target.closest('button[data-r]');if(!b)return;haptic();const p=POSTS[+b.dataset.i],r=b.dataset.r;
  if(r==='th'){p.my=!p.my;p.th+=p.my?1:-1;}
  else if(r==='ok'&&!p.ok){p.ok=1;p.n=(p.n||0)+1;if(p.n>=3)p.b='conf';addPts(3,'confirmation');toast('Merci, c\'est confirmé ✅ +3 points');}
  else if(r==='help'){addPts(5,'aide');toast('Message privé envoyé à '+p.w.split(' ')[0]+' (démo) · +5 points 🤝',4200);}
- quartPaint();});
+ quartPaint();if(window.actPaint&&cur0()==='act')actPaint();};$('#qFil').addEventListener('click',rxH);window.rxH=rxH;const cur0=()=>window.CURPG||'map';
 $('#qGrp').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;haptic();const k='hhG'+b.dataset.g;LS(k,LS(k)?'':'1');quartPaint();});
 let pk=null;const PT={entraide:'🤝',retrouve:'🐾',event:'🎉',question:'❓',bonne:'😊'};
 const BAD2=[/(\+33|0)[1-9]([ .-]?\d{2}){4}/,/[\w.-]+@[\w-]+\.\w+/,/\b(connard|salope|pute|enculé|nique|bougnoul|négro|pd)\b/i];
@@ -697,8 +699,9 @@ function alrPaint(){const L=ALERTS.map((a,i)=>[a,i]).filter(([a])=>CAT[a.cat]);
 function actPaint(){window._dayNoOpen=1;try{dayOpen();}finally{window._dayNoOpen=0;}
  $('#actD').textContent=$('#dayH').textContent+' · '+$('#dayD').textContent;
  const N=(window.TICKL||[]).slice(0,10),KI={urgent:'🚨',trafic:'🚇',attention:'⚠️',meteo:'🌦️',sortir:'🎨',paris:'📍',monde:'🌍'};
- $('#actBody').innerHTML=(N.length?`<div class="dc"><h4>À LA UNE</h4>${N.map(x=>`<a class="news" ${x.u?`href="${esc(x.u)}" target="_blank" rel="noopener"`:''}><p style="margin:6px 0">${KI[x.k]||'•'} ${esc(x.t)} <small style="color:var(--lav)">${esc(x.s||'')}</small></p></a>`).join('')}</div>`:'')+(window.DAYH||'').replace(/id="day(List|Tribu)"/g,'data-go="$1"');}
-window.goPage=(k)=>{if(!PG[k]&&k!=='map')return;haptic();close();const ci=ORD.indexOf(k);cur=k;
+ $('#actBody').innerHTML=(N.length?`<div class="dc"><h4>À LA UNE</h4>${N.map(x=>`<a class="news" ${x.u?`href="${esc(x.u)}" target="_blank" rel="noopener"`:''}><p style="margin:6px 0">${KI[x.k]||'•'} ${esc(x.t)} <small style="color:var(--lav)">${esc(x.s||'')}</small></p></a>`).join('')}</div>`:'')+(window.FILV?`<div class="sec">🏛️ LE FIL DE LA VILLE</div><div id="actFil">${FILV()}</div>`:'')+(window.DAYH||'').replace(/id="day(List|Tribu)"/g,'data-go="$1"');}
+window.actPaint=actPaint;$('#actBody').addEventListener('click',e=>{if(window.rxH)rxH(e);});
+window.goPage=(k)=>{if(!PG[k]&&k!=='map')return;haptic();close();const ci=ORD.indexOf(k);cur=k;window.CURPG=k;
  if(k==='alr')alrPaint();if(k==='act')actPaint();if(k==='com'&&window.quartPaint)quartPaint();
  Object.entries(PG).forEach(([kk,id])=>{const el=$(id),d=ORD.indexOf(kk)-ci;if(d===0)el.classList.add('on');el.style.transform=`translateX(${d*100}%)`;if(d!==0)setTimeout(()=>{if(cur!==kk)el.classList.remove('on')},340);if(d===0)el.scrollTop=0;});
  document.querySelectorAll('[data-nav] button').forEach(b=>b.classList.toggle('on',b.dataset.pg===k));document.body.classList.toggle('pg',k!=='map');};
