@@ -322,6 +322,12 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
 .mon{pointer-events:none;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 4px #0005)}
 .mon svg{width:44px;height:55px}.mon b{font:700 11px Fredoka;color:#2E1A4A;background:#FFF8EC;border-radius:99px;padding:2px 8px;margin-top:-4px;white-space:nowrap;box-shadow:0 2px 0 #0002}
 .mon.small svg{width:32px;height:40px}.mon.small b{display:none}
+.mapboxgl-marker.pin,.mapboxgl-marker.mon,.mapboxgl-marker.me{position:absolute!important}
+/* guidage */
+#nav{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:14;display:none;background:#14996C;color:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 8px 20px #0006,0 0 0 2px #fff;font:700 18px/1.25 Fredoka}
+#nav.on{display:flex;gap:12px;align-items:center}#nav .ar{font-size:34px;flex:none}#nav div{flex:1}#nav small{display:block;font:600 13px Fredoka;opacity:.9;margin-top:2px}
+#nav button{flex:none;border:0;border-radius:14px;background:#fff;color:#C81F33;font:700 14px Fredoka;padding:9px 11px}
+body.navOn .top{visibility:hidden}body.navOn .lang,body:has(#go.on) .lang{display:none!important}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -476,6 +482,7 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
  <label class="tg"><span>🦉 Apprendre mes habitudes<br><small style="color:var(--lav);font-weight:500">Trajets du soir, quartiers fréquents : pour te prévenir au bon moment. Désactivé par défaut.</small></span><input type="checkbox" data-p="habitudes"></label>
  <button class="big y" data-x="1">C'est bon</button></div>
 <button class="lang l" id="langL"></button><button class="lang r" id="langR"></button>
+<div id="nav"><span class="ar" id="navAr">⬆️</span><div><span id="navT">C'est parti</span><small id="navS"></small></div><button id="navStop">⏹ Arrêter</button></div>
 <div id="flash"></div>
 <div class="toast" id="toast"></div>
 <div id="err"></div>
@@ -794,7 +801,7 @@ window.showGo=(f,z)=>{if(z<13.6)return;goF=f;$('#goN').textContent=f.properties.
 $('#goX').addEventListener('click',()=>{$('#go').classList.remove('on');clr();});
 $('#goM').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!goF)return;haptic();goP=b.dataset.p;$('#goM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
  const o=meM?meM.getLngLat():map.getCenter(),d=goF.geometry.coordinates;$('#goR').innerHTML='<p style="margin:0">Calcul du trajet…</p>';
- try{const r=await fetch(`https://api.mapbox.com/directions/v5/mapbox/${goP}/${o.lng},${o.lat};${d[0]},${d[1]}?geometries=geojson&overview=full&language=fr&access_token=${TOKEN}`);const j=await r.json();const rt=j.routes&&j.routes[0];if(!rt)throw 0;
+ try{const r=await fetch(`https://api.mapbox.com/directions/v5/mapbox/${goP}/${o.lng},${o.lat};${d[0]},${d[1]}?geometries=geojson&overview=full&steps=true&language=fr&access_token=${TOKEN}`);const j=await r.json();const rt=j.routes&&j.routes[0];if(!rt)throw 0;
   clr();map.addSource('hh-route',{type:'geojson',data:{type:'Feature',properties:{},geometry:rt.geometry}});
   map.addLayer({id:'hh-route-c',type:'line',source:'hh-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2E1A4A','line-width':11,'line-opacity':.5}});
   map.addLayer({id:'hh-route',type:'line',source:'hh-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F7C548','line-width':6}});
@@ -804,8 +811,8 @@ $('#goM').addEventListener('click',async e=>{const b=e.target.closest('button');
   const mn=Math.round(rt.duration/60),km=(rt.distance/1000).toFixed(1).replace('.',',');
   $('#goR').innerHTML=`<p style="margin:0;font-size:16px"><b>⏱ ${mn<60?mn+' min':Math.floor(mn/60)+' h '+(mn%60)}</b> · ${km} km</p>`+
    (near.length?`<p style="margin:4px 0 0;color:#FFB4BB">⚠️ ${near.length} alerte${near.length>1?'s':''} sur le trajet : ${near.slice(0,2).map(a=>esc(CAT[a.cat].l)+' ('+esc(a.rue)+')').join(', ')}</p><p style="margin:4px 0 0;color:var(--lav);font-size:13px">⭐ Houhou+ : itinéraire qui contourne les zones signalées.</p>`:`<p style="margin:4px 0 0;color:#8FF0C4">✅ Aucune alerte signalée sur ce trajet pour l'instant.</p>`)+
-   `<button class="big y" id="goTrip">🏠 Je rentre avec ce trajet · ${mn} min</button><p style="margin:6px 0 0;color:var(--lav);font-size:12px">Une absence d'alerte ne garantit pas la sécurité. En cas de danger : 112.</p>`;
-  $('#goTrip').onclick=()=>{$('#go').classList.remove('on');open('#shTrip');};
+   `<button class="big g" id="goNav" style="background:#14996C;color:#fff;margin-top:8px">▶️ Démarrer le guidage</button><button class="big y" id="goTrip">🏠 Je rentre avec ce trajet · ${mn} min</button><p style="margin:6px 0 0;color:var(--lav);font-size:12px">Une absence d'alerte ne garantit pas la sécurité. En cas de danger : 112.</p>`;
+  $('#goNav').onclick=()=>window.startNav&&startNav(rt,goF,goP);$('#goTrip').onclick=()=>{$('#go').classList.remove('on');open('#shTrip');};
  }catch(err){$('#goR').innerHTML='<p style="margin:0">Itinéraire indisponible pour le moment.</p>';}});
 // --- Bonus : badges, défis, tenues, parrainage
 const cnt=k=>+(LS(k)||0),inc=k=>LS(k,cnt(k)+1);
@@ -942,5 +949,18 @@ const ic=(c1,c2,d,id)=>`<svg viewBox="0 0 48 60"><defs><linearGradient id="mg${i
 <ellipse cx="18" cy="9.5" rx="10" ry="4" fill="#fff" opacity=".28"/><g fill="${W}">${d}</g></svg>`;
 const els=M.map(([n,lng,lat,c1,c2,d],k)=>{const e=document.createElement('div');e.className='mon';e.innerHTML=ic(c1,c2,d,k)+`<b>${n}</b>`;new mapboxgl.Marker({element:e,anchor:'bottom'}).setLngLat([lng,lat]).addTo(map);return e;});
 const z=()=>{const zz=map.getZoom();els.forEach(e=>{e.style.display=zz<10?'none':'flex';e.classList.toggle('small',zz<12.2);});};map.on('zoom',z);z();
+})();
+
+// ===== guidage pas à pas (démo web : suit la position du téléphone)
+(()=>{let W=null,st=[],k=0,dest=null,sim=null;
+const dm=(a,b)=>{const c=Math.cos(a[1]*Math.PI/180);return Math.hypot((a[0]-b[0])*111320*c,(a[1]-b[1])*110540);};
+const AR=m=>{const t=(m.type||''),mo=(m.modifier||'');return t==='arrive'?'🏁':mo.includes('uturn')?'↩️':mo.includes('sharp left')||mo==='left'?'⬅️':mo.includes('slight left')?'↖️':mo.includes('sharp right')||mo==='right'?'➡️':mo.includes('slight right')?'↗️':t==='roundabout'||t==='rotary'?'🔄':'⬆️';};
+const show=(pos)=>{if(!st[k])return;const s1=st[k],d=pos?Math.round(dm(pos,s1.maneuver.location)):null;$('#navAr').textContent=AR(s1.maneuver);$('#navT').textContent=s1.maneuver.instruction||'Continue tout droit';$('#navS').textContent=(d!=null?(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':d+' m'):'')+(st[k+1]?' · puis '+(st[k+1].name||'continue'):'');};
+const at=(ll)=>{setMe(ll);map.easeTo({center:ll,zoom:16.5,pitch:50,duration:900});while(st[k]&&dm(ll,st[k].maneuver.location)<25&&k<st.length-1)k++;show(ll);if(dest&&dm(ll,dest)<30){stopNav();toast('🏁 Tu es arrivé ! Le hibou a veillé sur ton trajet 🦉',5000);}};
+window.startNav=(rt,f,p)=>{st=(rt.legs&&rt.legs[0]&&rt.legs[0].steps)||[];k=st.length>1?1:0;dest=f.geometry.coordinates;$('#go').classList.remove('on');document.body.classList.add('navOn');$('#nav').classList.add('on');haptic();show(null);
+ if(navigator.geolocation){W=navigator.geolocation.watchPosition(ps=>at([ps.coords.longitude,ps.coords.latitude]),()=>{toast('Autorise la position pour être guidé. Démo : je simule le trajet.',4500);demo(rt);},{enableHighAccuracy:true,maximumAge:2000});}else demo(rt);};
+const demo=rt=>{const cs=rt.geometry.coordinates;let i=0;clearInterval(sim);sim=setInterval(()=>{i+=Math.max(1,Math.round(cs.length/40));if(i>=cs.length){at(cs[cs.length-1]);clearInterval(sim);return;}at(cs[i]);},1500);};
+window.stopNav=()=>{if(W!=null)navigator.geolocation.clearWatch(W);W=null;clearInterval(sim);$('#nav').classList.remove('on');document.body.classList.remove('navOn');['hh-route','hh-route-c'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('hh-route'))map.removeSource('hh-route');map.easeTo({pitch:15,zoom:13,duration:900});};
+$('#navStop').addEventListener('click',()=>{haptic();stopNav();toast('Guidage arrêté');});
 })();
 </script></body></html>
