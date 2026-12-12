@@ -52,11 +52,19 @@ async def main():
     await pg.evaluate("open('#shRep')");await pg.wait_for_timeout(400)
     await pg.click('#cats [data-k=vol]');await pg.wait_for_timeout(300)
     R['confirmation « à ta position »']=await pg.evaluate("document.getElementById('cfmTxt').textContent.includes('à ta position')")
-    R['précision tenue proposée (pickpocket)']=await pg.evaluate("getComputedStyle(document.getElementById('cfmDesc')).display==='block'")
-    await pg.click('#cfmDesc [data-g=haut] button:nth-child(1)');await pg.click('#cfmDesc [data-g=tenue] button:nth-child(1)')
-    await pg.fill('#cfmNote','jeune homme typé');await pg.click('#cfmYes');await pg.wait_for_timeout(400)
-    R['description physique refusée']=await pg.evaluate("ALERTS.length")==n0
-    await pg.fill('#cfmNote','part vers le métro');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
+    R['description proposée (pickpocket)']=await pg.evaluate("getComputedStyle(document.getElementById('cfmDesc')).display==='block'")
+    R['bulle Oui / Non, champ caché au départ']=await pg.evaluate("document.getElementById('cfmDW').hidden")
+    await pg.click('#cfmDesc [data-dq=oui]')
+    bad=['un roumain','homme noir','une Noire avec capuche','chinois','femme voilée','des arabes','jeune de 15 ans','typé maghrébin','un musulman','gitane','il s\'appelle Kevin','un black en jogging','06 12 34 56 78']
+    good=['veste kaki, sac banane','sweat noir et baskets blanches','doudoune rouge, part vers le métro','casquette grise à l\'envers']
+    rb=await pg.evaluate("t=>t.map(x=>hhBad(x))",bad);rg=await pg.evaluate("t=>t.map(x=>hhBad(x))",good)
+    print('refusés',dict(zip(bad,rb)));print('acceptés',dict(zip(good,[not x for x in rg])))
+    R['origine, nationalité, peau, religion, âge, nom : refusés']=all(rb)
+    R['descriptions de vêtements acceptées']=not any(rg)
+    await pg.fill('#cfmNote','un roumain');await pg.click('#cfmYes');await pg.wait_for_timeout(400)
+    R['envoi bloqué si mot interdit']=await pg.evaluate("ALERTS.length")==n0
+    await pg.screenshot(path='s0-desc.png')
+    await pg.fill('#cfmNote','Haut noir, doudoune, part vers le métro');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
     a=await pg.evaluate("JSON.stringify(ALERTS[ALERTS.length-1])");import json as J;a=J.loads(a)
     R['signalement à MA position (pas au centre de la carte)']=abs(a['lng']-START[0])<1e-6 and abs(a['lat']-START[1])<1e-6
     R['précision enregistrée']='Haut noir' in (a.get('desc') or '') and 'métro' in a.get('desc','')
@@ -67,7 +75,7 @@ async def main():
     R['liste avec temps restant']=await pg.evaluate("document.querySelector('#mineL .left')&&document.querySelector('#mineL .left').textContent.includes('encore')")
     # fiche
     await pg.evaluate("close();showPin(ALERTS.length-1)");await pg.wait_for_timeout(400);await pg.screenshot(path='s3-fiche.png')
-    R['fiche : tenue + disparaît dans']=await pg.evaluate("document.getElementById('pinBody').textContent.includes('Disparaît dans')&&document.getElementById('pinBody').textContent.includes('Haut noir')")
+    R['fiche : tenue + disparaît dans + conseil sac']=await pg.evaluate("document.getElementById('pinBody').textContent.includes('Disparaît dans')&&document.getElementById('pinBody').textContent.includes('Haut noir')&&document.getElementById('pinBody').textContent.includes('terrasse')")
     # expiration
     await pg.evaluate("close();ALERTS[ALERTS.length-1].exp=Date.now()-1;hhTick()")
     R['expire seule et part aux archives']=await pg.evaluate("!ALERTS.some(a=>a.mine)&&JSON.parse(localStorage.getItem('hhArch')).length===1&&!document.getElementById('myChip').classList.contains('on')")

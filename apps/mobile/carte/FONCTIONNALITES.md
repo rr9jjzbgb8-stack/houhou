@@ -1,4 +1,4 @@
-# Houhou bêta — inventaire des fonctionnalités (V47)
+# Houhou bêta — inventaire des fonctionnalités (V48)
 
 Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py` (ça marche vraiment).
 
@@ -13,10 +13,10 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 
 - 1 · Interface réalisée : **4**
 - 2 · Simulée : **25**
-- 3 · Réellement opérationnelle : **55**
+- 3 · Réellement opérationnelle : **57**
 - 4 · Testée et validée : **0**
 
-Total : **84**.
+Total : **86**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -111,12 +111,14 @@ Total : **84**.
 | V46 Signaler | Signalement uniquement à ma position GPS (jamais au centre de la carte) | 3 | position réelle ; envoi aux voisins simulé | V46 |
 | V46 Signaler | « Mes signalements » sur la carte : voir, arrêter, retrouvé | 3 |  | V46 |
 | V46 Signaler | Durées courtes : 30 min à 1 h (objet/animal 3 h, +3 h une fois), puis archivé | 3 |  | V46 |
-| V46 Signaler | Précision pickpocket : tenue seulement, jamais physique ni origine | 3 |  | V46 |
+| V46 Signaler | Description pickpocket : bulle Oui / Non + champ libre, vêtements seulement | 3 |  | V46 |
 | V46 Signaler | Fiche d'alerte : temps restant + tenue | 3 |  | V46 |
 | V46 Stats | Statistiques du quartier sur 12 mois (page Alertes) | 2 | chiffres d'exemple + mes archives | V46 |
 | V47 Signaler | Pas de doublon : même chose à moins de 150 m = confirmation ajoutée | 3 | sur le téléphone ; regroupement serveur à faire | V47 |
 | V47 Signaler | Limite par personne : pas 2 fois la même chose en 10 min, 6 par heure (sauf urgences) | 3 | sur le téléphone ; limite serveur à faire | V47 |
 | V47 Signaler | Alertes de démo qui expirent aussi | 2 |  | V47 |
+| V48 Sécurité | Filtre automatique : origine, nationalité, couleur de peau, religion, âge, nom refusés | 3 |  | V48 |
+| V48 Signaler | Conseil pickpocket : surveille sac, téléphone, ordinateur en terrasse | 3 |  | V48 |
 
 ## Règles permanentes
 

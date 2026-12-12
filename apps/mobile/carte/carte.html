@@ -400,7 +400,7 @@ body.navOn #nav2{display:flex}
 .mine .ma{display:flex;gap:8px;margin-top:9px}.mine .ma button{flex:1;border:0;border-radius:14px;height:42px;font:700 14px Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;background:#E0303F}.mine .ma button.ok{background:#14996C}
 .arch{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 2px;border-bottom:1px solid #ffffff14;color:#D9D3FF}
 #cfmDesc{display:none;text-align:left;margin:0 0 10px}#cfmDesc .sec{margin:8px 2px 5px}
-#cfmDesc .chs button{height:34px;font-size:13px;padding:0 10px}
+#cfmDesc .dq{display:flex;align-items:center;gap:8px;justify-content:center;font:700 15px Fredoka,ui-rounded,system-ui,sans-serif}#cfmDesc .dq button{border:0;border-radius:12px;height:36px;padding:0 16px;background:#ffffff1f;color:#fff;font:700 14px Fredoka,ui-rounded,system-ui,sans-serif}#cfmDesc .dq button.on{background:#F7C548;color:#2E1A4A}
 #cfmDesc input{width:100%;box-sizing:border-box;height:40px;border-radius:12px;border:0;padding:0 12px;font:600 14px Fredoka,ui-rounded,system-ui,sans-serif;margin-top:6px}
 .stq{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;margin-top:4px}.stq b{color:#FFE08A}
 </style></head><body>
@@ -420,12 +420,8 @@ body.navOn #nav2{display:flex}
  <button class="cam" id="bCam" aria-label="Photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7FEA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
 <div class="veil" id="veil"></div>
-<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Signale en 2 gestes et aide la communauté</p><i class="ul"></i><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div id="cfmDesc"><div class="sec" style="margin-top:0">PRÉCISION (FACULTATIF) · SEULEMENT LA TENUE</div>
- <div class="chs" data-g="haut"><button>Haut noir</button><button>Haut blanc</button><button>Haut gris</button><button>Haut bleu</button><button>Haut rouge</button><button>Haut vert</button><button>Haut beige</button></div>
- <div class="chs" data-g="tenue" style="margin-top:6px"><button>Capuche</button><button>Casquette</button><button>Doudoune</button><button>Survêtement</button><button>Sac à dos</button></div>
- <div class="chs" data-g="nb" style="margin-top:6px"><button>Seul</button><button>À deux</button><button>En groupe</button><button>À trottinette</button><button>À vélo</button></div>
- <input id="cfmNote" maxlength="80" placeholder="Un détail sur la tenue ou la direction (facultatif)">
- <p class="s" style="font-size:11.5px;margin:6px 0 0;text-align:left">Jamais l'âge, la couleur de peau, l'origine ni un nom. Visible 1 h maximum, puis effacé.</p></div><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div><button id="cfmStop" class="big" style="display:none;background:#E0303F;color:#fff;box-shadow:0 5px 0 #8A0F20">🛑 Arrêter mon alerte</button></div></div>
+<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Signale en 2 gestes et aide la communauté</p><i class="ul"></i><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div id="cfmDesc"><div class="dq"><span>Ajouter une description ?</span><button type="button" data-dq="non" class="on">Non</button><button type="button" data-dq="oui">Oui</button></div>
+ <div id="cfmDW" hidden><input id="cfmNote" maxlength="80" placeholder="Ex. : veste kaki, sac banane"><p class="s" style="font-size:11.5px;margin:6px 0 0;text-align:left">Seulement les vêtements. Jamais d'origine, de nationalité, de couleur de peau, de religion, d'âge ni de nom.</p></div></div><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div><button id="cfmStop" class="big" style="display:none;background:#E0303F;color:#fff;box-shadow:0 5px 0 #8A0F20">🛑 Arrêter mon alerte</button></div></div>
 <div class="sheet" id="shSOS"><div class="grab"></div><h3 style="color:#FF6B78">Quelqu'un est en danger ?</h3><p class="s">Priorité : prévenir les secours.<br>Ensuite, la communauté.</p>
  <div class="sec">1 · APPELLE LES SECOURS</div>
  <div class="nums"><a class="num r" href="tel:112"><b>112</b><small>Urgences<br>Europe</small></a><a class="num" href="tel:17"><b>17</b><small>Police<br>secours</small></a><a class="num" href="tel:15"><b>15</b><small>SAMU</small></a><a class="num" href="tel:18"><b>18</b><small>Pompiers</small></a></div>
@@ -1428,10 +1424,10 @@ const D=$('#cfmDesc');
 new MutationObserver(()=>{if($('#cfm').style.display==='block'){const k=pend||'';const t=$('#cfmTxt');if(/ici \?$/.test(t.textContent))t.textContent=t.textContent.replace(/ici \?$/,'à ta position ?');
  D.style.display=k==='vol'&&$('#cfmYes').parentNode.style.display!=='none'?'block':'none';D.querySelectorAll('button').forEach(b=>b.classList.remove('on'));$('#cfmNote').value='';}}).observe($('#cfm'),{attributes:true,attributeFilter:['style']});
 D.addEventListener('click',e=>{const b=e.target.closest('.chs button');if(!b)return;haptic();const g=b.parentNode;const on=b.classList.contains('on');g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on');});
-const BADD=/\b(peau|noire? de peau|blanche? de peau|typ[ée]e?s?|origine|arabe|maghr[ée]bin|africain|asiatique|chinois|rebeu|renoi|black|beur|gitan|rom|roms|basan[ée]|m[ée]tis|[âa]ge|ans|vieux|jeune|nom|s'appelle)\b|\d{6,}|@/i;
+const BADD={test:t=>window.hhBad(t)};
 $('#cfm').addEventListener('click',e=>{if(!e.target.closest('#cfmYes')||D.style.display!=='block')return;const t=$('#cfmNote').value.trim();
- if(t&&BADD.test(t)){e.stopPropagation();toast('Seulement la tenue ou la direction : pas d\'âge, de couleur de peau, d\'origine, de nom ni de numéro.',5500);return;}
- const parts=[...D.querySelectorAll('.chs button.on')].map(b=>b.textContent);if(t)parts.push(t);descSel=parts.length?parts.join(' · '):null;},true);
+ if(t&&BADD.test(t)){e.stopPropagation();toast('🚫 Description refusée : seulement les vêtements. Pas d\'origine, de nationalité, de couleur de peau, de religion, d\'âge ni de nom.',6000);return;}
+ descSel=$('#cfmDW').hidden?null:(t||null);},true);
 // --- fiche d'alerte : temps restant + précision
 const _sp=showPin;showPin=function(i){_sp(i);const a=ALERTS[i];if(!a)return;let h='';
  if(a.desc&&left(a)>0)h+=`<p style="margin:8px 0 0;font-size:14px">👕 ${E(a.desc)}</p>`;
@@ -1463,5 +1459,28 @@ const stats=()=>{const n=Object.assign({},BASE);LSg('hhArch',[]).forEach(x=>{if(
  return `<div class="dc" id="stQ"><h4>📊 TON QUARTIER SUR 12 MOIS <span class="tag2" style="background:#6B61B8">exemples</span></h4><div class="stq">${T.map(([k,v])=>`<span>${E(CAT[k].l)}</span><b>${v}</b>`).join('')}</div><p class="s" style="font-size:12px;margin-top:8px;text-align:left">Les signalements terminés sont archivés pour ces statistiques, sans détail sur les personnes.</p></div>`;};
 const ab=$('#alrBody');if(ab)new MutationObserver(()=>{if(!$('#stQ')&&ab.children.length)ab.insertAdjacentHTML('beforeend',stats());}).observe(ab,{childList:true});
 drawAlerts();paintMine();
+})();
+
+// ===== V48 : filtre anti-discrimination des descriptions + description Oui / Non
+(()=>{
+const N=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'");
+const PEUPLE='arabes?|maghrebin(e|s|es)?|africain(e|s|es)?|asiatiques?|chinois(e|es)?|japonais(e|es)?|coreen(ne|s|nes)?|vietnamien(ne|s|nes)?|indien(ne|s|nes)?|pakistanais(e|es)?|bangladais(e|es)?|sri.?lankais(e|es)?|turc(s|que|ques)?|kurdes?|roumain(e|s|es)?|roms?|gitan(e|s|es)?|manouches?|tziganes?|bohemien(ne|s|nes)?|albanais(e|es)?|bulgares?|moldave?s?|georgien(ne|s|nes)?|tchetchene?s?|russes?|ukrainien(ne|s|nes)?|polonais(e|es)?|serbes?|kosovar(e|s|es)?|algerien(ne|s|nes)?|marocain(e|s|es)?|tunisien(ne|s|nes)?|libyen(ne|s|nes)?|egyptien(ne|s|nes)?|senegalais(e|es)?|malien(ne|s|nes)?|ivoirien(ne|s|nes)?|congolais(e|es)?|camerounais(e|es)?|guineen(ne|s|nes)?|nigerian(e|s|es)?|somaliens?|erythreen(ne|s|nes)?|soudanais(e|es)?|afghan(e|s|es)?|syrien(ne|s|nes)?|irakien(ne|s|nes)?|iranien(ne|s|nes)?|antillais(e|es)?|reunionnais(e|es)?|comorien(ne|s|nes)?|haitien(ne|s|nes)?|bresilien(ne|s|nes)?|latino(s|a|as)?|sud.?americain(e|s|es)?|americain(e|s|es)?|anglais(e|es)?|espagnol(e|s|es)?|portugais(e|es)?|italien(ne|s|nes)?|allemand(e|s|es)?|europeen(ne|s|nes)?|francais(e|es)?|etranger(e|s|es)?|migrants?|sans.?papiers|refugie(e|s|es)?|immigre(e|s|es)?';
+const RELIG='juif|juive|juifs|juives|musulman(e|s|es)?|islam(ique|iste|istes)?|chretien(ne|s|nes)?|catholiques?|protestant(e|s|es)?|evangeliques?|orthodoxes?|hindou(e|s|es)?|sikhs?|bouddhistes?|religion|religieu(x|se|ses)|voile(e|es|s)?|burqa|niqab|hijab|kippa|turban|barbus?|salafistes?';
+const PEAU='peau|teint|typee?s?|basane(e|s|es)?|metis(se|ses)?|bride(e|s|es)?|crepu(e|s|es)?|race|raciale?|ethni(e|que|ques)|origines?|nationalite|communaute|accent|de couleur|negres?|bougnoules?|beur(ette|s)?|rebeus?|renois?|blacks?|bamboula|youpin|chinetoque|niakoue|bicots?|raton';
+const AGE='\\d+\\s*ans|age|agee?s?|vieux|vieille|jeunes?|ados?|adolescent(e|s|es)?|gamin(e|s|es)?|mineur(e|s|es)?|enfant|gosse|quadra|quinqua|trentaine|vingtaine|quarantaine|cinquantaine';
+const NOM="s'appelle|appele(e)?|nomme(e)?|prenom|surnomme";
+const PERS='un|une|des|le|la|les|ce|cette|cet|deux|trois|plusieurs|homme|hommes|femme|femmes|mec|mecs|meuf|meufs|gars|type|types|individus?|personnes?|garcon|garcons|fille|filles|monsieur|dame|groupe de';
+const COUL='noir|noire|noirs|noires|blanc|blanche|blancs|blanches|jaune|jaunes|rouge|marron|black|beige|brun|brune|bruns|brunes';
+const R1=new RegExp('(^|[^a-z])('+PEUPLE+'|'+RELIG+'|'+PEAU+'|'+AGE+'|'+NOM+')(?![a-z])');
+const R2=new RegExp('(^|[^a-z])('+PERS+")\\s+(de\\s+|d')?("+COUL+')(?![a-z])');
+window.hhBad=t=>{const x=N(t);return R1.test(x)||R2.test(x)||/\d{6,}|@|[a-z]{2}-?\d{3}-?[a-z]{2}/.test(x.replace(/\s/g,''));};
+// Oui / Non
+const W=$('#cfmDW');$('#cfmDesc').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;haptic();
+ $('#cfmDesc').querySelectorAll('[data-dq]').forEach(x=>x.classList.toggle('on',x===b));W.hidden=b.dataset.dq!=='oui';if(!W.hidden)setTimeout(()=>$('#cfmNote').focus(),50);});
+new MutationObserver(()=>{if($('#cfm').style.display==='block'){W.hidden=true;$('#cfmDesc').querySelectorAll('[data-dq]').forEach(x=>x.classList.toggle('on',x.dataset.dq==='non'));}}).observe($('#cfm'),{attributes:true,attributeFilter:['style']});
+// même filtre pour le texte d'une photo d'alerte et les Instants
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#revGo'))return;const t=$('#revTxt').value;if(t&&window.hhBad(t)){e.stopImmediatePropagation();e.preventDefault();toast('🚫 Texte refusé : pas d\'origine, de nationalité, de couleur de peau, de religion, d\'âge ni de nom.',6000);}},true);
+// conseil dans la fiche pickpocket
+const _sp=showPin;showPin=function(i){_sp(i);const a=ALERTS[i];if(a&&a.cat==='vol')$('#pinBody').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0;font-size:13.5px;color:#FFE08A">💼 Garde un œil sur ton sac, ton téléphone et ton ordinateur, surtout en terrasse.</p>');};
 })();
 </script></body></html>
