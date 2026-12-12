@@ -5,7 +5,7 @@ NOM={1:'1 · Interface réalisée',2:'2 · Simulée',3:'3 · Réellement opérat
 st=lambda i:(ST[i],'') if isinstance(ST[i],int) else ST[i]
 cnt={k:0 for k in NOM}
 for i in range(len(A)):cnt[st(i)[0]]+=1
-L=['# Houhou bêta — inventaire des fonctionnalités (V46)','',
+L=['# Houhou bêta — inventaire des fonctionnalités (V47)','',
 'Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py` (ça marche vraiment).','',
 '## Les 4 statuts','',
 "1. **Interface réalisée** : l'écran existe, mais rien ne se passe vraiment derrière.",
@@ -30,6 +30,6 @@ for d,ids in g.items():
     for i in ids:
         s,n=st(i);L.append(f'| {d} | {A[i][1]} | {s} | {n} | {A[i][2]} |')
 L+=['','## Règles permanentes','']
-for r in ["Les secours d'abord ; jamais d'incitation à intervenir dans une situation violente.","Alertes essentielles et SOS gratuits pour toujours.","Aucun point pour s'approcher d'un danger, pour une demande d'aide ou une alerte grave ; points seulement après confirmation.","Pas de publicité dans les alertes, le SOS, le guidage, le mode senior ni le répertoire ; toujours marquée « Sponsorisé ».","Signalements sur des situations ou des lieux, jamais sur des personnes identifiables.","Partage de position temporaire et volontaire ; position arrondie pour les contenus publics.","Pas de photo ni de publication au volant.","Recalculs limités (1 toutes les 15 s) pour maîtriser les coûts Mapbox.","Typo arrondie (Fredoka) partout."]:
+for r in ["Les secours d'abord ; jamais d'incitation à intervenir dans une situation violente.","Alertes essentielles et SOS gratuits pour toujours.","Aucun point pour s'approcher d'un danger, pour une demande d'aide ou une alerte grave ; points seulement après confirmation.","Pas de publicité dans les alertes, le SOS, le guidage, le mode senior ni le répertoire ; toujours marquée « Sponsorisé ».","Signalements sur des situations ou des lieux, jamais sur des personnes identifiables.","Partage de position temporaire et volontaire ; position arrondie pour les contenus publics.","Pas de photo ni de publication au volant.","Recalculs limités (1 toutes les 15 s) pour maîtriser les coûts Mapbox.","Signalements courts (30 min à 1 h, 6 h maximum pour un objet ou un animal) ; regroupés s'ils sont au même endroit ; limités par personne ; seuls des compteurs anonymes sont archivés.","Typo arrondie (Fredoka) partout."]:
     L.append('- '+r)
 open('FONCTIONNALITES.md','w',encoding='utf-8').write('\n'.join(L)+'\n');print(cnt)

@@ -60,7 +60,7 @@ async def main():
     a=await pg.evaluate("JSON.stringify(ALERTS[ALERTS.length-1])");import json as J;a=J.loads(a)
     R['signalement à MA position (pas au centre de la carte)']=abs(a['lng']-START[0])<1e-6 and abs(a['lat']-START[1])<1e-6
     R['précision enregistrée']='Haut noir' in (a.get('desc') or '') and 'métro' in a.get('desc','')
-    R['durée pickpocket = 1 h']=round((a['exp']-a['t0'])/60000)==60
+    R['durée pickpocket = 30 min']=round((a['exp']-a['t0'])/60000)==30
     R['« Mes signalements » visible sur la carte']=await pg.evaluate("document.getElementById('myChip').classList.contains('on')&&document.getElementById('myN').textContent==='1'")
     await pg.screenshot(path='s1-carte.png')
     await pg.click('#myChip');await pg.wait_for_timeout(500);await pg.screenshot(path='s2-mes.png')
@@ -70,19 +70,36 @@ async def main():
     R['fiche : tenue + disparaît dans']=await pg.evaluate("document.getElementById('pinBody').textContent.includes('Disparaît dans')&&document.getElementById('pinBody').textContent.includes('Haut noir')")
     # expiration
     await pg.evaluate("close();ALERTS[ALERTS.length-1].exp=Date.now()-1;hhTick()")
-    R['expire seule et part aux archives']=await pg.evaluate("ALERTS.length===%d&&JSON.parse(localStorage.getItem('hhArch')).length===1&&!document.getElementById('myChip').classList.contains('on')"%n0)
+    R['expire seule et part aux archives']=await pg.evaluate("!ALERTS.some(a=>a.mine)&&JSON.parse(localStorage.getItem('hhArch')).length===1&&!document.getElementById('myChip').classList.contains('on')")
     # arrêter
     await pg.evaluate("open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=bouchon]');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
     await pg.click('#myChip');await pg.wait_for_timeout(400);await pg.click('#mineL [data-stop]');await pg.wait_for_timeout(600)
-    R['arrêter à tout moment']=await pg.evaluate("ALERTS.length===%d&&JSON.parse(localStorage.getItem('hhArch')).length===2"%n0)
+    R['arrêter à tout moment']=await pg.evaluate("!ALERTS.some(a=>a.mine)&&JSON.parse(localStorage.getItem('hhArch')).length===2")
     await pg.screenshot(path='s4-archives.png')
+    # doublon : signaler au même endroit qu'une alerte existante
+    d=J.loads(await pg.evaluate("JSON.stringify(ALERTS.find(a=>a.cat==='foule'))"))
+    await ctx.set_geolocation({'longitude':d['lng'],'latitude':d['lat']});await pg.wait_for_timeout(3500)
+    n1=await pg.evaluate("ALERTS.length");await pg.evaluate("close();open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=foule]');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
+    R['déjà signalé : confirmation ajoutée, pas de doublon']=await pg.evaluate("ALERTS.length")==n1 and await pg.evaluate("ALERTS.find(a=>a.cat==='foule').n")==d['n']+1
+    await ctx.set_geolocation({'longitude':START[0],'latitude':START[1]});await pg.wait_for_timeout(3500)
+    # limite : même type 2 fois en 10 min
+    await pg.evaluate("close();open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=marche]');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
+    await pg.evaluate("stopMine(ALERTS.findIndex(a=>a.mine&&a.cat==='marche'))");n2=await pg.evaluate("ALERTS.length")
+    await pg.evaluate("close();open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=marche]');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
+    R['pas 2 fois le même signalement en 10 min']=await pg.evaluate("ALERTS.length")==n2
+    # objet perdu : 3 h, prolongeable une fois
+    await pg.evaluate("close();open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=objet]');await pg.click('#cfmYes');await pg.wait_for_timeout(1500)
+    await pg.evaluate("close();paintMine();open('#shMine')");await pg.wait_for_timeout(300);await pg.click('#mineL [data-renew]');await pg.wait_for_timeout(300)
+    R['objet perdu 3 h, prolongé une seule fois (6 h max)']=await pg.evaluate("(()=>{const a=ALERTS.find(a=>a.mine&&a.cat==='objet');return a&&a.renew===1&&Math.round((a.exp-a.t0)/60000)<=360&&!document.querySelector('#mineL [data-renew]')})()")
+    await pg.screenshot(path='s6-objet.png')
     # stats
     await pg.evaluate("close();goPage('alr')");await pg.wait_for_timeout(700)
     R['statistiques du quartier']=await pg.evaluate("!!document.getElementById('stQ')")
     await pg.screenshot(path='s5-stats.png')
     # sans position
-    await ctx.clear_permissions();await pg.evaluate("goPage('map');open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=foule]');await pg.click('#cfmYes');await pg.wait_for_timeout(2500)
-    R['sans position : pas de signalement au hasard']=await pg.evaluate("ALERTS.length")==n0
+    n3=await pg.evaluate('ALERTS.length')
+    await ctx.clear_permissions();await pg.evaluate("goPage('map');open('#shRep')");await pg.wait_for_timeout(300);await pg.click('#cats [data-k=accident]');await pg.click('#cfmYes');await pg.wait_for_timeout(2500)
+    R['sans position : pas de signalement au hasard']=await pg.evaluate('ALERTS.length')==n3
     ok=sum(1 for v in R.values() if v)
     for k,v in R.items():print('✅' if v else '❌',k)
     print(f'{ok}/{len(R)} tests V46 · erreurs JS : {errs}')

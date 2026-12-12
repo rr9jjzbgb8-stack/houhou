@@ -96,10 +96,13 @@ A = [
  ('V46 Recherche', 'Loupe 🔍 pour lancer, ✕ pour effacer la recherche', 'V46', Q('#qGo')+'&&'+Q('#qX')),
  ('V46 Signaler', 'Signalement uniquement à ma position GPS (jamais au centre de la carte)', 'V46', "typeof report==='function'"),
  ('V46 Signaler', '« Mes signalements » sur la carte : voir, arrêter, retrouvé', 'V46', Q('#myChip')+'&&'+Q('#shMine')),
- ('V46 Signaler', 'Durée par type (pickpocket 1 h…), puis archivé automatiquement', 'V46', "typeof hhTick==='function'"),
+ ('V46 Signaler', 'Durées courtes : 30 min à 1 h (objet/animal 3 h, +3 h une fois), puis archivé', 'V46', "typeof hhTick==='function'"),
  ('V46 Signaler', 'Précision pickpocket : tenue seulement, jamais physique ni origine', 'V46', Q('#cfmDesc')+'&&'+Q('#cfmNote')),
  ('V46 Signaler', 'Fiche d\'alerte : temps restant + tenue', 'V46', 'true'),
- ('V46 Stats', 'Statistiques du quartier sur 12 mois (page Alertes)', 'V46', 'true')
+ ('V46 Stats', 'Statistiques du quartier sur 12 mois (page Alertes)', 'V46', 'true'),
+ ('V47 Signaler', 'Pas de doublon : même chose à moins de 150 m = confirmation ajoutée', 'V47', 'true'),
+ ('V47 Signaler', 'Limite par personne : pas 2 fois la même chose en 10 min, 6 par heure (sauf urgences)', 'V47', 'true'),
+ ('V47 Signaler', 'Alertes de démo qui expirent aussi', 'V47', 'true')
 ]
 
 # Statuts : 1 interface réalisée · 2 simulée · 3 réellement opérationnelle · 4 testée et validée
@@ -113,4 +116,4 @@ ST = {0:3,1:3,2:(2,'météo et alertes réelles ; transports, sorties, tribu = e
  44:(3,'appelle vraiment les secours'),45:3,46:(3,'Proches : appels et SMS réels ; Groupes et voisins = exemples'),47:3,48:3,49:3,50:3,51:3,52:3,
  53:(3,'lieux réels saisis à la main'),54:(3,'Y aller = vrai trajet'),55:(1,'exemples'),56:3,57:3,58:(2,'instants de démo, rien n\'est publié'),
  59:(2,'caméra réelle, rien n\'est publié'),60:2,61:(1,'emplacements prévus, pas de régie pub'),62:3,63:3,64:3,65:3,66:3,67:3,68:(3,'voix de l\'iPhone'),69:3,70:3,71:(2,'rien n\'est encore envoyé'),72:3,73:(3,'renvoie vers Plans ou Google Maps'),
- 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives')}
+ 34:(3,'trajets Mapbox réels au départ du GPS ; alertes du trajet = démo'),35:(3,'remplacé par le guidage V45'),74:3,75:(3,'position réelle ; envoi aux voisins simulé'),76:3,77:3,78:3,79:3,80:(2,'chiffres d\'exemple + mes archives'),81:(3,'sur le téléphone ; regroupement serveur à faire'),82:(3,'sur le téléphone ; limite serveur à faire'),83:2}

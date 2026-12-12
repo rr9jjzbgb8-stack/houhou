@@ -1389,22 +1389,33 @@ const F=$('#fSearch'),Q=$('#q');const vide=()=>F.classList.toggle('vide',!Q.valu
 $('#qX').addEventListener('click',()=>{haptic();Q.value='';vide();const r=$('#results');if(r){r.innerHTML='';r.classList.remove('on');r.style.display='none';}
  if(!document.body.classList.contains('navOn')){$('#go').classList.remove('on');window.clearRoute&&clearRoute();}Q.blur();});
 // --- durées (minutes) : au-delà, le signalement quitte la carte et part dans les archives
-const TTL={vol:60,rixe:60,agression:60,sos:60,accident:90,tir:120,feu:120,bouchon:45,foule:60,marche:240,degrad:1440,objet:4320,animal:4320,bonplan:720};
-const ttl=k=>TTL[k]||120;
+const TTL={vol:30,rixe:30,bouchon:30,foule:45,agression:45,sos:60,accident:60,tir:60,feu:60,marche:60,degrad:60,bonplan:60,objet:180,animal:180};const RENEW={objet:180,animal:180},MAXL=360;
+const ttl=k=>TTL[k]||60;
 const left=a=>Math.max(0,a.exp-Date.now());
 const fmtL=ms=>{const m=Math.ceil(ms/60000);return m>=1440?Math.round(m/1440)+' j':m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min';};
 // --- ma position (uniquement)
 const myPos=()=>new Promise(res=>{if(!navigator.geolocation){res(null);return;}let d=0;const to=setTimeout(()=>{if(!d){d=1;res(null);}},11000);
- navigator.geolocation.getCurrentPosition(ps=>{if(d)return;d=1;clearTimeout(to);res({lng:ps.coords.longitude,lat:ps.coords.latitude,acc:ps.coords.accuracy});},()=>{if(!d){d=1;clearTimeout(to);res(null);}},{enableHighAccuracy:true,timeout:10000,maximumAge:20000});});
+ navigator.geolocation.getCurrentPosition(ps=>{if(d)return;d=1;clearTimeout(to);res({lng:ps.coords.longitude,lat:ps.coords.latitude,acc:ps.coords.accuracy});},()=>{if(!d){d=1;clearTimeout(to);res(null);}},{enableHighAccuracy:true,timeout:10000,maximumAge:3000});});
 // --- persistance de mes signalements
-const save=()=>LSs('hhMine',ALERTS.filter(a=>a.mine&&a.exp).map(a=>({cat:a.cat,lng:a.lng,lat:a.lat,rue:a.rue,n:a.n,note:a.note,desc:a.desc,t0:a.t0,exp:a.exp,mine:1})));
+const save=()=>LSs('hhMine',ALERTS.filter(a=>a.mine&&a.exp).map(a=>({renew:a.renew,cat:a.cat,lng:a.lng,lat:a.lat,rue:a.rue,n:a.n,note:a.note,desc:a.desc,t0:a.t0,exp:a.exp,mine:1})));
 const arch=(a,why)=>{const A=LSg('hhArch',[]);A.unshift({cat:a.cat,rue:a.rue,d:a.t0||Date.now(),why});LSs('hhArch',A.slice(0,200));};
+ALERTS.forEach(a=>{if(!a.exp&&!a.mine){a.t0=Date.now()-(a.t||0)*60000;a.exp=a.t0+Math.max(ttl(a.cat),(a.t||0)+20)*60000;}});
 LSg('hhMine',[]).forEach(a=>{if(a.exp>Date.now()){a.t=Math.round((Date.now()-a.t0)/60000);ALERTS.push(a);}else arch(a,'fin');});
 // --- signaler : uniquement là où je suis
 let descSel=null;
 report=async function(k,note,media){close();const c=CAT[k];toast('📍 Je repère ta position…',2500);
  const P=await myPos();if(!P){toast('📍 Pour signaler, active ta position : un signalement se fait uniquement là où tu es.',6000);return;}
- const rue=await rueAt(P);const now=Date.now();
+ const now=Date.now();
+ const dm2=(x)=>{const t=Math.PI/180,dx=(x.lng-P.lng)*Math.cos(P.lat*t),dy=x.lat-P.lat;return Math.sqrt(dx*dx+dy*dy)*111320;};
+ const same=ALERTS.find(x=>x.cat===k&&(!x.exp||x.exp>now)&&dm2(x)<150);
+ if(same&&same.mine){descSel=null;toast('Tu as déjà signalé « '+c.l+' » ici : il est en cours. Retrouve-le dans 📍 Mes signalements.',5000);paintMine();return;}
+ if(same){descSel=null;same.n=(same.n||1)+1;if(same.exp)same.exp=Math.min(Math.max(same.exp,now+ttl(k)*30000),(same.t0||now)+ttl(k)*120000);drawAlerts();
+  toast(same.n>=10?'✅ Déjà largement signalé ici ('+same.n+' voisins) : inutile d\'en rajouter, merci !':'✅ Déjà signalé ici : ta confirmation est ajoutée ('+same.n+' voisins). Pas besoin d\'un nouveau signalement.',5000);return;}
+ if(!c.grave){const R=LSg('hhRate',[]).filter(x=>now-x.t<3600000);const last=R.find(x=>x.k===k&&now-x.t<600000);
+  if(last){descSel=null;toast('Tu as signalé « '+c.l+' » il y a '+Math.max(1,Math.round((now-last.t)/60000))+' min. Attends un peu avant de recommencer.',5000);return;}
+  if(R.length>=6){descSel=null;toast('Merci pour tous tes signalements ! Petite pause de quelques minutes avant le suivant.',5000);return;}
+  R.push({k,t:now});LSs('hhRate',R);}
+ const rue=await rueAt(P);
  const a={cat:k,lng:P.lng,lat:P.lat,rue,n:1,t:0,note,mine:1,t0:now,exp:now+ttl(k)*60000};
  if(descSel&&k==='vol')a.desc=descSel;descSel=null;
  if(media){a.img=media.img;a.vid=media.vid;}ALERTS.push(a);drawAlerts();save();paintMine();
@@ -1433,13 +1444,14 @@ const _stop=window.stopMine;window.stopMine=i=>{const a=ALERTS[i];if(a&&a.mine)a
 const ICO=c=>`<span class="ic" style="background:${c.c}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>`;
 function paintMine(){const M=ALERTS.map((a,i)=>[a,i]).filter(([a])=>a.mine);$('#myN').textContent=M.length;$('#myChip').classList.toggle('on',M.length>0);
  $('#mineL').innerHTML=M.length?M.map(([a,i])=>{const c=CAT[a.cat];const pos=c.pos;return `<div class="mine"><div class="mh">${ICO(c)}<div><b>${E(c.l)}</b><small>📍 ${E(a.rue)} · ${a.n>=3?'✅ confirmé par '+a.n:'à confirmer'}${a.exp?' · <span class="left">⏳ encore '+fmtL(left(a))+'</span>':''}</small>${a.desc?`<small style="display:block">👕 ${E(a.desc)}</small>`:''}</div></div>
-  <div class="ma">${pos?`<button class="ok" data-stop="${i}">✅ Retrouvé</button>`:''}<button data-stop="${i}">🛑 Arrêter</button><button class="ok" style="background:#4A7FEA" data-see="${i}">Voir</button></div></div>`;}).join(''):'<p class="s">Aucun signalement en cours.</p>';
+  <div class="ma">${pos?`<button class="ok" data-stop="${i}">✅ Retrouvé</button>`:''}${RENEW[a.cat]&&!a.renew?`<button class="ok" style="background:#6B61B8" data-renew="${i}">🔁 +3 h</button>`:''}<button data-stop="${i}">🛑 Arrêter</button><button class="ok" style="background:#4A7FEA" data-see="${i}">Voir</button></div></div>`;}).join(''):'<p class="s">Aucun signalement en cours.</p>';
  const A=LSg('hhArch',[]).slice(0,8);$('#mineA').innerHTML=A.length?A.map(x=>`<div class="arch"><span>${E((CAT[x.cat]||{l:x.cat}).l)} · ${E(x.rue||'')}</span><span>${new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · ${x.why==='arrêté'?'arrêté':'terminé'}</span></div>`).join(''):'<p class="s" style="font-size:13px">Rien pour l\'instant.</p>';}
 window.paintMine=paintMine;
 $('#myChip').addEventListener('click',()=>{haptic();paintMine();open('#shMine');});
 $('#mineX').addEventListener('click',()=>{haptic();close();});
 $('#mineL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();
  if(b.dataset.stop!==undefined){const a=ALERTS[+b.dataset.stop];if(a&&CAT[a.cat].pos&&b.classList.contains('ok'))toast('🎉 Super nouvelle ! Merci au quartier.',3500);stopMine(+b.dataset.stop);setTimeout(()=>{paintMine();open('#shMine');},300);}
+ else if(b.dataset.renew!==undefined){const a=ALERTS[+b.dataset.renew];if(a&&!a.renew&&a.exp-a.t0<MAXL*60000){a.renew=1;a.exp=Math.min(a.t0+MAXL*60000,Date.now()+RENEW[a.cat]*60000);save();paintMine();toast('🔁 Prolongé de 3 h (une seule fois).',3000);}}
  else if(b.dataset.see!==undefined){close();setTimeout(()=>showPin(+b.dataset.see),250);}});
 // --- expiration automatique
 const tick=()=>{let ch=false;for(let i=ALERTS.length-1;i>=0;i--){const a=ALERTS[i];if(a.exp&&a.exp<=Date.now()){arch(a,'fin');ALERTS.splice(i,1);ch=true;}else if(a.t0)a.t=Math.round((Date.now()-a.t0)/60000);}
