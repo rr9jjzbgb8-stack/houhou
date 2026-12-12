@@ -341,6 +341,37 @@ body.jour .repBtn{background:#fff;color:var(--ink)}
 html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif}
 #shAnn{padding-top:22px}.xX{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font:700 20px system-ui;display:grid;place-items:center;z-index:2}
 #senior .sh{position:relative;padding-right:52px}#snX{position:absolute;right:0;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#ffffff1f;color:inherit;font:700 22px system-ui;display:grid;place-items:center}body.jour #snX{background:#2E1A4A14}
+
+/* ===== V44 : filtres */
+#tick{display:none!important}#tick.urg{display:flex!important}
+#flt{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+#flt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px;margin:0 -2px}#flt::-webkit-scrollbar{display:none}
+#flt button{flex:none;height:30px;border:0;border-radius:99px;padding:0 12px;background:var(--glass);box-shadow:0 0 0 1.5px #6B61B8,0 3px 8px #0004;color:#fff;font:700 13px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;display:flex;align-items:center;gap:5px}
+#flt button.on{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 1.5px #fff,0 3px 8px #0004}
+body.jour #flt button{background:#FFF8EC;color:var(--ink);box-shadow:0 0 0 1.5px #E6D3AE,0 3px 8px #0002}body.jour #flt button.on{background:var(--yellow)}
+.fh{display:none!important}
+/* lieux */
+.poi{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.poi i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 0 #0005,0 0 0 3px #ffffff30}
+.poi i svg{width:17px;height:17px}
+.poi b{margin-top:3px;font:700 10.5px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;color:var(--ink);background:#FFF8ECEE;border-radius:8px;padding:1px 6px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.poi.small b{display:none}.poi.sp i{box-shadow:0 3px 0 #0005,0 0 0 3px #F7C548}
+#poiTop{display:flex;align-items:center;gap:12px}#poiTop i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;flex:none}#poiTop i svg{width:28px;height:28px}
+#poiTop h3{margin:0;text-align:left;font-size:21px}#poiTop small{color:var(--lav)}
+.tagl{display:inline-block;font:700 11px Fredoka,ui-rounded,system-ui,sans-serif;border-radius:99px;padding:2px 8px;margin:6px 4px 0 0;background:#ffffff1c}
+/* passions */
+#prefPas button{height:40px}
+/* instants */
+.inst{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}.inst::-webkit-scrollbar{display:none}
+.inst button{flex:none;width:74px;border:0;background:none;color:inherit;font:600 11px Fredoka,ui-rounded,system-ui,sans-serif;padding:0;text-align:center}
+.inst .th{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 4px;border-radius:50%;font-size:30px;background-size:cover;background-position:center;box-shadow:0 0 0 2.5px #F7C548,0 0 0 5px #2A2458}
+.inst .th.v{box-shadow:0 0 0 2.5px #8F86C9,0 0 0 5px #2A2458;opacity:.75}
+.inst .add .th{background:#3A3470;box-shadow:0 0 0 2px #ffffff40;font-size:28px}
+.inst small{display:block;color:var(--lav);font-size:10px}
+#instBig{height:300px;border-radius:22px;display:grid;place-items:center;font-size:90px;background-size:cover;background-position:center;margin-top:8px}
+.revMode{display:flex;gap:6px;background:#ffffff14;border-radius:14px;padding:3px;margin:8px 0 2px}.revMode button{flex:1;border:0;border-radius:11px;height:36px;background:none;color:#fff;font:700 14px Fredoka,ui-rounded,system-ui,sans-serif}.revMode button.on{background:var(--yellow);color:var(--ink)}
+#revInst .chs button{height:36px;font-size:13.5px;padding:0 11px}
+.dc .sg2{display:flex;align-items:center;gap:10px;margin-top:7px;cursor:pointer}.dc .sg2 i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #fff}.dc .sg2 i svg{width:18px;height:18px}.dc .sg2 small{display:block;color:var(--lav);font-size:12px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -348,6 +379,7 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
   <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit" style="display:none">☀️</button><a class="wx ml" id="wx" href="https://meteofrance.com/previsions-meteo-france/paris/75000" target="_blank" rel="noopener" aria-label="Météo"><span id="wxI">⛅</span><span id="wxT">--°</span></a><button class="rnd" id="bSenior" aria-label="Mode senior" style="font-size:19px">👵</button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:18px;letter-spacing:1px">⋯</button></div>
  <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
  <div id="results"></div>
+ <div id="flt"><button data-f="all" class="on">Tout</button><button data-f="sec">🛡️ Sécurité</button><button data-f="cul">🏛️ Culture</button><button data-f="sor">🎉 Sorties</button><button data-f="com">🛍️ Commerces</button><button data-f="ent">🤝 Entraide</button></div>
  <div class="tick" id="tick"><b>INFO</b><div class="tw"><div class="tr" id="tr">Chargement des infos…</div></div></div>
  <div class="row2"><div class="lc"><div class="live" id="live">EN DIRECT · <span id="nAl">0</span> alertes</div></div><div class="rc"><button class="zbtn" id="bZones" aria-label="Voir les zones"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button></div></div>
 </div>
@@ -445,7 +477,11 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
  <div class="camBot"><p>Touche : photo · Maintiens : vidéo</p><button id="camShot" aria-label="Photo ou vidéo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="r1" id="camProg" pathLength="100"/></svg><i></i></button></div>
  <div id="camRev"><div class="revM" id="revM"></div><div class="revP">
   <p class="hint" id="revHint">🫥 Touche un visage ou une plaque sur la photo pour le flouter</p>
-  <div class="sec" style="margin-top:6px">C'EST QUOI ? (obligatoire)</div><div class="revC" id="revC"></div>
+  <div class="revMode" id="revMode"><button data-m="al" class="on">🚨 Alerter</button><button data-m="in">📸 Instant du quartier</button></div>
+  <div id="revInst" hidden><div class="sec" style="margin:8px 2px 6px">QUI PEUT VOIR ?</div><div class="chs" id="riVis"><button data-v="tribu">❤️ Ma tribu</button><button data-v="quartier" class="on">🏘️ Mon quartier</button><button data-v="tous">🌍 Tout le monde</button></div>
+  <div class="sec" style="margin:8px 2px 6px">PENDANT…</div><div class="chs" id="riDur"><button data-d="1">1 h</button><button data-d="24" class="on">24 h</button><button data-d="168">7 jours</button></div>
+  <p class="s" style="font-size:12px;margin:8px 0 0;text-align:left">📍 Position arrondie à environ 200 m, jamais l'adresse. Vérifié avant d'être public. Puis il disparaît tout seul.</p></div>
+  <div class="sec" id="revCsec" style="margin-top:6px">C'EST QUOI ? (obligatoire)</div><div class="revC" id="revC"></div>
   <input id="revTxt" maxlength="120" placeholder="Un mot sur ce qui se passe (facultatif)">
   <p class="s" style="font-size:12px;margin:8px 0 0;text-align:left">Pas de visage, de plaque, de nom ni de numéro. Démo : la photo reste sur ton téléphone. Dans l'appli, visages et plaques seront floutés automatiquement et un contrôle bloquera les contenus faux ou intimes.</p>
   <div style="display:flex;gap:10px;margin-top:10px"><button class="big g" id="revNo" style="margin:0">Refaire</button><button class="big y" id="revGo" style="margin:0" disabled>Envoyer ici</button></div></div></div>
@@ -465,6 +501,10 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
   <button class="big y" id="pGo" disabled>Publier dans mon quartier</button></div>
  <button class="big g" data-x="1">Fermer</button></div>
 <div class="sheet" id="shAnn"><div class="grab"></div><button class="xX" id="rX" aria-label="Fermer">✕</button><h3>📒 Mon répertoire</h3><p class="s">Les bons contacts, au bon moment</p>  <div class="tabs" id="rTabs"><button data-t="pro" class="on">❤️ Proches</button><button data-t="grp">👥 Groupes</button><button data-t="com">🏘️ Communauté</button></div>  <div id="rList"></div>  <button class="big g" id="rClose">Fermer</button></div>
+<div class="sheet" id="shPoi"><div class="grab"></div><button class="xX" id="poiX" aria-label="Fermer">✕</button><div id="poiTop"></div><div id="poiBody"></div>
+ <button class="big y" id="poiGo">🧭 Y aller</button><button class="big g" id="poiLike">❤️ J'ai envie d'y aller</button></div>
+<div class="sheet" id="shInst"><div class="grab"></div><button class="xX" id="instX" aria-label="Fermer">✕</button><h3 id="instT" style="padding-right:40px">Instant</h3><div id="instBig"></div><p class="s" id="instM" style="text-align:left;margin-top:8px"></p>
+ <button class="big g" id="instRep">🚩 Signaler ce contenu</button></div>
 <div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
  <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
  <div class="tmap" id="tMap"></div><div id="tMem"></div>
@@ -489,6 +529,7 @@ html,body,button,input,textarea,select{font-family:Fredoka,ui-rounded,'SF Pro Ro
  <label class="tg"><span>🎨 Sorties et événements</span><input type="checkbox" data-p="sorties" checked></label>
  <label class="tg"><span>🤝 Entraide et animaux perdus</span><input type="checkbox" data-p="entraide" checked></label>
  <label class="tg"><span>🛍️ Bons plans des commerçants</span><input type="checkbox" data-p="bonsplans"></label>
+ <div class="sec">MES PASSIONS</div><div class="chs" id="prefPas"><button data-p="musees">🏛️ Musées</button><button data-p="histoire">🏰 Histoire</button><button data-p="nature">🌳 Nature</button><button data-p="musique">🎵 Musique et spectacles</button><button data-p="gastro">🍽️ Gastronomie</button><button data-p="sport">⚽ Sport</button><button data-p="famille">👨‍👩‍👧 Sorties en famille</button></div><p class="s" style="font-size:12.5px;margin:6px 0 0">Le point du hibou et Actu te proposent d'abord ce que tu aimes.</p>
  <div class="sec">MES LIEUX</div>
  <div class="chs" id="prefLieux"><button data-l="maison">🏠 Maison</button><button data-l="travail">💼 Travail</button><button data-l="ecole">🎒 École</button><button data-l="sport">🏃 Sport</button></div>
  <div class="sec">FACULTATIF</div>
@@ -543,7 +584,7 @@ const map=new mapboxgl.Map({container:'map',style:STYLES[theme],center:[2.3470,4
 map.on('error',e=>{console.log('map error',e&&e.error&&e.error.message)});
 let markers=[];
 const ageOp=t=>t<=15?1:t<=45?0.8:0.55;
-function pinEl(a){const c=CAT[a.cat];const d=document.createElement('div');d.className='pin'+(c.grave?' grave':'');d.style.opacity=ageOp(a.t);
+function pinEl(a){const c=CAT[a.cat];const d=document.createElement('div');d.className='pin'+(c.grave?' grave':'');d.dataset.f=['objet','animal'].includes(a.cat)?'ent':'sec';d.style.opacity=ageOp(a.t);
  d.innerHTML=(c.grave||a.n>=3?`<i class="halo" style="background:${c.c}"></i>`:'')+`<svg viewBox="0 0 38 46"><path d="M19 45 C14 36 2 30 2 18 A17 17 0 1 1 36 18 C36 30 24 36 19 45z" fill="${c.c}" stroke="#fff" stroke-width="2.5"/><g transform="translate(9.5 8) scale(.8)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</g></svg>`;return d;}
 function popupHTML(a){const c=CAT[a.cat];return `<div class="pp"><b>${esc(c.l)}${a.n>1?' ×'+a.n:''}</b><small>📍 ${esc(a.rue)} · il y a ${a.t} min</small>${a.img?`<img src="${a.img}" style="display:block;width:100%;border-radius:12px;margin-top:8px">`:''}${a.vid?`<video src="${a.vid}" controls playsinline style="display:block;width:100%;border-radius:12px;margin-top:8px"></video>`:''}${a.note?`<div style="margin-top:4px">${esc(a.note)}</div>`:''}<span class="st" style="background:${c.c}">${c.grave?'Grave : appelle le 112':c.pos?'Entraide':a.n>=3?'Confirmé par '+a.n+' hiboux':'À confirmer'}</span>${a.mine?`<div class="act"><button style="background:#E0303F;color:#fff" onclick="stopMine(${ALERTS.indexOf(a)})">🛑 Arrêter mon alerte</button></div>`:c.grave?'':'<div class="act"><button style="background:#E8F7EE;color:#14996C" onclick="vote(this,1)">👍 C\'est vrai</button><button style="background:#F4EEFB;color:#6F5C8F" onclick="vote(this,0)">Plus là</button></div>'}</div>`;}
 window.vote=(b,ok)=>{addPts(3,'confirmation');b.parentNode.innerHTML=`<small>${ok?'Merci, c\'est confirmé !':'Merci, on vérifie avec les autres hiboux.'}</small>`};
@@ -926,7 +967,7 @@ const sb=$('#bSOS'),cb2=$('#bCam');sb.classList.add('fl');cb2.classList.remove('
 })();
 
 // ===== Que se passe-t-il ? façon affiche (illustrations de Hakim)
-(()=>{const T=[["rixe", "Ça chauffe", "Bagarre · Embrouille · Conflit"], ["vol", "Pickpocket", "Vol à la tire · Sac · Portefeuille"], ["foule", "Sardines", "Trop de monde · File · Événement"], ["bouchon", "Ça bouchonne", "Trafic · Embouteillage · Retard"], ["agression", "Je me sens en danger", "Présence suspecte · Menace · Suivi"], ["accident", "Accident", "Collision · Blessé · Incident"], ["marche", "Attention où tu marches", "Travaux · Sol dangereux · Obstacle"], ["objet", "Objet perdu", "Clé · Téléphone · Portefeuille"], ["animal", "Animal perdu", "Chien · Chat · Autre"], ["degrad", "Dégradations", "Vandalisme · Casse · Inscription"], ["feu", "Incendie", "Feu · Fumée · Odeur suspecte"], ["tir", "Zone à éviter", "Risque · Fermeture · Intervention"]];
+(()=>{const T=[["rixe", "Ça chauffe", "Bagarre · Embrouille · Conflit"], ["vol", "Pickpocket", "Vol à la tire · Sac · Portefeuille"], ["foule", "Sardines", "Trop de monde · File · Événement"], ["bouchon", "Ça bouchonne", "Trafic · Embouteillage · Retard"], ["agression", "Je me sens en danger", "Situation inquiétante · Menace · Suivi"], ["accident", "Accident", "Collision · Blessé · Incident"], ["marche", "Attention où tu marches", "Travaux · Sol dangereux · Obstacle"], ["objet", "Objet perdu", "Clé · Téléphone · Portefeuille"], ["animal", "Animal perdu", "Chien · Chat · Autre"], ["degrad", "Dégradations", "Vandalisme · Casse · Inscription"], ["feu", "Incendie", "Feu · Fumée · Odeur suspecte"], ["tir", "Zone à éviter", "Risque · Fermeture · Intervention"]];
 const ic=k=>{const c=CAT[k];return `<span class="ic2" style="background:${c.c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>`};
 const G=[['🛡️ SÉCURITÉ',['rixe','vol','agression','accident','degrad','tir']],['🚶 DÉPLACEMENTS',['bouchon','foule','marche']],['🤝 ENTRAIDE',['objet','animal']]];const TT=k=>T.find(t=>t[0]===k);
 $('#cats').innerHTML=G.map(g=>`<div class="grpT">${g[0]}</div>`+g[1].map(TT).map(t=>`<button class="cat${t[0]==='agression'?' dg':''}" data-k="${t[0]}">${ic(t[0])}${t[1]}<small>${t[2]}</small></button>`).join('')).join('')+`<button class="cat sosb" data-k="sos">${ic('sos')}<div><b>Besoin d'aide</b><small>Assistance · Urgence · Santé · Solidarité</small></div><em>›</em></button>`;
@@ -1026,4 +1067,141 @@ $('#tRep').addEventListener('click',()=>{haptic();close();setTimeout(()=>repOpen
 
 $('#rX').addEventListener('click',()=>{haptic();close();});
 $('#snX').addEventListener('click',()=>{haptic();$('#seniorOff').click();});
+
+// ===== V44 : filtres, lieux culturels, sorties, commerces, passions, Instants, espaces sponsorisés
+(()=>{try{const qt=$('#qTabs'),qr=$('#qRep');if(qt&&qr)qt.after(qr);}catch(e){}
+const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const IC={musee:'<path d="M12 3l9 5H3z"/><path d="M4.5 9.5h2.6v7.5H4.5zM9.2 9.5h2.6v7.5H9.2zM13.9 9.5h2.6v7.5h-2.6zM18.6 9.5H21v7.5h-2.4z"/><path d="M3 18.3h18V21H3z"/>',
+ histoire:'<path d="M4 21V8h3v3h2V8h2v3h2V8h2v3h2V8h3v13h-6v-5a2 2 0 0 0-4 0v5z"/>',
+ jardin:'<circle cx="12" cy="9" r="6.2"/><path d="M11 13h2v8h-2z"/>',
+ spectacle:'<path d="M9.5 18.5a3 3 0 1 1-2-2.83V5.2L19 3v12.5a3 3 0 1 1-2-2.83V6.6l-7.5 1.4z"/>',
+ savoir:'<path d="M3 5.5c3.2-1.3 6-1 9 1 3-2 5.8-2.3 9-1V19c-3.2-1.3-6-1-9 1-3-2-5.8-2.3-9-1z"/>',
+ sortie:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/>',
+ commerce:'<path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="#fff" stroke-width="2"/>'};
+const TY={musee:['Musée','#7B5CD6','cul',['musees','famille']],histoire:['Lieu historique','#D69A0E','cul',['histoire']],jardin:['Jardin','#14996C','cul',['nature','famille']],
+ spectacle:['Spectacle et musique','#D6417F','cul',['musique']],savoir:['Savoir et sciences','#3D7BE0','cul',['famille','musees']],
+ sortie:['Sortie','#F07C22','sor',[]],commerce:['Commerce','#0E9C9C','com',['gastro']]};
+// lieux saisis à la main (à remplacer par les données ouvertes : Mérimée, Muséofile, Jardins remarquables)
+const P=[
+ ['musee',"Musée d'Orsay",2.3266,48.8600,'Impressionnistes dans une ancienne gare.'],['musee','Centre Pompidou',2.3522,48.8606,'Art moderne et vue sur les toits.'],
+ ['musee','Musée Rodin',2.3159,48.8553,'Le Penseur et un jardin de sculptures.'],["musee","Musée de l'Orangerie",2.3226,48.8638,'Les Nymphéas de Monet.'],
+ ['musee','Musée Picasso',2.3624,48.8598,'Dans un hôtel particulier du Marais.'],['musee','Musée Carnavalet',2.3625,48.8575,"L'histoire de Paris, gratuit."],
+ ['musee','Musée du quai Branly',2.2977,48.8609,'Arts d\'Afrique, d\'Asie, d\'Océanie et des Amériques.'],['musee','Petit Palais',2.3146,48.8660,'Beaux-arts de Paris, collections gratuites.'],
+ ['musee','Musée de Cluny',2.3439,48.8505,'Le Moyen Âge et la Dame à la licorne.'],['musee','Musée Marmottan Monet',2.2675,48.8592,'La plus grande collection Monet.'],
+ ['savoir','Cité des sciences',2.3880,48.8956,'Sciences pour petits et grands.'],["savoir","Grande Galerie de l'Évolution",2.3561,48.8423,'La parade des animaux.'],
+ ['savoir','Bibliothèque François-Mitterrand',2.3757,48.8336,'La BnF et ses quatre tours-livres.'],
+ ['histoire','Panthéon',2.3464,48.8462,'Les grandes figures de la Nation.'],['histoire','Les Invalides',2.3125,48.8550,'Dôme doré et tombeau de Napoléon.'],
+ ['histoire','Sainte-Chapelle',2.3450,48.8554,'Vitraux du XIIIᵉ siècle.'],['histoire','Conciergerie',2.3457,48.8560,'Ancien palais royal et prison.'],
+ ['histoire','Place des Vosges',2.3655,48.8556,'La plus ancienne place de Paris.'],['histoire','Catacombes',2.3324,48.8339,'Galeries souterraines, réservation conseillée.'],
+ ['histoire','Basilique de Saint-Denis',2.3596,48.9356,'Nécropole des rois de France.'],['histoire','Château de Vincennes',2.4352,48.8428,'Donjon médiéval.'],
+ ['histoire','Château de Versailles',2.1204,48.8049,'Château, jardins et galerie des Glaces.'],
+ ['jardin','Jardin du Luxembourg',2.3372,48.8462,'Bassin, chaises vertes, marionnettes.'],['jardin','Jardin des Tuileries',2.3275,48.8635,'Entre le Louvre et la Concorde.'],
+ ['jardin','Jardin des Plantes',2.3597,48.8440,'Serres, ménagerie, roseraie.'],['jardin','Parc des Buttes-Chaumont',2.3828,48.8809,'Falaises, temple et grande pelouse.'],
+ ['jardin','Parc Monceau',2.3088,48.8796,'Jardin à l\'anglaise et folies.'],['jardin','Parc de la Villette',2.3905,48.8938,'Jardins thématiques, aires de jeux.'],
+ ['spectacle','Opéra Garnier',2.3316,48.8720,'Opéra, ballet et visites.'],['spectacle','Opéra Bastille',2.3699,48.8522,'Opéra moderne.'],
+ ['spectacle','Philharmonie de Paris',2.3940,48.8918,'Concerts et musée de la musique.'],['spectacle','Comédie-Française',2.3363,48.8633,'Théâtre depuis 1680.'],
+ // sorties et commerces : exemples de démo
+ ['sortie','Marché de Noël (exemple)',2.3473,48.8523,'Chalets et vin chaud jusqu\'à 20 h.',['famille','gastro']],
+ ['sortie','Patinoire de saison (exemple)',2.3522,48.8572,'Patins prêtés, ambiance familiale.',['sport','famille']],
+ ['sortie','Concert gratuit au kiosque (exemple)',2.3655,48.8548,'Fanfare samedi 16 h.',['musique']],
+ ['sortie','Course solidaire du dimanche (exemple)',2.4400,48.8360,'5 km au bois de Vincennes.',['sport']],
+ ['sortie','Atelier contes en famille (exemple)',2.3600,48.8650,'Bibliothèque de quartier, dès 4 ans.',['famille']],
+ ['commerce',"Marché d'Aligre",2.3785,48.8490,'Marché couvert et marché de plein air.',['gastro']],
+ ['commerce','Marché des Enfants-Rouges',2.3622,48.8628,'Le plus vieux marché couvert de Paris.',['gastro']],
+ ['commerce','Boulangerie du quartier (exemple)',2.3500,48.8650,'Pain au levain, ouverte le dimanche.',['gastro']],
+ ['commerce','Pharmacie de garde (exemple)',2.3420,48.8700,'Ouverte ce soir jusqu\'à minuit.',[]],
+ ['commerce','Librairie partenaire (exemple)',2.3380,48.8520,'Rencontre d\'auteur jeudi soir.',['musees'],1],
+];
+const pois=P.map((a,i)=>({i,ty:a[0],n:a[1],lng:a[2],lat:a[3],d:a[4],tags:(a[5]||[]).concat(TY[a[0]][3]),sp:!!a[6]}));
+const ico=(t,big)=>`<i style="background:${TY[t][1]}"><svg viewBox="0 0 24 24" fill="#fff">${IC[t]}</svg></i>`;
+const els=pois.map(o=>{const e=document.createElement('div');e.className='poi'+(o.sp?' sp':'');e.dataset.f=TY[o.ty][2];e.innerHTML=ico(o.ty)+`<b>${E(o.n.replace(' (exemple)',''))}</b>`;
+ e.addEventListener('click',ev=>{ev.stopPropagation();poiOpen(o.i);});new mapboxgl.Marker({element:e,anchor:'center'}).setLngLat([o.lng,o.lat]).addTo(map);return e;});
+let F='all';
+const vis=()=>{const z=map.getZoom();
+ els.forEach(e=>{const show=F==='all'?z>=12:(e.dataset.f===F&&z>=10);e.classList.toggle('fh',!show);e.classList.toggle('small',z<13.2);});
+ document.querySelectorAll('.pin').forEach(e=>{e.classList.toggle('fh',!(F==='all'||e.classList.contains('grave')||e.dataset.f===F));});
+ document.querySelectorAll('.mon').forEach(e=>{e.classList.toggle('fh',!(F==='all'||F==='cul'));});};
+map.on('zoom',vis);
+const _dA=window.drawAlerts||drawAlerts;try{drawAlerts=function(){_dA.apply(this,arguments);vis();};}catch(e){}
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();F=b.dataset.f;$('#flt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));vis();
+ if(F!=='all'&&F!=='sec'&&F!=='ent'){const n=pois.filter(o=>TY[o.ty][2]===F).length;toast(({cul:'🏛️ Culture',sor:'🎉 Sorties',com:'🛍️ Commerces'})[F]+' · '+n+' lieux'+(window._fltT?'':' · les alertes graves restent visibles'),2200);window._fltT=1;}
+ else if(F!=='all'&&!window._fltT){toast('Les alertes graves restent toujours visibles.',2200);window._fltT=1;}});
+vis();
+// fiche lieu
+let cur=null;const liked=()=>LSg('hhEnvies',[]);
+function poiOpen(i){const o=pois[i];cur=o;const t=TY[o.ty];
+ $('#poiTop').innerHTML=ico(o.ty)+`<div><h3>${E(o.n)}</h3><small>${t[0]}${o.sp?' · <b style="color:#F7C548">Sponsorisé · Pro vérifié</b>':''}</small></div>`;
+ $('#poiTop i').style.background=t[1];
+ $('#poiBody').innerHTML=`<p style="margin:12px 0 0;font-size:15.5px">${E(o.d)}</p>`+(o.tags.length?`<div>${[...new Set(o.tags)].map(x=>`<span class="tagl">${({musees:'🏛️ Musées',histoire:'🏰 Histoire',nature:'🌳 Nature',musique:'🎵 Musique',gastro:'🍽️ Gastronomie',sport:'⚽ Sport',famille:'👨‍👩‍👧 Famille'})[x]||x}</span>`).join('')}</div>`:'')+
+  (/exemple/.test(o.n)?'<p class="s" style="font-size:12px;margin-top:10px">Exemple de démo.</p>':'');
+ $('#poiLike').textContent=liked().includes(o.n)?'💛 Dans mes envies':'❤️ J\'ai envie d\'y aller';open('#shPoi');}
+window.poiOpen=poiOpen;
+$('#poiX').addEventListener('click',()=>{haptic();close();});
+$('#poiLike').addEventListener('click',()=>{haptic();let L=liked();L=L.includes(cur.n)?L.filter(x=>x!==cur.n):[...L,cur.n];LSs('hhEnvies',L);$('#poiLike').textContent=L.includes(cur.n)?'💛 Dans mes envies':'❤️ J\'ai envie d\'y aller';});
+$('#poiGo').addEventListener('click',()=>{haptic();const o=cur;close();try{map.easeTo({center:[o.lng,o.lat],zoom:Math.max(map.getZoom(),14)});}catch(e){}setTimeout(()=>{window.showGo&&showGo({properties:{name:o.n},geometry:{coordinates:[o.lng,o.lat]}},14);},350);});
+// passions
+const pas=()=>LSg('hhPas',[]);
+const paintPas=()=>{$('#prefPas').querySelectorAll('button').forEach(b=>b.classList.toggle('on',pas().includes(b.dataset.p)));};paintPas();
+$('#prefPas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();let L=pas();L=L.includes(b.dataset.p)?L.filter(x=>x!==b.dataset.p):[...L,b.dataset.p];LSs('hhPas',L);paintPas();});
+const forYou=n=>{const L=pas();let c=pois.filter(o=>!o.sp&&(L.length?o.tags.some(t=>L.includes(t)):o.ty==='sortie'||o.ty==='musee'));
+ const k=new Date().getDate();c=c.map((o,j)=>[o,(j*7+k)%c.length]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);return c.slice(0,n);};
+const sug=o=>`<div class="sg2" data-poi="${o.i}">${ico(o.ty).replace('<i ',`<i style="background:${TY[o.ty][1]}" `)}<div><b>${E(o.n)}</b><small>${E(o.d)}</small></div></div>`;
+const cardPourToi=()=>{const L=pas();return `<div class="dc" data-pt="1"><h4>🎯 POUR TOI${L.length?'':' · DIS-MOI CE QUE TU AIMES'}</h4>${forYou(3).map(sug).join('')}${L.length?'':'<button class="lk" data-pas="1" style="margin-top:8px">Choisir mes passions</button>'}</div>`;};
+// Instants
+const DEMO=[{id:'d1',e:'🎄',bg:'linear-gradient(135deg,#B3202E,#F1C40F)',t:"Le grand sapin est allumé, c'est magique",w:'Sofia',lieu:'Hôtel de Ville',vis:'quartier',exp:Date.now()+5*3600e3},
+ {id:'d2',e:'🌅',bg:'linear-gradient(160deg,#FF8A5B,#6A3FB5)',t:'Coucher de soleil sur la Seine',w:'Marc',lieu:'Pont des Arts',vis:'tous',exp:Date.now()+19*3600e3},
+ {id:'d3',e:'🎷',bg:'linear-gradient(135deg,#1F6FB2,#30C5A3)',t:'Petit concert de jazz sous les arcades',w:'Léa',lieu:'Place des Vosges',vis:'quartier',exp:Date.now()+2*3600e3},
+ {id:'d4',e:'🥐',bg:'linear-gradient(135deg,#C98B3B,#F6D79A)',t:'Les galettes sont arrivées au marché',w:'Karim',lieu:"Marché d'Aligre",vis:'tous',exp:Date.now()+30*3600e3}];
+const VIS={tribu:'❤️ Ma tribu',quartier:'🏘️ Mon quartier',tous:'🌍 Tout le monde'};
+const mine=()=>LSg('hhInst',[]).filter(x=>x.exp>Date.now());
+const hidden=()=>LSg('hhInstHid',[]);
+const allI=()=>[...mine().map(x=>({...x,me:1})),...DEMO].filter(x=>!hidden().includes(x.id));
+const left=x=>{const h=Math.max(0,(x.exp-Date.now())/3600e3);return h>=24?Math.round(h/24)+' j':h>=1?Math.round(h)+' h':Math.max(1,Math.round(h*60))+' min';};
+const strip=()=>`<div class="inst">`+`<button class="add" data-inew="1"><span class="th">＋</span>Mon instant</button>`+allI().map(x=>{const ver=x.me&&Date.now()<x.ok;
+ return `<button data-inst="${E(x.id)}"><span class="th${ver?' v':''}" style="background:${x.img?`url(${x.img}) center/cover`:x.bg||'#3A3470'}">${x.img?'':E(x.e||'📸')}</span>${E(x.me?'Moi':x.w)}<small>${ver?'⏳ vérification':'⌛ '+left(x)}</small></button>`;}).join('')+`</div>`;
+const instBlock=()=>`<div class="dc" data-ib="1"><h4>📸 INSTANTS DU QUARTIER · ILS DISPARAISSENT TOUT SEULS</h4>${strip()}</div>`;
+function instOpen(id){const x=allI().find(y=>y.id===id);if(!x)return;const ver=x.me&&Date.now()<x.ok;
+ $('#instT').textContent=(x.me?'Mon instant':x.w)+(x.lieu?' · '+x.lieu:'');const B=$('#instBig');B.style.background=x.img?`url(${x.img}) center/cover`:(x.bg||'#3A3470');B.textContent=x.img?'':(x.e||'📸');
+ $('#instM').innerHTML=`${E(x.t||'')}<br><small style="color:var(--lav)">👀 ${VIS[x.vis]||''} · 📍 position arrondie · ⌛ disparaît dans ${left(x)}${ver?' · ⏳ en vérification avant d\'être public':''}</small>`;
+ $('#instRep').textContent=x.me?'🗑️ Retirer mon instant':'🚩 Signaler ce contenu';$('#instRep').dataset.id=x.id;open('#shInst');}
+$('#instX').addEventListener('click',()=>{haptic();close();});
+$('#instRep').addEventListener('click',()=>{haptic();const id=$('#instRep').dataset.id;
+ if(mine().some(x=>x.id===id)){LSs('hhInst',mine().filter(x=>x.id!==id));toast('Instant retiré.');}
+ else{LSs('hhInstHid',[...hidden(),id]);toast('Merci : un modérateur va vérifier. Ce contenu est masqué pour toi.',4500);}
+ close();paintAll();});
+let wantInst=false;
+const onClick=e=>{const t=e.target.closest('[data-inst],[data-inew],[data-poi],[data-pas]');if(!t)return;e.stopPropagation();haptic();
+ if(t.dataset.inst)instOpen(t.dataset.inst);else if(t.dataset.inew){wantInst=true;close();$('#bCam').click();}
+ else if(t.dataset.poi)poiOpen(+t.dataset.poi);else if(t.dataset.pas){close();setTimeout(()=>open('#shPref'),250);}};
+// Actu : pour toi, instants, découvertes, bons plans (sponsorisé seulement ici)
+const actPlus=()=>{const sp=pois.filter(o=>o.sp);const cul=pois.filter(o=>TY[o.ty][2]==='cul');const k=new Date().getDate();
+ return `<div id="actPlus">${cardPourToi()}${instBlock()}
+ <div class="dc"><h4>🧭 DÉCOUVERTES</h4>${[0,1,2].map(j=>sug(cul[(k+j*11)%cul.length])).join('')}</div>
+ <div class="dc sp"><h4>SPONSORISÉ · DÉCOUVERTE</h4><p>🚶 Visite contée du Marais, samedi 11 h · partenaire local (exemple)</p></div>
+ <div class="dc"><h4>🛍️ BONS PLANS DU QUARTIER</h4>${sp.map(sug).join('')}<p class="s" style="font-size:12px;margin-top:8px;text-align:left">Les pros et partenaires sont toujours marqués « Sponsorisé ». Jamais de publicité dans les alertes, le SOS, le guidage, le mode senior ni le répertoire.</p></div></div>`;};
+const mo=new MutationObserver(()=>{const A=$('#actBody');if(A&&!$('#actPlus')&&A.children.length){const d=document.createElement('div');d.innerHTML=actPlus();A.prepend(d.firstElementChild);}
+ const D=$('#dayBody');if(D&&D.children.length&&!D.querySelector('[data-pt]')){const d=document.createElement('div');d.innerHTML=cardPourToi();const ref=D.children[1];ref?ref.after(d.firstElementChild):D.append(d.firstElementChild);}
+ const Q=$('#qFil');if(Q&&!$('#qInst')){const d=document.createElement('div');d.id='qInst';d.innerHTML=instBlock();Q.before(d);}});
+['#actBody','#dayBody','#qFil'].forEach(sel=>{const n=$(sel);if(n)mo.observe(n,{childList:true});});mo.observe($('#qFil').parentNode,{childList:true});
+document.addEventListener('click',e=>{if(e.target.closest('#actBody,#dayBody,#qInst,#comBody,#shQuart'))onClick(e);},true);
+function paintAll(){const a=$('#actPlus');if(a)a.remove();const q=$('#qInst');if(q)q.remove();mo.takeRecords();
+ const A=$('#actBody');if(A&&A.children.length){const d=document.createElement('div');d.innerHTML=actPlus();A.prepend(d.firstElementChild);}
+ const Q=$('#qFil');if(Q){const d=document.createElement('div');d.id='qInst';d.innerHTML=instBlock();Q.before(d);}}
+window.instPaint=paintAll;paintAll();
+const _dO=window.dayOpen;window.dayOpen=function(){const r=_dO.apply(this,arguments);const D=$('#dayBody');if(D&&!D.querySelector('[data-pt]')){const d=document.createElement('div');d.innerHTML=cardPourToi();const ref=D.children[1];ref?ref.after(d.firstElementChild):D.append(d.firstElementChild);}return r;};
+// caméra : mode Instant
+let mode='al';const setMode=m=>{mode=m;$('#revMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const I=m==='in';
+ $('#revInst').hidden=!I;$('#revC').style.display=I?'none':'';$('#revCsec').style.display=I?'none':'';
+ $('#revGo').textContent=I?'Partager l\'instant':'Envoyer ici';$('#revGo').disabled=I?false:!$('#revC .on');};
+$('#revMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();setMode(b.dataset.m);});
+['#riVis','#riDur'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}));
+new MutationObserver(()=>{if($('#cam').classList.contains('rev')){setMode(wantInst?'in':'al');wantInst=false;}}).observe($('#cam'),{attributes:true,attributeFilter:['class']});
+$('#revGo').addEventListener('click',e=>{if(mode!=='in')return;e.stopImmediatePropagation();const t=$('#revTxt').value.trim();
+ if(/\d{6,}|@|[A-Z]{2}-?\d{3}-?[A-Z]{2}/i.test(t.replace(/\s/g,''))){toast('Pas de numéro, d\'adresse e-mail ni de plaque : retire-les et réessaie.',5000);return;}
+ let img='';const cv=$('#revM canvas');if(cv){const c=document.createElement('canvas'),sc=Math.min(1,360/Math.max(cv.width,cv.height));c.width=Math.round(cv.width*sc);c.height=Math.round(cv.height*sc);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);try{img=c.toDataURL('image/jpeg',.7)}catch(e){}}
+ const v=$('#riVis .on').dataset.v,h=+$('#riDur .on').dataset.d;
+ LSs('hhInst',[{id:'m'+Date.now(),e:cv?'📸':'🎬',img,t:t||'Mon instant',vis:v,exp:Date.now()+h*3600e3,ok:Date.now()+20000},...mine()].slice(0,10));
+ $('#camX').click();toast('📸 Instant envoyé : vérification en cours, puis visible '+({tribu:'par ta tribu',quartier:'dans ton quartier',tous:'par tout le monde'})[v]+' pendant '+(h>=168?'7 jours':h+' h')+'.',5000);paintAll();setTimeout(paintAll,20500);},true);
+})();
 </script></body></html>
