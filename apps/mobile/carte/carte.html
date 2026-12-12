@@ -312,6 +312,10 @@ body .dock{display:flex!important;z-index:12!important}
 @keyframes lg{50%{transform:translateX(3px)}}@keyframes lgl{50%{transform:translateX(-3px)}}
 .lang .dot{position:absolute;top:-5px;width:16px;height:16px;border-radius:9px;background:#E0303F;font:700 10px/16px Fredoka}
 body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8CBEF,0 6px 14px #0002}
+#senior .sg .ok2{grid-column:1/3;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;font-size:24px}#senior .sg .ok2 i{margin:0;font-size:38px}#senior .sg .ok2 small{display:block;font-size:14px}
+#senior .sg #snArrive{background:#0F7C8C!important}
+#cats .cat .ic2{width:40px;height:40px;margin:4px auto 3px}#cats .cat .ic2 svg{width:21px;height:21px}#cats .cat{font-size:13.5px!important}
+#cats .grpT{grid-column:1/4;font:700 12px Fredoka;letter-spacing:1px;color:var(--lav);text-align:left;margin:4px 2px -2px}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
@@ -371,6 +375,7 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
 <div id="senior"><div class="sh"><svg width="70" height="79" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/><circle cx="117.5" cy="163" r="29" fill="#FDFDFE"/><circle cx="232.5" cy="163" r="29" fill="#FDFDFE"/><g class="eyes2"><circle cx="117.5" cy="163" r="24" fill="#1D1546"/><circle cx="232.5" cy="163" r="24" fill="#1D1546"/><circle cx="126.5" cy="153" r="8" fill="#fff"/><circle cx="241.5" cy="153" r="8" fill="#fff"/></g></svg><b>Houhou</b></div>
  <p class="sp">Tout est là, en grand. Touchez une case.</p>
  <div class="sg"><button class="sb sos2" id="snSos" style="background:radial-gradient(circle at 30% 30%,#F25A68,#C81F33 70%)"><i>🆘</i><span>SOS<small>Appeler les secours</small></span></button>
+ <button class="sb ok2" id="snOk" style="background:#14996C"><i>✅</i><span>Tout va bien aujourd'hui<small>Prévenir ma famille d'un geste</small></span></button>
  <button class="sb" id="snProche" style="background:#4A7FEA"><i>📞</i>Appeler un proche<small id="snProcheS">Mon numéro enregistré</small></button>
  <button class="sb" id="snArrive" style="background:#14996C"><i>🏠</i>Je suis bien arrivé<small>Prévenir ma famille</small></button>
  <button class="sb" id="snTrip2" style="background:#E8A317"><i>🚶</i>Je rentre<small>Ma famille suit mon trajet</small></button>
@@ -394,7 +399,7 @@ body.jour .lang{background:#FFF8ECE6;color:var(--ink);box-shadow:0 0 0 1.5px #D8
  <div class="meH"><svg width="82" height="93" viewBox="-30 0 393 445"><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#8F7CFF" stroke-width="10" opacity=".25"/><ellipse cx="166" cy="404" rx="182" ry="31" fill="none" stroke="#C9BDFF" stroke-width="3.5" opacity=".75"/><ellipse cx="166" cy="398" rx="118" ry="19" fill="none" stroke="#D7CEFF" stroke-width="3.5" opacity=".8"/><image data-owl="1" href="" width="333" height="410"/></svg><div><small>Mon niveau</small><h3 id="lvName">Oisillon</h3><small id="lvPts">0 point</small></div></div>
  <div class="lvBar"><i id="lvBar"></i></div><p class="s" id="lvNext" style="margin:6px 0 0;text-align:left"></p>
  <div class="sec">GAGNER DES POINTS</div>
- <ul class="gestes"><li>+10 par alerte (circulation, foule, pickpocket, animal perdu…)</li><li>+3 si tu ajoutes une photo, une vidéo ou un mot</li><li>+3 quand tu confirmes l'alerte d'un voisin</li><li><b>0 point</b> pour une demande d'aide ou une alerte grave : là, on aide, on ne gagne rien.</li><li>Une fausse alerte fait perdre des points.</li></ul>
+ <ul class="gestes"><li>+10 quand <b>ton signalement est confirmé</b> par des voisins (rien tant qu'il ne l'est pas)</li><li>+3 si tu ajoutes une photo, une vidéo ou un mot utile</li><li>+3 quand tu confirmes l'alerte d'un voisin</li><li>+5 quand tu aides un voisin dans Mon quartier</li><li>Bonus de fiabilité et d'ancienneté chaque mois</li><li><b>0 point</b> pour une demande d'aide ou une alerte grave : là, on aide, on ne gagne rien.</li><li>Une fausse alerte fait perdre des points.</li></ul>
  <div class="sec">LES NIVEAUX</div><div class="lvls" id="lvls"></div>
  <div class="sec">MES BADGES</div><div class="bdg" id="bdg"></div>
  <div class="sec">DÉFIS DE LA SEMAINE</div><div id="chal"></div>
@@ -557,8 +562,9 @@ document.querySelectorAll('.sheet').forEach(sh=>{let y0=null,dy=0;
 $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-k="${c.k}"><span style="background:${c.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>${c.l}</button>`).join('');
 async function rueAt(ll){try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/reverse?longitude=${ll.lng}&latitude=${ll.lat}&types=address,street&language=fr&limit=1&access_token=${TOKEN}`);const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;return p?(p.context&&p.context.street?p.context.street.name:p.name):'ici';}catch(e){return 'ici'}}
 async function report(k,note,media){close();const ll=map.getCenter();const rue=await rueAt(ll);const a={cat:k,lng:ll.lng,lat:ll.lat,rue,n:1,t:0,note,mine:1};if(media){a.img=media.img;a.vid=media.vid;}ALERTS.push(a);drawAlerts();const c=CAT[k];
- const gain=c.grave?0:10+((note&&k!=='sos')||media?3:0);if(gain){addPts(gain,'signalement');}
- toast(c.grave?`${c.l} · ${rue} : alerte envoyée aux Houhou autour. Appelle aussi le 112.`:c.pos?`${c.l} · ${rue} : merci pour le quartier ✨ +${gain} points`:`${c.l} · ${rue} : c'est envoyé ! +${gain} points 🦉`,5000);}
+ const gain=c.grave?0:10+((note&&k!=='sos')||media?3:0);
+ toast(c.grave?`${c.l} · ${rue} : alerte envoyée aux Houhou autour. Appelle aussi le 112.`:`${c.l} · ${rue} : c'est envoyé ! Tu gagneras ${gain} points quand des voisins l'auront confirmé 🦉`,5000);
+ if(gain)setTimeout(()=>{a.n=Math.max(a.n||1,3);drawAlerts();addPts(gain,'confirme');toast(`✅ 3 voisins ont confirmé ton signalement « ${c.l} » : +${gain} points (démo)`,4500);},25000);}
 let pend=null;const myAlert=k=>ALERTS.findIndex(a=>a.mine&&a.cat===k);
 window.stopMine=i=>{const a=ALERTS[i];if(!a||!a.mine)return;ALERTS.splice(i,1);drawAlerts();close();toast('« '+CAT[a.cat].l+' » arrêtée. Merci de l\'avoir signalé.');};
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;pend=b.dataset.k;const mi=myAlert(pend);
@@ -895,7 +901,8 @@ const sb=$('#bSOS'),cb2=$('#bCam');sb.classList.add('fl');cb2.classList.remove('
 // ===== Que se passe-t-il ? façon affiche (illustrations de Hakim)
 (()=>{const T=[["rixe", "Ça chauffe", "Bagarre · Embrouille · Conflit"], ["vol", "Pickpocket", "Vol à la tire · Sac · Portefeuille"], ["foule", "Sardines", "Trop de monde · File · Événement"], ["bouchon", "Ça bouchonne", "Trafic · Embouteillage · Retard"], ["agression", "Je me sens en danger", "Présence suspecte · Menace · Suivi"], ["accident", "Accident", "Collision · Blessé · Incident"], ["marche", "Attention où tu marches", "Travaux · Sol dangereux · Obstacle"], ["objet", "Objet perdu", "Clé · Téléphone · Portefeuille"], ["animal", "Animal perdu", "Chien · Chat · Autre"], ["degrad", "Dégradations", "Vandalisme · Casse · Inscription"], ["feu", "Incendie", "Feu · Fumée · Odeur suspecte"], ["tir", "Zone à éviter", "Risque · Fermeture · Intervention"]];
 const ic=k=>{const c=CAT[k];return `<span class="ic2" style="background:${c.c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>`};
-$('#cats').innerHTML=T.map(t=>`<button class="cat${t[0]==='agression'?' dg':''}" data-k="${t[0]}">${ic(t[0])}${t[1]}<small>${t[2]}</small></button>`).join('')+`<button class="cat sosb" data-k="sos">${ic('sos')}<div><b>Besoin d'aide</b><small>Assistance · Urgence · Santé · Solidarité</small></div><em>›</em></button>`;
+const G=[['🛡️ SÉCURITÉ',['rixe','vol','agression','accident','feu','tir']],['🚶 DÉPLACEMENTS',['bouchon','foule','marche']],['🤝 ENTRAIDE ET QUARTIER',['objet','animal','degrad']]];const TT=k=>T.find(t=>t[0]===k);
+$('#cats').innerHTML=G.map(g=>`<div class="grpT">${g[0]}</div>`+g[1].map(TT).map(t=>`<button class="cat${t[0]==='agression'?' dg':''}" data-k="${t[0]}">${ic(t[0])}${t[1]}<small>${t[2]}</small></button>`).join('')).join('')+`<button class="cat sosb" data-k="sos">${ic('sos')}<div><b>Besoin d'aide</b><small>Assistance · Urgence · Santé · Solidarité</small></div><em>›</em></button>`;
 CAT.vol.l='Pickpocket';
 })();
 
@@ -912,4 +919,7 @@ const _g=window.goPage;window.goPage=k=>{_g(k);paint(k);};
 ['#langL','#langR'].forEach(id=>$(id).addEventListener('click',e=>{const k=e.currentTarget.dataset.pg;if(k)goPage(k);}));
 paint('map');setInterval(()=>paint(window.CURPG||'map'),30000);
 })();
+
+// senior : tout va bien aujourd'hui
+$('#snOk').addEventListener('click',()=>{haptic();const b=$('#snOk');b.querySelector('small').textContent='Envoyé à votre famille ✓';toast('✅ Votre famille sait que tout va bien aujourd\'hui (démo)',4500);if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('C\'est envoyé. Votre famille sait que tout va bien.');u.lang='fr-FR';speechSynthesis.speak(u);}});
 </script></body></html>
