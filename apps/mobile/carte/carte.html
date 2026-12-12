@@ -389,16 +389,30 @@ body.navOn #nav2{display:flex}
 #navAl{position:fixed;left:16px;right:16px;z-index:14;display:none;background:#FFF3D6;color:#2E1A4A;border-radius:16px;padding:9px 12px;font:700 14px Fredoka,ui-rounded,system-ui,sans-serif;box-shadow:0 6px 14px #0005,0 0 0 2px #F7C548}#navAl.on{display:block}
 #bTraf{position:static!important;margin-top:8px}#bTraf i{background:radial-gradient(circle at 50% 30%,#3FD18F,#0E7A52 75%)}#bTraf b{border-color:#3FD18F}
 #bTraf.on i{box-shadow:0 0 0 2px #F7C548,0 0 0 5px #F7C54866,0 4px 10px #0005}
+
+/* ===== V46 */
+.search .qic{background:none!important;width:auto!important;height:auto!important;font-size:19px!important;padding:4px 2px!important;box-shadow:none}
+#qX{background:#ECE8FF!important;color:#5B47C8!important;font:700 16px system-ui!important}#fSearch.vide #qX{opacity:.35}
+#myChip{display:none;pointer-events:auto;border:0;border-radius:99px;height:32px;padding:0 12px;background:#F7C548;color:#2E1A4A;font:700 13px Fredoka,ui-rounded,system-ui,-apple-system,sans-serif;box-shadow:0 0 0 2px #fff,0 4px 10px #0005;align-items:center;gap:5px}
+#myChip.on{display:flex}
+.mine{background:#3A3470;border-radius:18px;padding:11px 12px;margin-top:9px}.mine .mh{display:flex;align-items:center;gap:10px}.mine .mh span.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #fff}
+.mine b{display:block;font-size:16px}.mine small{color:var(--lav);font-size:12.5px}.mine .left{color:#FFE08A;font-weight:700}
+.mine .ma{display:flex;gap:8px;margin-top:9px}.mine .ma button{flex:1;border:0;border-radius:14px;height:42px;font:700 14px Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;background:#E0303F}.mine .ma button.ok{background:#14996C}
+.arch{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 2px;border-bottom:1px solid #ffffff14;color:#D9D3FF}
+#cfmDesc{display:none;text-align:left;margin:0 0 10px}#cfmDesc .sec{margin:8px 2px 5px}
+#cfmDesc .chs button{height:34px;font-size:13px;padding:0 10px}
+#cfmDesc input{width:100%;box-sizing:border-box;height:40px;border-radius:12px;border:0;padding:0 12px;font:600 14px Fredoka,ui-rounded,system-ui,sans-serif;margin-top:6px}
+.stq{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;margin-top:4px}.stq b{color:#FFE08A}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
  <div class="bar"><span class="wm" style="display:none">Houhou</span><button class="trip" id="bTrip">🏠 <span id="tripT">Je rentre</span></button><button class="trip qb" id="bQuart">💬 Quartier</button>
   <button class="rnd ml" id="bTheme" aria-label="Jour ou nuit" style="display:none">☀️</button><a class="wx ml" id="wx" href="https://meteofrance.com/previsions-meteo-france/paris/75000" target="_blank" rel="noopener" aria-label="Météo"><span id="wxI">⛅</span><span id="wxT">--°</span></a><button class="rnd" id="bSenior" aria-label="Mode senior" style="font-size:19px">👵</button><button class="rnd" id="bMenu" aria-label="Menu" style="font-size:18px;letter-spacing:1px">⋯</button></div>
- <form class="search" id="fSearch"><span style="font-size:18px">🔍</span><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button aria-label="Chercher">→</button></form>
+ <form class="search" id="fSearch"><button type="submit" class="qic" id="qGo" aria-label="Chercher">🔍</button><input id="q" placeholder="Où vas-tu ? Une ville, une rue…" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer la recherche">✕</button></form>
  <div id="results"></div>
  <div id="flt"><button data-f="all" class="on">Tout</button><button data-f="sec">🛡️ Sécurité</button><button data-f="cul">🏛️ Culture</button><button data-f="sor">🎉 Sorties</button><button data-f="com">🛍️ Commerces</button><button data-f="ent">🤝 Entraide</button></div>
  <div class="tick" id="tick"><b>INFO</b><div class="tw"><div class="tr" id="tr">Chargement des infos…</div></div></div>
- <div class="row2"><div class="lc"><div class="live" id="live">EN DIRECT · <span id="nAl">0</span> alertes</div></div><div class="rc"><button class="zbtn" id="bZones" aria-label="Voir les zones"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button><button class="zbtn" id="bTraf" aria-label="Infotrafic"><i style="font-size:17px">🚦</i><b>Trafic</b></button></div></div>
+ <div class="row2"><div class="lc"><button id="myChip">📍 Mes signalements · <span id="myN">0</span></button><div class="live" id="live">EN DIRECT · <span id="nAl">0</span> alertes</div></div><div class="rc"><button class="zbtn" id="bZones" aria-label="Voir les zones"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="6.5" opacity=".75"/><circle cx="12" cy="12" r="10" opacity=".45"/></svg></i><b>Zones</b></button><button class="rnd loc" id="bLoc" aria-label="Ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></button><button class="zbtn" id="bTraf" aria-label="Infotrafic"><i style="font-size:17px">🚦</i><b>Trafic</b></button></div></div>
 </div>
 <div class="dock">
  <button class="sos" id="bSOS" aria-label="SOS">SOS</button>
@@ -406,7 +420,12 @@ body.navOn #nav2{display:flex}
  <button class="cam" id="bCam" aria-label="Photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7FEA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
 <div class="veil" id="veil"></div>
-<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Signale en 2 gestes et aide la communauté</p><i class="ul"></i><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div><button id="cfmStop" class="big" style="display:none;background:#E0303F;color:#fff;box-shadow:0 5px 0 #8A0F20">🛑 Arrêter mon alerte</button></div></div>
+<div class="sheet" id="shRep"><div class="grab"></div><h3>Que se passe-t-il ?</h3><p class="s">Signale en 2 gestes et aide la communauté</p><i class="ul"></i><div class="cats" id="cats"></div><div id="cfm" style="display:none;margin-top:14px;background:#3A3470;border:3px solid #F7C548;border-radius:20px;padding:14px"><p id="cfmTxt" style="margin:0 0 12px;font-weight:700;font-size:17px;text-align:center"></p><div id="cfmDesc"><div class="sec" style="margin-top:0">PRÉCISION (FACULTATIF) · SEULEMENT LA TENUE</div>
+ <div class="chs" data-g="haut"><button>Haut noir</button><button>Haut blanc</button><button>Haut gris</button><button>Haut bleu</button><button>Haut rouge</button><button>Haut vert</button><button>Haut beige</button></div>
+ <div class="chs" data-g="tenue" style="margin-top:6px"><button>Capuche</button><button>Casquette</button><button>Doudoune</button><button>Survêtement</button><button>Sac à dos</button></div>
+ <div class="chs" data-g="nb" style="margin-top:6px"><button>Seul</button><button>À deux</button><button>En groupe</button><button>À trottinette</button><button>À vélo</button></div>
+ <input id="cfmNote" maxlength="80" placeholder="Un détail sur la tenue ou la direction (facultatif)">
+ <p class="s" style="font-size:11.5px;margin:6px 0 0;text-align:left">Jamais l'âge, la couleur de peau, l'origine ni un nom. Visible 1 h maximum, puis effacé.</p></div><div style="display:flex;gap:10px"><button id="cfmNo" class="big g" style="margin:0">Annuler</button><button id="cfmYes" class="big y" style="margin:0">Envoyer</button></div><button id="cfmStop" class="big" style="display:none;background:#E0303F;color:#fff;box-shadow:0 5px 0 #8A0F20">🛑 Arrêter mon alerte</button></div></div>
 <div class="sheet" id="shSOS"><div class="grab"></div><h3 style="color:#FF6B78">Quelqu'un est en danger ?</h3><p class="s">Priorité : prévenir les secours.<br>Ensuite, la communauté.</p>
  <div class="sec">1 · APPELLE LES SECOURS</div>
  <div class="nums"><a class="num r" href="tel:112"><b>112</b><small>Urgences<br>Europe</small></a><a class="num" href="tel:17"><b>17</b><small>Police<br>secours</small></a><a class="num" href="tel:15"><b>15</b><small>SAMU</small></a><a class="num" href="tel:18"><b>18</b><small>Pompiers</small></a></div>
@@ -522,6 +541,7 @@ body.navOn #nav2{display:flex}
  <button class="big y" id="poiGo">🧭 Y aller</button><button class="big g" id="poiLike">❤️ J'ai envie d'y aller</button></div>
 <div class="sheet" id="shInst"><div class="grab"></div><button class="xX" id="instX" aria-label="Fermer">✕</button><h3 id="instT" style="padding-right:40px">Instant</h3><div id="instBig"></div><p class="s" id="instM" style="text-align:left;margin-top:8px"></p>
  <button class="big g" id="instRep">🚩 Signaler ce contenu</button></div>
+<div class="sheet" id="shMine"><div class="grab"></div><button class="xX" id="mineX" aria-label="Fermer">✕</button><h3>📍 Mes signalements</h3><p class="s">Tu peux les arrêter à tout moment. Ils disparaissent aussi tout seuls.</p><div id="mineL"></div><div class="sec">ARCHIVÉS · COMPTENT DANS LES STATISTIQUES DU QUARTIER</div><div id="mineA"></div></div>
 <div class="sheet" id="shTribu"><div class="grab"></div><h3>👨‍👩‍👧 Ma tribu</h3><p class="s">Tes proches, quand ils le veulent bien</p>
  <div class="chs" id="tCirc"><button data-c="fam" class="on">❤️ Famille</button><button data-c="amis">🙌 Amis</button><button data-c="new">＋ Nouveau cercle</button></div>
  <div class="tmap" id="tMap"></div><div id="tMem"></div>
@@ -1359,5 +1379,77 @@ $('#navTribu').addEventListener('click',()=>{haptic();if(!N)return;toast('📤 T
 // mode conduite : pas de photo au volant
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bCam')&&document.body.classList.contains('drive')){e.stopImmediatePropagation();e.preventDefault();toast('📵 Pas de photo en conduisant. Arrête-toi, ou demande à un passager.',4000);}},true);
 window.hhNav={get N(){return N},get NR(){return NR},onPos,recalc};
+})();
+
+// ===== V46 : recherche, signalement à ma position seulement, mes signalements, durées, précision tenue, stats quartier
+(()=>{const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// --- recherche
+const F=$('#fSearch'),Q=$('#q');const vide=()=>F.classList.toggle('vide',!Q.value.trim());Q.addEventListener('input',vide);vide();
+$('#qX').addEventListener('click',()=>{haptic();Q.value='';vide();const r=$('#results');if(r){r.innerHTML='';r.classList.remove('on');r.style.display='none';}
+ if(!document.body.classList.contains('navOn')){$('#go').classList.remove('on');window.clearRoute&&clearRoute();}Q.blur();});
+// --- durées (minutes) : au-delà, le signalement quitte la carte et part dans les archives
+const TTL={vol:60,rixe:60,agression:60,sos:60,accident:90,tir:120,feu:120,bouchon:45,foule:60,marche:240,degrad:1440,objet:4320,animal:4320,bonplan:720};
+const ttl=k=>TTL[k]||120;
+const left=a=>Math.max(0,a.exp-Date.now());
+const fmtL=ms=>{const m=Math.ceil(ms/60000);return m>=1440?Math.round(m/1440)+' j':m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min';};
+// --- ma position (uniquement)
+const myPos=()=>new Promise(res=>{if(!navigator.geolocation){res(null);return;}let d=0;const to=setTimeout(()=>{if(!d){d=1;res(null);}},11000);
+ navigator.geolocation.getCurrentPosition(ps=>{if(d)return;d=1;clearTimeout(to);res({lng:ps.coords.longitude,lat:ps.coords.latitude,acc:ps.coords.accuracy});},()=>{if(!d){d=1;clearTimeout(to);res(null);}},{enableHighAccuracy:true,timeout:10000,maximumAge:20000});});
+// --- persistance de mes signalements
+const save=()=>LSs('hhMine',ALERTS.filter(a=>a.mine&&a.exp).map(a=>({cat:a.cat,lng:a.lng,lat:a.lat,rue:a.rue,n:a.n,note:a.note,desc:a.desc,t0:a.t0,exp:a.exp,mine:1})));
+const arch=(a,why)=>{const A=LSg('hhArch',[]);A.unshift({cat:a.cat,rue:a.rue,d:a.t0||Date.now(),why});LSs('hhArch',A.slice(0,200));};
+LSg('hhMine',[]).forEach(a=>{if(a.exp>Date.now()){a.t=Math.round((Date.now()-a.t0)/60000);ALERTS.push(a);}else arch(a,'fin');});
+// --- signaler : uniquement là où je suis
+let descSel=null;
+report=async function(k,note,media){close();const c=CAT[k];toast('📍 Je repère ta position…',2500);
+ const P=await myPos();if(!P){toast('📍 Pour signaler, active ta position : un signalement se fait uniquement là où tu es.',6000);return;}
+ const rue=await rueAt(P);const now=Date.now();
+ const a={cat:k,lng:P.lng,lat:P.lat,rue,n:1,t:0,note,mine:1,t0:now,exp:now+ttl(k)*60000};
+ if(descSel&&k==='vol')a.desc=descSel;descSel=null;
+ if(media){a.img=media.img;a.vid=media.vid;}ALERTS.push(a);drawAlerts();save();paintMine();
+ try{map.easeTo({center:[P.lng,P.lat],zoom:Math.max(map.getZoom(),15),duration:900});}catch(e){}
+ const gain=c.grave?0:10+((note&&k!=='sos')||media?3:0);
+ toast(`${c.grave?'':'✅ '}${c.l} · ${rue}${P.acc>80?' (± '+Math.round(P.acc)+' m)':''} : ${c.grave?'alerte envoyée aux Houhou autour. Appelle aussi le 112.':'envoyé ! Visible '+fmtL(ttl(k)*60000)+'. Retrouve-le dans 📍 Mes signalements.'}`,5500);
+ if(gain)setTimeout(()=>{if(!ALERTS.includes(a))return;a.n=Math.max(a.n||1,3);drawAlerts();save();addPts(gain,'confirme');toast(`✅ 3 voisins ont confirmé ton signalement « ${c.l} » : +${gain} points (démo)`,4500);},25000);};
+// confirmation : « à ta position » + précision tenue pour le pickpocket
+const D=$('#cfmDesc');
+new MutationObserver(()=>{if($('#cfm').style.display==='block'){const k=pend||'';const t=$('#cfmTxt');if(/ici \?$/.test(t.textContent))t.textContent=t.textContent.replace(/ici \?$/,'à ta position ?');
+ D.style.display=k==='vol'&&$('#cfmYes').parentNode.style.display!=='none'?'block':'none';D.querySelectorAll('button').forEach(b=>b.classList.remove('on'));$('#cfmNote').value='';}}).observe($('#cfm'),{attributes:true,attributeFilter:['style']});
+D.addEventListener('click',e=>{const b=e.target.closest('.chs button');if(!b)return;haptic();const g=b.parentNode;const on=b.classList.contains('on');g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on');});
+const BADD=/\b(peau|noire? de peau|blanche? de peau|typ[ée]e?s?|origine|arabe|maghr[ée]bin|africain|asiatique|chinois|rebeu|renoi|black|beur|gitan|rom|roms|basan[ée]|m[ée]tis|[âa]ge|ans|vieux|jeune|nom|s'appelle)\b|\d{6,}|@/i;
+$('#cfm').addEventListener('click',e=>{if(!e.target.closest('#cfmYes')||D.style.display!=='block')return;const t=$('#cfmNote').value.trim();
+ if(t&&BADD.test(t)){e.stopPropagation();toast('Seulement la tenue ou la direction : pas d\'âge, de couleur de peau, d\'origine, de nom ni de numéro.',5500);return;}
+ const parts=[...D.querySelectorAll('.chs button.on')].map(b=>b.textContent);if(t)parts.push(t);descSel=parts.length?parts.join(' · '):null;},true);
+// --- fiche d'alerte : temps restant + précision
+const _sp=showPin;showPin=function(i){_sp(i);const a=ALERTS[i];if(!a)return;let h='';
+ if(a.desc&&left(a)>0)h+=`<p style="margin:8px 0 0;font-size:14px">👕 ${E(a.desc)}</p>`;
+ if(a.exp)h+=`<p style="margin:6px 0 0;font-size:13px;color:var(--lav)">⏳ Disparaît dans ${fmtL(left(a))}${a.mine?' · c\'est ton signalement':''}</p>`;
+ if(a.mine&&!$('#pinBody').innerHTML.includes('stopMine'))h+=`<button class="big" style="background:#E0303F;color:#fff;margin-top:10px" onclick="stopMine(${i})">🛑 Arrêter mon signalement</button>`;
+ if(h)$('#pinBody').insertAdjacentHTML('beforeend',h);};
+// --- arrêter
+const _stop=window.stopMine;window.stopMine=i=>{const a=ALERTS[i];if(a&&a.mine)arch(a,'arrêté');_stop(i);save();paintMine();};
+// --- mes signalements
+const ICO=c=>`<span class="ic" style="background:${c.c}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${c.i}</svg></span>`;
+function paintMine(){const M=ALERTS.map((a,i)=>[a,i]).filter(([a])=>a.mine);$('#myN').textContent=M.length;$('#myChip').classList.toggle('on',M.length>0);
+ $('#mineL').innerHTML=M.length?M.map(([a,i])=>{const c=CAT[a.cat];const pos=c.pos;return `<div class="mine"><div class="mh">${ICO(c)}<div><b>${E(c.l)}</b><small>📍 ${E(a.rue)} · ${a.n>=3?'✅ confirmé par '+a.n:'à confirmer'}${a.exp?' · <span class="left">⏳ encore '+fmtL(left(a))+'</span>':''}</small>${a.desc?`<small style="display:block">👕 ${E(a.desc)}</small>`:''}</div></div>
+  <div class="ma">${pos?`<button class="ok" data-stop="${i}">✅ Retrouvé</button>`:''}<button data-stop="${i}">🛑 Arrêter</button><button class="ok" style="background:#4A7FEA" data-see="${i}">Voir</button></div></div>`;}).join(''):'<p class="s">Aucun signalement en cours.</p>';
+ const A=LSg('hhArch',[]).slice(0,8);$('#mineA').innerHTML=A.length?A.map(x=>`<div class="arch"><span>${E((CAT[x.cat]||{l:x.cat}).l)} · ${E(x.rue||'')}</span><span>${new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · ${x.why==='arrêté'?'arrêté':'terminé'}</span></div>`).join(''):'<p class="s" style="font-size:13px">Rien pour l\'instant.</p>';}
+window.paintMine=paintMine;
+$('#myChip').addEventListener('click',()=>{haptic();paintMine();open('#shMine');});
+$('#mineX').addEventListener('click',()=>{haptic();close();});
+$('#mineL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();
+ if(b.dataset.stop!==undefined){const a=ALERTS[+b.dataset.stop];if(a&&CAT[a.cat].pos&&b.classList.contains('ok'))toast('🎉 Super nouvelle ! Merci au quartier.',3500);stopMine(+b.dataset.stop);setTimeout(()=>{paintMine();open('#shMine');},300);}
+ else if(b.dataset.see!==undefined){close();setTimeout(()=>showPin(+b.dataset.see),250);}});
+// --- expiration automatique
+const tick=()=>{let ch=false;for(let i=ALERTS.length-1;i>=0;i--){const a=ALERTS[i];if(a.exp&&a.exp<=Date.now()){arch(a,'fin');ALERTS.splice(i,1);ch=true;}else if(a.t0)a.t=Math.round((Date.now()-a.t0)/60000);}
+ if(ch){drawAlerts();save();}paintMine();};window.hhTick=tick;setInterval(tick,30000);
+// --- statistiques du quartier (page Alertes)
+const BASE={vol:142,rixe:37,agression:21,accident:58,bouchon:311,foule:96,objet:64,animal:29,degrad:44};
+const stats=()=>{const n=Object.assign({},BASE);LSg('hhArch',[]).forEach(x=>{if(Date.now()-x.d<365*864e5)n[x.cat]=(n[x.cat]||0)+1;});
+ const T=Object.entries(n).filter(([k])=>CAT[k]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return `<div class="dc" id="stQ"><h4>📊 TON QUARTIER SUR 12 MOIS <span class="tag2" style="background:#6B61B8">exemples</span></h4><div class="stq">${T.map(([k,v])=>`<span>${E(CAT[k].l)}</span><b>${v}</b>`).join('')}</div><p class="s" style="font-size:12px;margin-top:8px;text-align:left">Les signalements terminés sont archivés pour ces statistiques, sans détail sur les personnes.</p></div>`;};
+const ab=$('#alrBody');if(ab)new MutationObserver(()=>{if(!$('#stQ')&&ab.children.length)ab.insertAdjacentHTML('beforeend',stats());}).observe(ab,{childList:true});
+drawAlerts();paintMine();
 })();
 </script></body></html>

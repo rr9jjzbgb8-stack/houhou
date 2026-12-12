@@ -1,6 +1,6 @@
-# Houhou bêta — inventaire des fonctionnalités (V45)
+# Houhou bêta — inventaire des fonctionnalités (V46)
 
-Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) et `tests/test_navigation.py` (la navigation marche vraiment).
+Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py` (ça marche vraiment).
 
 ## Les 4 statuts
 
@@ -12,11 +12,11 @@ Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout
 ## Bilan
 
 - 1 · Interface réalisée : **4**
-- 2 · Simulée : **23**
-- 3 · Réellement opérationnelle : **47**
+- 2 · Simulée : **24**
+- 3 · Réellement opérationnelle : **53**
 - 4 · Testée et validée : **0**
 
-Total : **74**.
+Total : **81**.
 
 ## Essais iPhone pour passer au statut 4 (navigation)
 
@@ -107,6 +107,13 @@ Total : **74**.
 | Navigation | Heure d'arrivée partagée avec Ma tribu | 2 | rien n'est encore envoyé | V45 |
 | Navigation | Mode conduite : pas de photo au volant | 3 |  | V45 |
 | Navigation | Transports en commun : ouvrir dans Plans ou Google Maps (en attendant IDFM) | 3 | renvoie vers Plans ou Google Maps | V45 |
+| V46 Recherche | Loupe 🔍 pour lancer, ✕ pour effacer la recherche | 3 |  | V46 |
+| V46 Signaler | Signalement uniquement à ma position GPS (jamais au centre de la carte) | 3 | position réelle ; envoi aux voisins simulé | V46 |
+| V46 Signaler | « Mes signalements » sur la carte : voir, arrêter, retrouvé | 3 |  | V46 |
+| V46 Signaler | Durée par type (pickpocket 1 h…), puis archivé automatiquement | 3 |  | V46 |
+| V46 Signaler | Précision pickpocket : tenue seulement, jamais physique ni origine | 3 |  | V46 |
+| V46 Signaler | Fiche d'alerte : temps restant + tenue | 3 |  | V46 |
+| V46 Stats | Statistiques du quartier sur 12 mois (page Alertes) | 2 | chiffres d'exemple + mes archives | V46 |
 
 ## Règles permanentes
 

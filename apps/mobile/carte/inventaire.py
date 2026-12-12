@@ -5,8 +5,8 @@ NOM={1:'1 · Interface réalisée',2:'2 · Simulée',3:'3 · Réellement opérat
 st=lambda i:(ST[i],'') if isinstance(ST[i],int) else ST[i]
 cnt={k:0 for k in NOM}
 for i in range(len(A)):cnt[st(i)[0]]+=1
-L=['# Houhou bêta — inventaire des fonctionnalités (V45)','',
-'Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) et `tests/test_navigation.py` (la navigation marche vraiment).','',
+L=['# Houhou bêta — inventaire des fonctionnalités (V46)','',
+'Source unique : `acquis.py`. Avant chaque version : `tests/test_acquis.py` (tout est encore là) , `tests/test_navigation.py` et `tests/test_signalements.py` (ça marche vraiment).','',
 '## Les 4 statuts','',
 "1. **Interface réalisée** : l'écran existe, mais rien ne se passe vraiment derrière.",
 "2. **Simulée** : ça réagit comme en vrai, avec des données d'exemple ; rien n'est envoyé à d'autres personnes.",
