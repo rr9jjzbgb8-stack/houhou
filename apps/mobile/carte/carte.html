@@ -176,6 +176,11 @@ body.jour #senior{background:#FBF0DE;color:var(--ink)}
 #go .gm{display:flex;gap:8px;margin-top:8px}#go .gm button{flex:1;border:0;border-radius:14px;height:42px;background:#3A3470;color:#fff;font:700 14.5px Fredoka}#go .gm button.on{background:var(--yellow);color:var(--ink)}
 #go .gr{margin-top:8px;font-size:14px;line-height:1.4}#go .gr .big{min-height:46px;margin-top:8px;font-size:15px}
 .plan .sm{font-size:12.5px;color:var(--lav);margin-top:6px}
+
+/* correctif 12/12 : la page ne défile plus et les feuilles fermées sont vraiment cachées */
+html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
+.sheet{visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.sheet.on{visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
 </style></head><body>
 <div id="map"></div>
 <div class="top">
